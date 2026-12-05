@@ -1,8 +1,10 @@
 # Provenance of the LeanLab files
 
 `LeanLab/` is the part of Steve Hubbard's Lean Lab that the Kadiri and Lumley 2014 entry needs:
-88 modules, the import closure of `LeanLab.KadiriLumley2014.PalomarEntry57`,
-`LeanLab.KadiriLumley2014.PalomarKL45` and `LeanLab.KadiriLumley2014.PalomarSummable`, taken from the lab's Lean v4.35.0 tree on 2026-11-22.
+136 modules, the import closure of `LeanLab.KadiriLumley2014.PalomarEntry57`,
+`LeanLab.KadiriLumley2014.PalomarKL45` and `LeanLab.KadiriLumley2014.PalomarSummable`, taken from the lab's Lean v4.35.0 tree on 2026-11-22,
+and of `LeanLab.KadiriLumley2014.Row59Budget`, whose 48 further modules were taken from lab commit
+7c8cf7e5d3 on 2026-12-05.
 They prove three conditional theorems about H. Kadiri and A. Lumley, Short effective intervals
 containing primes, Integers 14, 2014, A61, arXiv 1407.7902: one row of Table 2 of Theorem 1.1,
 `row_of_inputs`; row 45 of Table 2 in a natural number form, `kl45_of_inputs`; and the ternary
@@ -12,6 +14,58 @@ Goldbach range of Corollary 1.2 with row 57 of Table 2 in place of row 60,
 converges. Ternary Goldbach is known unconditionally by Helfgott's work, so the
 interest of the corollary here is the method. Binary Goldbach remains open; nothing here
 claims it. AI agents wrote all the Lean code, as listed below.
+
+## Version 3: Table 2 row 59 with display 2.64 proved
+
+`row59_of_inputs` in `KadiriLumley2014/Row59Budget.lean` is a sixth compared theorem: Theorem 1.1
+at Table 2 row 59, `KLRow (exp 59) 1946282821`, with display 2.64 at that row proved, with the
+true zero sum, from four cited inputs, each an explicit hypothesis:
+
+1. `hDus`, Dusart 2010 Theorem 5.2 at `η = 0.05`, as in the other theorems;
+2. `hMV`, Montgomery and Vaughan 1973 Theorem 2;
+3. `hPT`, `PlattTrudgianHeight`, Platt and Trudgian 2021 Theorem 1: every zero of ζ with
+   `0 ≤ Re z ≤ 1` and `0 ≤ Im z ≤ 3000175332800` has real part `1/2`;
+4. `hR`, `RosserTheorem19`, Rosser 1941 Theorem 19 in the `≤` form quoted by display 2.32 of
+   the paper: for `T ≥ 2` the number of zeros with ordinate in `]0, T]`, counted with
+   multiplicity, differs from `countMain T` by at most `countRemainder T`.
+
+The analytic work is in the 48 modules new to this version: the endpoint budget of display 2.64
+on the rows of Table 2 from a verified height and the zero count, `EndpointPhase772`,
+`EndpointLowZeros772`, `EndpointTail772` and `RosserCountTransfer772`, the zero counting and
+density files numbered 259, 301 and 399, the weight files of task 64 and 92, the numeric files
+`SPLIT_*`, `PROVE_*` and `PROOF_*`, and five files under `HelfgottMajor/`, used for the
+low zeros of ζ. The definitions `countMain`, `countRemainder` and `VerifiedHeight` of
+`ZeroInputs259` and the two new input Props are restated in the Challenge. The lab ran an
+independent faithfulness check of `row59_of_inputs`, which passed. The lab's uncertified
+mpmath computation puts the relative margin of display 2.64 at row 59 at about 0.042.
+
+### Who wrote the new code
+
+* Codex by OpenAI wrote, in lab tasks, the files numbered 259, 301 and 399, the weight files
+  numbered 64 and 92, `PolynomialParts`, the files numbered 772 and `Row59Budget`, as the lab
+  records say; some headers say only that AI wrote them.
+* Claude by Anthropic wrote, in cloud Claude Code sessions of the lab's route bursts, the files
+  `SPLIT_*`, `PROVE_*` and `PROOF_*` and the five files under `HelfgottMajor/`.
+* Claude did the packaging.
+
+### Changes made for this version
+
+* The 48 new modules were converted to the module system as before, with no change for
+  rc3. The 88 modules of version 2 are unchanged, and stay the pruned copies described below;
+  the lab's newer copies of those files differ only in comments and in the declarations already
+  removed here.
+* The lab states results it has not proved with placeholder proofs. These were removed from
+  the new modules, with every declaration that used them: in `ZeroInputs259`, the leaves
+  `published_verified_height`, `published_low_zero_data`, `published_zero_free_region`,
+  `published_zero_count` and `published_zero_density`; in `ZeroBounds259`,
+  `lemma2_6_positive`; in `HelfgottMajor/`, `book_zero_count` and four leaves about the first
+  zero of ζ; in the `SPLIT_*` files, the lab's numeric leaves for rows below and above 57 and
+  for the verified height `verified_height_three_e12_S10`, together with the lemmas resting on
+  them. None is used by `row59_of_inputs`, which rests on the two new inputs instead.
+  `SPLIT_table_endpoint_budget.lean` is left with no declaration and is kept only as an import.
+* Comments only: the module comment and docstrings of `Row59Budget.lean` dropped lab file
+  paths and run labels, and four comments elsewhere were reworded. Other new files keep their
+  lab comments, including references to lab notes that are not part of this repository.
 
 ## Ported code
 
@@ -29,7 +83,8 @@ claims it. AI agents wrote all the Lean code, as listed below.
   by Claude, as their headers say. They apply the ported results, for example the ported
   Borel Carathéodory bound and the ported residue theorem, to prove the zero counting lemmas and
   the explicit formula for ψ₁ with a sum over the zeros of ζ; they contain no copied code.
-* Everything else is lab-written.
+* Everything else is lab-written. The five files under `LeanLab/HelfgottMajor/` new to version 3
+  are lab-written and contain no copied code.
 
 For the root NOTICE, the ported files of this entry are under
 `entries/kadirilumley2014/LeanLab/PNTPort/StrongPNT/`.

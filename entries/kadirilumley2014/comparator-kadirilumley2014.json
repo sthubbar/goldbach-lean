@@ -6,7 +6,8 @@
     "LeanLab.KadiriLumley2014.PalomarKL45.kl45_of_inputs",
     "LeanLab.KadiriLumley2014.PalomarEntry.row_of_inputs",
     "LeanLab.KadiriLumley2014.PalomarSummable.zeroError_hasSum",
-    "LeanLab.KadiriLumley2014.PalomarSummable.row_zeroError_hasSum"
+    "LeanLab.KadiriLumley2014.PalomarSummable.row_zeroError_hasSum",
+    "LeanLab.KadiriLumley2014.Row59Budget.row59_of_inputs"
   ],
   "definition_names": [
     "LeanLab.IsGoldbachSum",
@@ -28,7 +29,12 @@
     "LeanLab.KadiriLumley2014.Task92.tailCoefficient",
     "LeanLab.KadiriLumley2014.Task92.zeroSummand",
     "LeanLab.KadiriLumley2014.Task92.zeroError",
-    "LeanLab.KadiriLumley2014.Task92.rowEndpointX"
+    "LeanLab.KadiriLumley2014.Task92.rowEndpointX",
+    "LeanLab.KadiriLumley2014.Task259.countMain",
+    "LeanLab.KadiriLumley2014.Task259.countRemainder",
+    "LeanLab.KadiriLumley2014.Task259.VerifiedHeight",
+    "LeanLab.KadiriLumley2014.Row59Budget.PlattTrudgianHeight",
+    "LeanLab.KadiriLumley2014.Row59Budget.RosserTheorem19"
   ],
   "permitted_axioms": [
     "propext",

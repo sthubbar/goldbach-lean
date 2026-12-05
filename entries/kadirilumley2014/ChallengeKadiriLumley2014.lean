@@ -21,7 +21,9 @@ axiom:
 * the bound `|θ(t) - t| < 0.05 t / log² t` for `t ≥ 122568683`, the row `η = 0.05` of
   Theorem 5.2 of Dusart 2010, or in `row_of_inputs` its consequence `CostaEstimate`, the bound of
   Costa Pereira 1985 Theorem 5 that the paper cites as Lemma 2.1;
-* the inequality of display 2.64 of the paper, with the true absolute sum over the nontrivial
+* in `row59_of_inputs` only, `PlattTrudgianHeight`, Platt and Trudgian 2021 Theorem 1, and
+  `RosserTheorem19`, Rosser 1941 Theorem 19;
+* in the other row theorems, the inequality of display 2.64 of the paper, with the true absolute sum over the nontrivial
   zeros of ζ, at the Table 2 rows used, at `X = x0 / (e^u (1 + δ))` and with the printed `a`
   raised by one unit of its last digit, slightly stronger than the display at the paper's exact
   `a` and `X0`. The paper checks this display numerically; here it is a
@@ -31,6 +33,13 @@ The weighted zero series inside `zeroError` is proved summable, with `zeroError`
 every positive `m`, `δ`, `u` and `X` and so at every Table 2 row where display 2.64 is asked, in
 `zeroError_hasSum` and `row_zeroError_hasSum`. Hence the zero contribution in each display 2.64
 hypothesis is the true sum and cannot vanish by default.
+
+`row59_of_inputs` is Theorem 1.1 at Table 2 row 59 with display 2.64 at that row proved, not
+assumed, from two more cited inputs: `PlattTrudgianHeight`, the verification of the Riemann
+hypothesis to height 3000175332800 by Platt and Trudgian 2021 Theorem 1, and `RosserTheorem19`,
+the zero counting bound of Rosser 1941 Theorem 19 in the form quoted by display 2.32 of the
+paper. With Dusart's θ bound and the Montgomery and Vaughan inequality these are its only
+hypotheses.
 
 `corollary57_of_inputs` is Corollary 1.2 with Table 2 row 57 in place of row 60, so its range
 `1886389443 · 4 · 10^18` is about 4 percent below the printed range. Ternary Goldbach itself is
@@ -312,3 +321,58 @@ theorem row_zeroError_hasSum {r : PrintedRow} (hr : r ∈ tableTwo) :
   sorry
 
 end LeanLab.KadiriLumley2014.PalomarSummable
+
+namespace LeanLab.KadiriLumley2014.Task259
+
+open Real Set
+
+/-- The main term of the zero counting function in display 2.32 of the paper,
+`T/2π log T/2π - T/2π + 7/8`. -/
+noncomputable def countMain (T : ℝ) : ℝ :=
+  T / (2 * π) * Real.log (T / (2 * π)) - T / (2 * π) + 7 / 8
+
+/-- The error term of Rosser 1941 Theorem 19 as quoted in display 2.32 of the paper,
+`0.137 log T + 0.443 log log T + 1.588`. -/
+noncomputable def countRemainder (T : ℝ) : ℝ :=
+  0.137 * Real.log T + 0.443 * Real.log (Real.log T) + 1.588
+
+/-- The Riemann hypothesis verified to height `H`: every zero of ζ with `0 ≤ Re z ≤ 1` and
+`0 ≤ Im z ≤ H` has real part `1/2`. -/
+def VerifiedHeight (H : ℝ) : Prop :=
+  ∀ z : ℂ, riemannZeta z = 0 → 0 ≤ z.re → z.re ≤ 1 →
+    0 ≤ z.im → z.im ≤ H → z.re = 1 / 2
+
+end LeanLab.KadiriLumley2014.Task259
+
+namespace LeanLab.KadiriLumley2014.Row59Budget
+
+open Real Set MeasureTheory
+open LeanLab.KadiriLumley2014.Task64 LeanLab.KadiriLumley2014.Task92
+open LeanLab.KadiriLumley2014.Task259
+
+/-- Platt and Trudgian, The Riemann hypothesis is true up to 3 · 10^12, Bull. London Math. Soc.
+53, 2021, Theorem 1: the Riemann hypothesis holds up to height 3000175332800. -/
+def PlattTrudgianHeight : Prop :=
+  VerifiedHeight 3000175332800
+
+/-- Rosser 1941, Amer. J. Math. 63, Theorem 19, in the form quoted by display 2.32 of the
+paper: for `T ≥ 2`, the number of zeros of ζ with ordinate in `]0, T]`, counted with
+multiplicity, differs from `countMain T` by at most `countRemainder T`. -/
+def RosserTheorem19 : Prop :=
+  ∀ T : ℝ, 2 ≤ T →
+    |(∑' z : ℂ, if 0 < z.im ∧ z.im ≤ T then ((analyticOrderAt riemannZeta z).toNat : ℝ) else 0) -
+      countMain T| ≤ countRemainder T
+
+/-- Theorem 1.1 at Table 2 row 59: for every `x > e^59` there is a prime `p` with
+`(1 - 1/1946282821) x < p < x`, from Dusart 2010 Theorem 5.2 at `η = 0.05`, Montgomery and
+Vaughan 1973 Theorem 2, Platt and Trudgian 2021 Theorem 1 and Rosser 1941 Theorem 19. Display
+2.64 at this row is proved, not assumed. -/
+theorem row59_of_inputs
+    (hDus : ∀ t : ℝ, 122568683 ≤ t →
+      |Chebyshev.theta t - t| < 0.05 * t / Real.log t ^ 2)
+    (hMV : LeanLab.RamareSaouter2003.Thm4Parts.MVBrunTitchmarsh)
+    (hPT : PlattTrudgianHeight) (hR : RosserTheorem19) :
+    KLRow (Real.exp 59) 1946282821 := by
+  sorry
+
+end LeanLab.KadiriLumley2014.Row59Budget
