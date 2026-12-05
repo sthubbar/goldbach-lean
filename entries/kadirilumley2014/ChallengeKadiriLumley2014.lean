@@ -12,22 +12,28 @@ Theorem 1.1 of the paper says that for each row of its Table 2, with threshold `
 denominator `Δ`, every real `x > x0` has a prime `p` with `(1 - 1/Δ) x < p < x`. Corollary 1.2
 deduces that every odd number between 5 and `1966196911 · 4 · 10^18` is a sum of three primes.
 
-The compared theorems are conditional. Each cited input is an explicit hypothesis, never an
-axiom:
+Four compared theorems are conditional: `row_of_inputs`, `corollary57_of_inputs`,
+`kl45_of_inputs` and `row59_of_inputs`. Each cited input is an explicit hypothesis, never an
+axiom, and the list below says which of the four uses it. The two summability theorems,
+`zeroError_hasSum` and `row_zeroError_hasSum`, take no cited input.
 
-* `EvenGoldbachUpTo (4 * 10 ^ 18)`, the verification of even Goldbach up to `4 · 10^18` by
-  Oliveira e Silva, Herzog and Pardi 2014;
-* `MVBrunTitchmarsh`, Theorem 2 of Montgomery and Vaughan 1973, the Brun Titchmarsh inequality;
-* the bound `|θ(t) - t| < 0.05 t / log² t` for `t ≥ 122568683`, the row `η = 0.05` of
-  Theorem 5.2 of Dusart 2010, or in `row_of_inputs` its consequence `CostaEstimate`, the bound of
-  Costa Pereira 1985 Theorem 5 that the paper cites as Lemma 2.1;
+
+* in `corollary57_of_inputs` only, `EvenGoldbachUpTo (4 * 10 ^ 18)`, the verification of even
+  Goldbach up to `4 · 10^18` by Oliveira e Silva, Herzog and Pardi 2014;
+* in all four, `MVBrunTitchmarsh`, Theorem 2 of Montgomery and Vaughan 1973, the Brun Titchmarsh
+  inequality;
+* in `corollary57_of_inputs`, `kl45_of_inputs` and `row59_of_inputs`, the bound
+  `|θ(t) - t| < 0.05 t / log² t` for `t ≥ 122568683`, the row `η = 0.05` of Theorem 5.2 of
+  Dusart 2010, from which the bound of Costa Pereira 1985 Theorem 5, the paper's Lemma 2.1, is
+  proved; in `row_of_inputs` that consequence `CostaEstimate` is the hypothesis instead;
 * in `row59_of_inputs` only, `PlattTrudgianHeight`, Platt and Trudgian 2021 Theorem 1, and
   `RosserTheorem19`, Rosser 1941 Theorem 19;
-* in the other row theorems, the inequality of display 2.64 of the paper, with the true absolute sum over the nontrivial
+* in `row_of_inputs`, `corollary57_of_inputs` and `kl45_of_inputs` but not in `row59_of_inputs`,
+  the inequality of display 2.64 of the paper, with the true absolute sum over the nontrivial
   zeros of ζ, at the Table 2 rows used, at `X = x0 / (e^u (1 + δ))` and with the printed `a`
   raised by one unit of its last digit, slightly stronger than the display at the paper's exact
-  `a` and `X0`. The paper checks this display numerically; here it is a
-  hypothesis at each row.
+  `a` and `X0`. The paper checks this display numerically; in those three
+  theorems it is a hypothesis at each row used, while `row59_of_inputs` proves it at row 59.
 
 The weighted zero series inside `zeroError` is proved summable, with `zeroError` its sum, for
 every positive `m`, `δ`, `u` and `X` and so at every Table 2 row where display 2.64 is asked, in
