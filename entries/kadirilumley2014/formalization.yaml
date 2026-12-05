@@ -57,7 +57,9 @@ sources:
       Formalizes the argument of section 2 that turns display 2.64 at a row of Table 2 into the
       prime interval of Theorem 1.1 at that row, and the ladder of the proof of Corollary 1.2.
       Display 2.64, which the paper checks by computation with zero data, is taken as a
-      hypothesis at each row used. Corollary 1.2 is formalized with Table 2 row 57 in place of
+      hypothesis at each row used in row_of_inputs, corollary57_of_inputs and kl45_of_inputs;
+      row59_of_inputs proves it at row 59 from the Platt and Trudgian and the Rosser inputs, and
+      the two summability theorems need no display. Corollary 1.2 is formalized with Table 2 row 57 in place of
       row 60, a narrower range. The authors have not been contacted about this formalization.
     license: "unknown"
     author_endorsement: "not-contacted"
@@ -85,7 +87,9 @@ sources:
     location: "Mathematika 20, 1973, pages 119 to 134, Theorem 2"
     relationship: "cited input, taken as an explicit hypothesis"
     note: >-
-      Cited input of every compared theorem, the hypothesis hMV, MVBrunTitchmarsh: for real
+      Cited input of the four conditional compared theorems, row_of_inputs,
+      corollary57_of_inputs, kl45_of_inputs and row59_of_inputs, but not of the two summability
+      theorems, the hypothesis hMV, MVBrunTitchmarsh: for real
       x > 0 and y > 1 the number of primes in the interval from x to x + y, open at x, is less
       than 2 y / log y. It is not proved here. The authors have not been contacted about this
       formalization.
@@ -99,7 +103,8 @@ sources:
     location: "arXiv 1002.0442, 2010, Theorem 5.2, the row k = 2, eta = 0.05, x >= 122568683"
     relationship: "cited input, taken as an explicit hypothesis"
     note: >-
-      Cited input of corollary57_of_inputs and kl45_of_inputs, the hypothesis hDus. The paper
+      Cited input of corollary57_of_inputs, kl45_of_inputs and row59_of_inputs, the hypothesis
+      hDus. The paper
       cites the bound of Costa Pereira 1985 Theorem 5 as its Lemma 2.1; the entry proves that
       bound from this one. It is not proved here. The author has not been contacted about this
       formalization.
@@ -114,7 +119,8 @@ sources:
     relationship: "cited input, taken as an explicit hypothesis"
     note: >-
       Cited by the paper as Lemma 2.1. It is the hypothesis hC, CostaEstimate, of row_of_inputs
-      only; in the other two compared theorems it is proved from Dusart's bound. The author has
+      only; in corollary57_of_inputs, kl45_of_inputs and row59_of_inputs it is proved from Dusart's
+      bound. The author has
       not been contacted about this formalization.
     license: "unknown"
     author_endorsement: "not-contacted"
@@ -165,7 +171,16 @@ sources:
     license: "Apache-2.0"
     author_endorsement: "not-contacted"
 
-related_formalizations: []
+related_formalizations:
+  - id: "https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/tree/c39a751132c88b6e8080b74c74023fd95b3d8be0"
+    relationship: "ported and reused proof infrastructure, pinned at commit c39a751132c88b6e8080b74c74023fd95b3d8be0"
+    note: >-
+      Sixteen files under LeanLab/PNTPort/StrongPNT are ported from PrimeNumberTheoremAnd at
+      this commit, Apache-2.0, written by its contributors: Mellin and residue calculus, bounds
+      for zeta, the conjugation symmetry of zeta'/zeta, the zero free region and the strong prime
+      number theorem, with small fixes for Mathlib v4.35.0-rc3 listed in PORTING.md. They are
+      reused as infrastructure for the zero sum estimates; none of the compared theorems is a
+      statement of that project.
 
 status:
   scope: >-
