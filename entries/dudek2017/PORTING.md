@@ -1,18 +1,41 @@
 # Provenance of the LeanLab files
 
-`LeanLab/` is the part of Steve Hubbard's Lean Lab that the Dudek 2017 entry needs: 144 modules,
-the import closure of `LeanLab.AlmostPrimes.U1504DudekAll`, after the removals below. AI agents,
-Claude by Anthropic, wrote all of them between 2026-10-16 and 2026-10-23. No file is ported from
-another project.
+`LeanLab/` is the part of Steve Hubbard's Lean Lab that the Dudek 2017 entry needs: 149 modules,
+the import closure of `LeanLab.AlmostPrimes.DudekUncond2017`, after the removals below. AI agents,
+Claude by Anthropic, wrote all of them, the version 1 files between 2026-10-16 and 2026-10-23 and
+the five version 2 files on 2026-12-05, lab commit a240398049. No file is ported from another
+project.
 
 ## Scope
 
-The headline theorem `U1504DudekAll.dudek_all_ap12` is Dudek's Theorem 1 for every N > 2,
-conditional on the hypothesis `AP12Lower 0.21`, a lower bound for primes in each reduced class
-mod 12 for x at least 10^9. The hypothesis is not proved here; `U1504DudekOdd12.ap12Lower_of_bmor`
-derives it from `U1445DudekOdd.BMORCor16`, Corollary 1.6 of Bennett, Martin, O'Bryant and
-Rechnitzer 2018, itself stated as a hypothesis. The even case, `U1497DudekAll.dudek_even_split`,
-has no hypothesis. Binary Goldbach is open.
+The headline theorem `DudekUncond2017.dudek_2017` is Dudek's Theorem 1 for every N > 2, with no
+hypothesis and no cited input. Its odd case rests on `TwistedCheb12.ap12LowerFrom_013_1e9`, a
+lower bound for primes in each reduced class mod 12 for x at least 10^9, also proved here. The
+even case is `U1497DudekAll.dudek_even_split`. Version 1 proved the odd case only under the
+hypothesis `AP12Lower 0.21`; its theorems `U1504DudekAll.dudek_all_ap12` and
+`U1504DudekOdd12.ap12Lower_of_bmor` are kept as compared theorems, with their hypotheses.
+Binary Goldbach is open.
+
+## Version 2
+
+Five lab modules were added, converted to the module system in the same way as the others:
+
+* `AlmostPrimes/TwistedCheb12.lean`, the class bound with constant 0.13, by an elementary
+  Chebyshev argument twisted by the three real characters mod 12, with one `decide +kernel`
+  check of a weight table mod 720.
+* `AlmostPrimes/AP12Theta.lean`, Abel summation from the logarithmic count to the prime count in
+  a class mod 12. The lab file also held a cited hypothesis from Ramaré and Rumely 1996,
+  `RR12ThetaLower`, two theorems conditional on it and two small checks of it; they are not used
+  and were removed from this copy, and the module docstring was rewritten.
+* `AlmostPrimes/DudekOdd2017.lean`, which defines `AP12LowerFrom`. The lab file also held two
+  open leaves, `leaf_ap12_from_1e10` and `leaf_ap12_1e9_1e10`, and the two theorems
+  `dudek_odd` and `dudek_all_leaves` that rest on them; they are not used and were removed from
+  this copy, and the docstrings that named them were rewritten.
+* `AlmostPrimes/DudekOdd12Rebuilt.lean`, the odd case from the class bound 0.13, with every bad
+  prime counted in one class mod 12 r^2 by Brun-Titchmarsh.
+* `AlmostPrimes/DudekUncond2017.lean`, the headline theorem.
+
+No version 1 file was changed.
 
 ## Changes made for this repository
 
@@ -41,8 +64,10 @@ has no hypothesis. Binary Goldbach is open.
 
 ## Lab-written mathematics in the closure
 
-Odd N above 10^9: `AlmostPrimes/U1504DudekOdd12.lean`, with the counting of
-`U1445DudekOdd.lean` for primes r at least 19. Even N at least 10^9:
+Odd N above 10^9: `AlmostPrimes/DudekOdd12Rebuilt.lean` from the class bound of
+`AlmostPrimes/TwistedCheb12.lean` and `AP12Theta.lean`; version 1 used
+`AlmostPrimes/U1504DudekOdd12.lean`, with the counting of `U1445DudekOdd.lean` for primes r at
+least 19, under its hypothesis. Even N at least 10^9:
 `AlmostPrimes/DudekFrom1e9.lean`, with `DudekLarge.lean`, `DudekFrom4e18.lean`,
 `DudekGroups.lean`, `DudekCount.lean` and `DDLemma22.lean`. The Brun-Titchmarsh bound in
 progressions comes from Montgomery's large sieve, `PNTPort/LargeSieve/`, and the lower bound for
@@ -63,9 +88,10 @@ window module `W1` to `W102` peaked at 0.55 to 0.79 GB, and the modules that imp
 `Bridge`, `C1` to `C11` and `Chain`, at about 4.9 GB, most of it mapped Mathlib files, in place
 of about 5.4 GB for each of the 11 window modules of the earlier chain.
 
-On a 2 core cloud sandbox with 8 GB of memory, on 2026-10-29, a clean `lake build` of the entry
-over the prebuilt Mathlib cache took 1289 seconds. Peak resident memory, sampled every 2 seconds,
-was 0.47 to 0.61 GB for each window module, 2.5 to 2.8 GB for `Bridge`, `C1` to `C11` and
-`Chain`, and at most 4.3 GB for any module, `Verifications/Top50/P32.lean`. The Comparator run
-took 1625 seconds and completed in the same sandbox: export peaked at 4.75 GB and the kernel
-replay at 3.2 GB.
+On a 2 core cloud sandbox with 8 GB of memory, on 2026-12-05, a clean `lake build` of version 2
+over the prebuilt Mathlib cache took 1050 seconds. Peak resident memory, sampled every 2 seconds
+and including mapped Mathlib files, was 5.2 GB for `AlmostPrimes/DudekOdd12Rebuilt.lean`, 4.5 GB
+for `AlmostPrimes/DDLemma22.lean`, 4.4 GB for `Verifications/Top50/P32.lean` and for
+`AlmostPrimes/TwistedCheb12.lean`, 4.2 GB for `Verifications/Top50/Base.lean`, and at most 3.7
+GB for every other module. The Comparator run took 1401 seconds and completed in the same
+sandbox: export peaked at 5.1 GB and the kernel replay at 3.3 GB.

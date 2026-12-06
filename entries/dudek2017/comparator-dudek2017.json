@@ -2,6 +2,8 @@
   "challenge_module": "ChallengeDudek2017",
   "solution_module": "SolutionDudek2017",
   "theorem_names": [
+    "LeanLab.AlmostPrimes.DudekUncond2017.dudek_2017",
+    "LeanLab.AlmostPrimes.TwistedCheb12.ap12LowerFrom_013_1e9",
     "LeanLab.AlmostPrimes.U1504DudekAll.dudek_all_ap12",
     "LeanLab.AlmostPrimes.U1497DudekAll.dudek_even_split",
     "LeanLab.AlmostPrimes.U1504DudekOdd12.ap12Lower_of_bmor"
@@ -9,7 +11,8 @@
   "definition_names": [
     "LeanLab.AlmostPrimes.U1445DudekOdd.primesAP",
     "LeanLab.AlmostPrimes.U1445DudekOdd.BMORCor16",
-    "LeanLab.AlmostPrimes.U1504DudekOdd12.AP12Lower"
+    "LeanLab.AlmostPrimes.U1504DudekOdd12.AP12Lower",
+    "LeanLab.AlmostPrimes.DudekOdd2017.AP12LowerFrom"
   ],
   "permitted_axioms": [
     "propext",
