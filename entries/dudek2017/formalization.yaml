@@ -124,26 +124,29 @@ review:
   notes: >-
     Status is self-assessed: every check below was done by an AI agent of the same model that
     wrote the Lean code, so it is not an independent review and not a human expert review. The
-    packaging agent compared the Challenge statement of dudek_2017 with Theorem 1 of the paper as
-    stated in its abstract, every integer greater than two may be written as the sum of a prime
-    and a square-free number, and confirmed the title and bibliographic data against arXiv
+    packaging agent compared the Challenge statement of dudek_2017 with Theorem 1 of the paper
+    as stated in its abstract, every integer greater than two may be written as the sum of a
+    prime and a square-free number, and confirmed the title and bibliographic data against arXiv
     1410.7459 and the journal record. It checked that ap12LowerFrom_013_1e9 counts the primes in
     each reduced class mod 12 with the same primesAP as version 1, and that dudek_2017 and
-    ap12LowerFrom_013_1e9 take no hypothesis. It built the entry, checked that no file contains a
-    placeholder proof or native code evaluation, ran the Lean kernel and the Comparator, which
-    printed Your solution is okay, and printed the axioms of the compared theorems, propext,
-    Classical.choice and Quot.sound only. In the lab an independent Python computation rechecked
-    the weight table mod 720 that the kernel checks for ap12LowerFrom_013_1e9. For version 1 a separate statement audit by another instance of Claude Opus 5.5, also not a
-    human, compared the headline with Theorem 1 of the paper, AP12Lower and BMORCor16 with
-    Corollary 1.6 of the arXiv text of Bennett, Martin, O'Bryant and Rechnitzer, checked the
-    hypothesis for vacuity, and found the statements faithful. For version 2 a further separate
-    statement audit by another instance of Claude Opus 5.5, also not a human, compared
-    dudek_2017 with Theorem 1 of the arXiv text of the paper, including its definition of
-    square-free as a positive integer, checked that primesAP and AP12LowerFrom count the primes
-    p <= x in each reduced class mod 12 correctly, with 2 and 3 excluded, checked that
-    AP12LowerFrom 0.13 (10^9) is true and not vacuous against Corollary 1.6 of Bennett, Martin,
-    O'Bryant and Rechnitzer at q = 12, and found the statements faithful. No human expert and no author of the sources has reviewed
-    the entry.
+    ap12LowerFrom_013_1e9 take no hypothesis. It built the entry and checked that
+    SolutionDudek2017.lean and every module under LeanLab that it imports contain no sorry and
+    no native code evaluation; ChallengeDudek2017.lean states the five compared theorems with
+    sorry by design, as every Palomar Challenge does, and the Solution proofs are checked
+    against those statements. It ran the Lean kernel and the Comparator, which printed Your
+    solution is okay, and printed the axioms of the compared theorems, propext, Classical.choice
+    and Quot.sound only. In the lab an independent Python computation rechecked the weight table
+    mod 720 that the kernel checks for ap12LowerFrom_013_1e9. For version 1 a separate statement
+    audit by another instance of Claude Opus 5.5, also not a human, compared the headline with
+    Theorem 1 of the paper, AP12Lower and BMORCor16 with Corollary 1.6 of the arXiv text of
+    Bennett, Martin, O'Bryant and Rechnitzer, checked the hypothesis for vacuity, and found the
+    statements faithful. For version 2 a further separate statement audit by another instance of
+    Claude Opus 5.5, also not a human, compared dudek_2017 with Theorem 1 of the arXiv text of
+    the paper, including its definition of square-free as a positive integer, checked that
+    primesAP and AP12LowerFrom count the primes p <= x in each reduced class mod 12 correctly,
+    with 2 and 3 excluded, checked that AP12LowerFrom 0.13 (10^9) is true and not vacuous
+    against Corollary 1.6 of Bennett, Martin, O'Bryant and Rechnitzer at q = 12, and found the
+    statements faithful. No human expert and no author of the sources has reviewed the entry.
 
 alignment:
   namespace: "LeanLab"
