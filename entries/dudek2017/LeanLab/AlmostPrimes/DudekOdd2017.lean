@@ -40,7 +40,10 @@ open LeanLab.AlmostPrimes.U1437DudekFast LeanLab.AlmostPrimes.U1504DudekOdd12
 open LeanLab.AlmostPrimes.U1445DudekOdd LeanLab.Verifications.U1437Fast
 
 /-- The class bound at modulus `12` for every integer `x ≥ X`: more than `c x / log x` primes
-`p ≤ x` in each class `a mod 12` prime to `12`. At `X = 10^9` this is `AP12Lower c`. -/
+`p ≤ x` in each class `a mod 12` prime to `12`. At `X = 10^9` this is `AP12Lower c`.
+It is meant for `X ≥ 2`. For `X ≤ 1` it is false for every `c`: at `x = 1` and `a = 1` there are
+no primes up to `1`, so the count on the right is `0`, and `Real.log 1 = 0`, so the left side
+`c · 1 / 0` is `0` in Lean, giving `0 < 0`. The proved bound uses `X = 10^9`. -/
 def AP12LowerFrom (c : ℝ) (X : ℕ) : Prop :=
   ∀ a x : ℕ, Nat.Coprime a 12 → X ≤ x →
     c * (x : ℝ) / Real.log x < ((primesAP x 12 a).card : ℝ)
