@@ -45,7 +45,8 @@ sources:
     note: >-
       Chirre and Hagen prove, under RH, a Goldbach number in (x, x + 123 log^2 x) for x at least
       2. This entry follows their method with three changes: the weight exp(-(3/2)|v|), whose
-      kernel 3/(9/4 + t^2) still satisfies the Hadamard bound; a sharper diagonal constant
+      kernel 3/(9/4 + t^2) satisfies the Hadamard bound at a = 3/2 for |gamma| >= 14, cited
+      as HadamardKa (3/2), not proved here; a sharper diagonal constant
       1.0068 in their Theorem 2; and the pairing at the centre x/2. These give 2.19. The result
       is the Lean Lab's own; there is no separate preprint. The authors have not been contacted.
     license: "unknown"
@@ -114,7 +115,7 @@ automation:
       cost:
         wall_time: "agent runs over 2026-10-16 to 2026-12-11, many hours in total"
         spend_usd: "subscription-based"
-        hardware: "API-only, cloud sandboxes and a desktop workstation"
+        hardware: "cloud sandboxes and a Windows desktop workstation"
       prompting_notes: >-
         The agents ran under a standing research brief to formalize Goldbach-related results
         and the analytic inputs they cite. Independent AI checks, other models than the author
@@ -167,8 +168,9 @@ review:
     imposes; the diagonal bound follows from BPTN and Ordinates14, and is proved here; hT has a
     margin of a factor 1.85 over Schoenfeld; hEv is the published range. So under RH every
     hypothesis holds for the actual zeros and the theorem is not vacuous. The packaging agent
-    built the entry, ran the Comparator and printed the axioms of the compared theorem:
-    propext, Classical.choice and Quot.sound only. No human expert and no author of Chirre and
+    built the entry with lake build and printed the axioms of the compared theorem: propext,
+    Classical.choice and Quot.sound only. The Comparator ran in Palomar's preflight workflow
+    on the goldbach-lean repository, not on the agent's machine, and passed. No human expert and no author of Chirre and
     Hagen's paper has reviewed the entry.
 
 alignment:

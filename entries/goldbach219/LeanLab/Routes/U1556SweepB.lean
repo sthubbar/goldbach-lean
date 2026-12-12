@@ -13,8 +13,10 @@ Connection: the exponent 4 in U-1522's weight `W(u) = min(1, u^-4)` is not force
 `w_a(v) = exp(-a|v|)`, `y = X e^v`, the weight is `W_a(u) = u^(a-2)` for `u ≤ 1` and
 `u^(-2-a)` for `u > 1`, its kernel is `K_a(t) = 2a/(a² + t²)` (a = 2 is the lab's `K`), and
 by the Hadamard product `Σ_ρ K_a(γ - γ_ρ) = 2 Re ξ'/ξ(1/2 + a + iγ) ≤ log(|γ|/2π) + 2(-ζ'/ζ)(1/2 + a)`
-up to `O(1/γ²)` for `|γ|` large compared with `a`, which is at most `log|γ|` once `a ≥ a* = 1.22307`
-(`2(-ζ'/ζ)(1.723) = log 2π`). So for `a = 3/2` the lab's diagonal chain, HadamardK followed by
+up to `O(1/γ²)` for `|γ|` large compared with `a`. This is a heuristic, not a lemma: the leading
+terms fall below `log|γ|` once `a ≥ a* = 1.22307` (`2(-ζ'/ζ)(1.723) = log 2π`), and for `a` large
+compared with `|γ|` the bound fails, by the zero count. Only `a = 3/2` is used, through the cited
+`HadamardKa (3/2)` in `ZetaZeroFamily`. So for `a = 3/2` the lab's diagonal chain, HadamardK followed by
 `U6806.diag_u6806`, gives the SAME constant 1.0068, while the AM-GM pairing of U-1522 at the
 centre x/2 gains: `κ(a) = 1/(2 ∫_0^{1/2} (s/(1-s))^{a/2} ds)`, 2.5887 at a = 2, 2.1622 at
 a = 3/2, 1.9327 at a*. Numerics: Routes/numerics/U1556/.
