@@ -1,0 +1,30 @@
+{
+  "challenge_module": "ChallengeGoldbach219",
+  "solution_module": "SolutionGoldbach219",
+  "theorem_names": [
+    "LeanLab.Routes.U1556B.goldbach_219_all"
+  ],
+  "definition_names": [
+    "LeanLab.IsGoldbachSum",
+    "LeanLab.EvenGoldbachUpTo",
+    "LeanLab.ChirreHagen2025.SmoothKernel.P",
+    "LeanLab.ChirreHagen2025.Local36.V",
+    "LeanLab.ChirreHagen2025.SmoothT2.Bf",
+    "LeanLab.ChirreHagen2025.SmoothT2.rho",
+    "LeanLab.ChirreHagen2025.SmoothT2.cδ",
+    "LeanLab.ChirreHagen2025.SmoothT2.ExplicitA",
+    "LeanLab.ChirreHagen2025.SmoothT2.Ordinates14",
+    "LeanLab.ChirreHagen2025.Lemma26B.Mt",
+    "LeanLab.ChirreHagen2025.Lemma26B.Rt",
+    "LeanLab.ChirreHagen2025.Lemma26B.BPTN",
+    "LeanLab.Routes.U1556B.Ka",
+    "LeanLab.Routes.U1556B.HadamardKa",
+    "LeanLab.Routes.U1556B.ZetaZeroFamily",
+    "LeanLab.Routes.U1522.GoldbachIn"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

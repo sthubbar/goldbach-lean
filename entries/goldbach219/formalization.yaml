@@ -1,0 +1,182 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "CONDITIONAL on RH: Goldbach numbers in intervals of length 2.19 log^2 x"
+  description: >-
+    CONDITIONAL. A Lean 4 proof that, under the Riemann Hypothesis, for every real x at least 4
+    the interval (x, x + 2.19 (log x)^2] contains a Goldbach number, a sum of two odd primes.
+    This lowers the constant 123 of A. Chirre and M. V. Hagen, On Goldbach numbers in short
+    intervals, arXiv 2512.23534, and 4.45 of the Lean Lab's earlier registered entry, by their
+    method with the weight exp(-(3/2)|v|) in place of exp(-2|v|) and the pairing at the centre
+    x/2. RH enters through one named hypothesis, ZetaZeroFamily gamma Z, taken as an argument,
+    never as an axiom: it states Mathlib's RiemannHypothesis; that gamma lists the ordinates of
+    the nontrivial zeros of the Riemann zeta function with multiplicity, both signs, the number
+    of indices i with gamma i = t being the analytic order of zeta at 1/2 + it; that Z n is the
+    symmetric truncation |gamma| <= T n with T n tending to infinity; and four cited
+    consequences for this family: ExplicitA, the truncated explicit formula of Montgomery and
+    Vaughan, Multiplicative Number Theory I, display 12.1; HadamardKa (3/2), a bound from the
+    Hadamard product; BPTN, the zero count of Brent, Platt and Trudgian, J. Number Theory 238,
+    2022, Lemma 1; and Ordinates14, every ordinate at least 14 in absolute value. Two further
+    named hypotheses: |theta(u) - u| <= u/10^6 for u >= 10^16, from Schoenfeld, Math. Comp. 30,
+    1976, Theorem 10; and EvenGoldbachUpTo 4*10^18, the computation of Oliveira e Silva, Herzog
+    and Pardi, Math. Comp. 83, 2014. Everything else is proved, including the diagonal bound
+    with constant 1.0068 from BPTN and Ordinates14. Binary Goldbach is open and is not claimed.
+    An AI agent, Claude, wrote the Lean code.
+  authors:
+    - "Steve Hubbard"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Steve Hubbard"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11P32", "11M26", "11N05"]
+
+sources:
+  - title: "On Goldbach numbers in short intervals"
+    authors:
+      - "A. Chirre"
+      - "M. V. Hagen"
+    id: "arXiv:2512.23534"
+    type: "preprint"
+    location: "arXiv 2512.23534v1: Theorem 1, Theorem 2, Lemmas 2.1 to 2.6, Section 5"
+    relationship: "adapts"
+    note: >-
+      Chirre and Hagen prove, under RH, a Goldbach number in (x, x + 123 log^2 x) for x at least
+      2. This entry follows their method with three changes: the weight exp(-(3/2)|v|), whose
+      kernel 3/(9/4 + t^2) still satisfies the Hadamard bound; a sharper diagonal constant
+      1.0068 in their Theorem 2; and the pairing at the centre x/2. These give 2.19. The result
+      is the Lean Lab's own; there is no separate preprint. The authors have not been contacted.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Inequalities for the Chebyshev functions theta(x) and psi(x), II"
+    authors:
+      - "L. Schoenfeld"
+    id: "doi:10.1090/S0025-5718-1976-0457374-X"
+    type: "article"
+    location: "Math. Comp. 30 (1976), Theorem 10, display 6.3"
+    relationship: "cites"
+    note: >-
+      Under RH, |theta(x) - x| < sqrt(x) log^2 x/(8 pi) for x >= 599; the entry takes the weaker
+      |theta(u) - u| <= u/10^6 for u >= 10^16 as the named hypothesis hT.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Empirical verification of the even Goldbach conjecture and computation of prime gaps up to 4*10^18"
+    authors:
+      - "T. Oliveira e Silva"
+      - "S. Herzog"
+      - "S. Pardi"
+    id: "doi:10.1090/S0025-5718-2013-02787-1"
+    type: "article"
+    location: "Math. Comp. 83 (2014), 2033-2060"
+    relationship: "cites"
+    note: "The named hypothesis hEv, EvenGoldbachUpTo 4*10^18; the proof uses it only up to 2*10^18 + 3889."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - title: "CONDITIONAL on RH and cited zero counts: Goldbach numbers in intervals of length 4.45 log^2 x"
+    id: "PALOMAR-2026-10-28-000002"
+    location: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-28-000002&version=1, github.com/sthubbar/goldbach-lean entries/goldbachintervalsrh445"
+    relationship: "The Lean Lab's earlier entry by the same method with constant 4.45; this entry shares its ChirreHagen2025 files and improves the constant to 2.19."
+  - title: "Goldbach numbers in short intervals, v0.6"
+    id: "doi:10.5281/zenodo.24441477"
+    location: "Zenodo record and github.com/anser-software/goldbach-numbers-in-short-intervals"
+    relationship: >-
+      Prior art by Vynohradov, which claims the constant 1 under RH, conditional on its own
+      Prop13T, which it does not prove. Not checked by this entry. Other prior constants under
+      RH, without Lean: 9696 by Cully-Hugill and Dudek, arXiv 2206.00433, and 123 by Chirre
+      and Hagen, arXiv 2512.23534. A search of the Palomar registry, recent.json of 2026-12-11,
+      and of the web found no other Lean formalization of Goldbach numbers in short intervals.
+
+status:
+  scope: >-
+    Formalized: goldbach_219_all, under RH through ZetaZeroFamily, CONDITIONAL ON the named
+    hypotheses ZetaZeroFamily, hT and hEv. Not formalized: the explicit formula, the Hadamard
+    product bound, the location of the first zero, the Brent-Platt-Trudgian zero count, the
+    Schoenfeld bound and the even Goldbach verification to 4*10^18; they enter as hypotheses.
+    Binary Goldbach remains open.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.5 (claude-opus-5-5), Anthropic"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Autonomous agents wrote the Lean files, ran lake build and printed the axioms; the
+        interval majorants in the ChirreHagen2025 diagonal files were generated by scripts and
+        checked by norm_num and linarith; no native_decide; the lab built on Lean and Mathlib
+        v4.35.0, this entry on v4.35.0-rc3.
+      cost:
+        wall_time: "agent runs over 2026-10-16 to 2026-12-11, many hours in total"
+        spend_usd: "subscription-based"
+        hardware: "API-only, cloud sandboxes and a desktop workstation"
+      prompting_notes: >-
+        The agents ran under a standing research brief to formalize Goldbach-related results
+        and the analytic inputs they cite. Independent AI checks, other models than the author
+        of the Lean code, read the named hypotheses against the literature before packaging.
+  spend_usd: "subscription-based"
+  notes: >-
+    Steve Hubbard directed the project and decided what to publish; AI agents, Claude among
+    them, wrote the Lean code and the statements. No file here contains sorry outside the
+    Challenge file. No human expert has reviewed the mathematics. Binary Goldbach is open.
+
+fidelity:
+  divergences: >-
+    The result is CONDITIONAL, and RH enters only through the named hypothesis ZetaZeroFamily
+    gamma Z, an argument of the theorem, never an axiom. Its first conjunct is Mathlib's
+    RiemannHypothesis. Its second says that for every real t the set of indices i with
+    gamma i = t has extended cardinality equal to analyticOrderAt riemannZeta (1/2 + it), so
+    gamma lists the zeros on the critical line with multiplicity, both signs; under RH these are
+    all the nontrivial zeros. Its third says Z n = {i : |gamma i| <= T n} for some T n tending
+    to infinity, the symmetric truncation under which the explicit formula converges; a
+    duplicated or unsymmetric family is excluded. The remaining four conjuncts are cited
+    consequences for this family, stated as hypotheses rather than proved from the first
+    three: ExplicitA gamma Z delta for every 0 < delta <= 10^-13, for almost every y >= 2 the
+    finite sums over Z n of c_rho y^rho, c_rho = ((1+delta)^rho - 1)/rho, rho = 1/2 + i gamma,
+    tend to -(V(delta, y) - B(delta, y)), V = psi((1+delta)y) - psi(y) - delta y, B the
+    trivial zero term, Montgomery-Vaughan 12.1 at y and (1+delta)y; HadamardKa (3/2) gamma,
+    for every finite set s and index i the sum over j in s of 3/(9/4 + (gamma i - gamma j)^2)
+    is at most log |gamma i|; BPTN gamma, Brent-Platt-Trudgian Lemma 1 in its final published
+    form with constants 0.137, 0.443, 1.588, read as counts of ordinates of both signs over any
+    finite set, for T >= 10^13; Ordinates14 gamma, every |gamma i| >= 14. The index type is
+    arbitrary, not the zeros of zeta themselves; the second conjunct ties it to them. The
+    hypothesis hT is |theta(u) - u| <= u/10^6 for u >= 10^16, much weaker than Schoenfeld's
+    Theorem 10 under RH; Chebyshev's theta is Mathlib's. The hypothesis hEv is
+    EvenGoldbachUpTo 4*10^18: every even n with 4 <= n <= 4*10^18 is a sum of two primes. A
+    Goldbach number in the conclusion is p + q with p, q odd primes. The interval is
+    half-open, x < p + q <= x + 2.19 (log x)^2, for real x >= 4. The numeric margins are
+    thin: the large-x case needs 2.167 * 1.0099 = 2.18845 < 2.19. Lean names keep the lab's
+    LeanLab namespaces. The Lean code was written by AI. Binary Goldbach is open.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "AI packaging agent: an instance of Claude Opus 5.5, claude-opus-5-5, Anthropic; not a human reviewer"
+  notes: >-
+    Status is self-assessed: every check was done by AI agents, so it is not a human expert
+    review. Before packaging, AI checks of the Lean Lab, recorded as J009521 to J009524 and
+    FABLE-CHECK-idea1 on the lab's duet branch, read each named input against the literature:
+    the Hadamard bound holds under RH for the zero family with multiplicity and fails for
+    duplicated indices, which the second conjunct rules out; the explicit formula holds under
+    RH only with symmetric truncations T n tending to infinity, which the third conjunct
+    imposes; the diagonal bound follows from BPTN and Ordinates14, and is proved here; hT has a
+    margin of a factor 1.85 over Schoenfeld; hEv is the published range. So under RH every
+    hypothesis holds for the actual zeros and the theorem is not vacuous. The packaging agent
+    built the entry, ran the Comparator and printed the axioms of the compared theorem:
+    propext, Classical.choice and Quot.sound only. No human expert and no author of Chirre and
+    Hagen's paper has reviewed the entry.
+
+alignment:
+  namespace: "LeanLab"
+  statements:
+    - source: "Under RH, for every x >= 4 a Goldbach number in (x, x + 2.19 log^2 x], conditional on the named hypotheses"
+      lean: "LeanLab.Routes.U1556B.goldbach_219_all"
+      module: "ChallengeGoldbach219"
+      status: "proved"
+
+acknowledgements: "Mathlib and the Lean FRO; A. Chirre and M. V. Hagen for the method."
