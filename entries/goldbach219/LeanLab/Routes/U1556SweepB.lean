@@ -13,7 +13,7 @@ Connection: the exponent 4 in U-1522's weight `W(u) = min(1, u^-4)` is not force
 `w_a(v) = exp(-a|v|)`, `y = X e^v`, the weight is `W_a(u) = u^(a-2)` for `u ≤ 1` and
 `u^(-2-a)` for `u > 1`, its kernel is `K_a(t) = 2a/(a² + t²)` (a = 2 is the lab's `K`), and
 by the Hadamard product `Σ_ρ K_a(γ - γ_ρ) = 2 Re ξ'/ξ(1/2 + a + iγ) ≤ log(|γ|/2π) + 2(-ζ'/ζ)(1/2 + a)`
-up to `O(1/γ²)`, which is at most `log|γ|` as soon as `a ≥ a* = 1.22307`
+up to `O(1/γ²)` for `|γ|` large compared with `a`, which is at most `log|γ|` once `a ≥ a* = 1.22307`
 (`2(-ζ'/ζ)(1.723) = log 2π`). So for `a = 3/2` the lab's diagonal chain, HadamardK followed by
 `U6806.diag_u6806`, gives the SAME constant 1.0068, while the AM-GM pairing of U-1522 at the
 centre x/2 gains: `κ(a) = 1/(2 ∫_0^{1/2} (s/(1-s))^{a/2} ds)`, 2.5887 at a = 2, 2.1622 at
@@ -69,8 +69,9 @@ theorem measurable_Wa_div (a X : ℝ) : Measurable (fun y : ℝ => Wa a (y / X))
 
 /-- CONDITIONAL INPUT, named, the analogue of the lab's `HadamardK` for `K_a`: over every finite
 set of ordinates, `Σ_j K_a(γ_i - γ_j) ≤ log |γ_i|`. For the zeros of ζ on the critical line with
-`|γ| ≥ 14` it follows from the Hadamard product, `-ζ'/ζ(1/2 + a)` and `a ≥ 1.22307`; at
-`a = 3/2` the margin is 0.698. Unit U-1556. -/
+`|γ| ≥ 14` and `a = 3/2` it follows from the Hadamard product and `-ζ'/ζ(2)`, with margin
+0.698. Only `a = 3/2` is used; for `a` large compared with `|γ_i|` the bound fails, by the zero
+count. Unit U-1556. -/
 def HadamardKa (a : ℝ) (γ : ι → ℝ) : Prop :=
   ∀ (s : Finset ι) (i : ι), ∑ j ∈ s, Ka a (γ i - γ j) ≤ Real.log |γ i|
 

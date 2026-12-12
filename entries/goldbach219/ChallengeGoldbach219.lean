@@ -135,8 +135,10 @@ variable {ι : Type*}
 /-- `K_a(t) = 2a/(a² + t²)`, the Fourier transform of `exp(-a|v|)`. -/
 noncomputable def Ka (a t : ℝ) : ℝ := 2 * a / (a ^ 2 + t ^ 2)
 
-/-- Cited: over every finite set of ordinates, `Σ_j K_a(γ_i - γ_j) ≤ log |γ_i|`. For the zeros of
-ζ under RH with `|γ| ≥ 14` this follows from the Hadamard product when `a ≥ 1.22307`. -/
+/-- Cited: over every finite set of ordinates, `Σ_j K_a(γ_i - γ_j) ≤ log |γ_i|`. The selected
+theorem assumes this only at `a = 3/2`, inside `ZetaZeroFamily`: for the zeros of ζ under RH with
+`|γ| ≥ 14` it is the bound from the Hadamard product at that value. No other value of `a` is used
+or claimed; for `a` large compared with `|γ_i|` the bound fails, by the zero count. -/
 def HadamardKa (a : ℝ) (γ : ι → ℝ) : Prop :=
   ∀ (s : Finset ι) (i : ι), ∑ j ∈ s, Ka a (γ i - γ j) ≤ Real.log |γ i|
 
