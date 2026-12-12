@@ -1,0 +1,51 @@
+{
+  "challenge_module": "ChallengeGoldbachShortC",
+  "solution_module": "SolutionGoldbachShortC",
+  "theorem_names": [
+    "LeanLab.Routes.GoldbachShortC.goldbach_c_all",
+    "LeanLab.Routes.GoldbachShortC.goldbach_c_nine_quarters"
+  ],
+  "definition_names": [
+    "GoldbachRH.IsGoldbachNumber",
+    "GoldbachRH.GoldbachVerifiedUpTo",
+    "GoldbachRH.SchoenfeldTheta",
+    "GoldbachRH.kerProfile",
+    "GoldbachRH.W",
+    "GoldbachRH.a1",
+    "GoldbachRH.IsNontrivialZero",
+    "GoldbachRH.zeroMult",
+    "GoldbachRH.zerosUpTo",
+    "GoldbachRH.zsum",
+    "GoldbachRH.What",
+    "GoldbachRH.cco",
+    "GoldbachRH.Rsum",
+    "GoldbachRH.ExplicitFormulaPsi",
+    "GoldbachRH.Prop13.Zero",
+    "GoldbachRH.Prop13.c2",
+    "GoldbachRH.Prop13.ZSummable",
+    "GoldbachRH.Prop13.rsum",
+    "GoldbachRH.Prop13.pc",
+    "GoldbachRH.Prop13.L4",
+    "GoldbachRH.Prop13.ell",
+    "GoldbachRH.Prop13.L2",
+    "GoldbachRH.Prop13.SchoenfeldPsi",
+    "GoldbachRH.Prop13.SincLogMoments",
+    "GoldbachRH.Prop13.N2",
+    "GoldbachRH.Prop13.ZeroCount",
+    "GoldbachRH.Prop13.NoLowZeros",
+    "GoldbachRH.Prop13.kappa",
+    "GoldbachRH.Prop13.qArch",
+    "GoldbachRH.Prop13.WeilEn",
+    "GoldbachRH.Prop13.Omega",
+    "GoldbachRH.Prop13.Garch",
+    "GoldbachRH.Prop13.Ppole",
+    "GoldbachRH.Prop13.WeilR",
+    "GoldbachRH.Prop13.Chandee",
+    "LeanLab.Routes.GoldbachShortC.RHZeros"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

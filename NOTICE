@@ -31,3 +31,14 @@ zeta23/Zeta23/GammaFacts/Series.lean and StirlingVert.lean, Copyright 2026 Anthr
 licensed under the Apache License, Version 2.0; each carries its copyright and license notice.
 The same Prove2Me van der Corput file ported in entries/song2020 is also at
 entries/bhowmikgrimmelt2026/LeanLab/BakerHarmanPintz1997/PortedVanDerCorput.lean, with its notice.
+
+The files under entries/goldbachshortc/LeanLab/Vendor/GoldbachRH/ are vendored from
+anser-software/goldbach-numbers-in-short-intervals,
+https://github.com/anser-software/goldbach-numbers-in-short-intervals, commit
+471d1c374c326bb26730940269cca3677e5c0817, folder lean/GoldbachRH, version 0.7,
+doi:10.5281/zenodo.24441477, Copyright (c) 2026 Anton Vynohradov, licensed under the MIT License;
+the licence text is at entries/goldbachshortc/THIRD_PARTY/GoldbachRH-LICENSE. In them the proof of
+the script T row of Proposition 13, the Prop13 files, is by Avinash Bhojanapalli, pull request 2
+of that repository, and the first moment refinement of the cover lemma, the CoverFM files, is due
+to He Li, issue 1 of that repository. Each file carries a notice of its origin, and
+entries/goldbachshortc/PORTING.md lists the changes.
