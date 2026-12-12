@@ -12,7 +12,8 @@ project:
     and most of the Lean code are not ours: they are Anton Vynohradov's Lean development,
     Goldbach numbers in intervals of length log^2 x, version 0.7,
     github.com/anser-software/goldbach-numbers-in-short-intervals, doi 10.5281/zenodo.24441477,
-    MIT licence, which proves the length (log x)^2 from the same hypotheses; in it the script T
+    paper CC BY 4.0, Lean code MIT, which proves the length (log x)^2 from the same hypotheses; in
+    it the script T
     row of Proposition 13 is by Avinash Bhojanapalli, pull request 2, and the first moment
     refinement of the cover lemma is due to He Li, issue 1. Those 23 files are vendored here
     under LeanLab/Vendor/GoldbachRH. What this entry adds, in 5 files under LeanLab/Routes, is
@@ -57,8 +58,9 @@ sources:
       and the first moment refinement of the cover lemma is due to He Li, issue 1. The entry
       reruns his argument with the relative length delta free, which gives the shorter interval
       H = (log x - 2 log log x)^2 + K log x. The shorter length is the Lean Lab's own remark;
-      there is no separate preprint. The upstream paper is an unreviewed preprint.
-    license: "MIT"
+      there is no separate preprint. The upstream paper is an unreviewed preprint. The paper is
+      licensed CC BY 4.0 and the Lean code MIT, per THIRD_PARTY/GoldbachRH-LICENSE.
+    license: "CC-BY-4.0"
     author_endorsement: "not-contacted"
   - title: "Inequalities for the Chebyshev functions theta(x) and psi(x), II"
     authors:
