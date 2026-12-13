@@ -2,6 +2,7 @@
   "challenge_module": "ChallengeDtRS1998",
   "solution_module": "SolutionDtRS1998",
   "theorem_names": [
+    "LeanLab.DtRS1998.DQ3.first_family",
     "LeanLab.DtRS1998.DQ3.theorem2_of_table2_hyp"
   ],
   "definition_names": [

@@ -17,6 +17,14 @@ namespace LeanLab.DtRS1998.DQ3
 
 open LeanLab Task71.Paper
 
+/-- P0037 Theorem 2 page 206, first family, i = 3 to 20, with no hypothesis. -/
+theorem first_family :
+    ∀ i : ℕ, 3 ≤ i → i ≤ 20 → IntervalSum (10 ^ (5 * i)) (10 ^ 8) := by
+  intro i hlo hhi
+  by_cases hi : i ≤ 14
+  · exact Decomp121b.first_family_proved i hlo hi
+  · exact Decomp121b.first_family_remaining i (by omega) hhi
+
 /-- P0037 Theorem 2 page 206, exactly `FullTheorem2`, from the named hypothesis
 DtRSTable2Hyp alone. The first family, i = 3 to 20, is proved outright. -/
 theorem theorem2_of_table2_hyp (h : DtRSTable2Hyp) : FullTheorem2 :=

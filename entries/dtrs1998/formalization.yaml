@@ -2,7 +2,7 @@
 version: "v0.4"
 
 project:
-  name: "Goldbach on intervals near 10^15 to 10^300: Theorem 2 of Deshouillers, te Riele and Saouter 1998"
+  name: "Theorem 2 of Deshouillers, te Riele and Saouter 1998: Goldbach on intervals near 10^15 to 10^100, and CONDITIONAL on the Table 2 prime lists near 10^200 to 10^300"
   description: >-
     A Lean 4 formalization of Theorem 2 of J.-M. Deshouillers, H. J. J. te Riele and
     Y. Saouter, New experimental results concerning the Goldbach conjecture, ANTS-III, Lecture
@@ -15,7 +15,10 @@ project:
     file and passed as an argument. It carries the paper's Table 2 prime lists (page 214): for each row, a list of at
     most Nq primes, Nq as printed, such that every even number of the row's interval is a prime
     of the list plus a prime. The paper computed and certified these lists (Section 5.2, page
-    212) but did not print them, so the entry does not check them. Binary Goldbach is open and
+    212) but did not print them, so the entry does not check them. The hypothesis already
+    states, row by row, that each interval is covered by sums of two primes, so the second
+    family follows from it in a few lines and is not proved by this entry; the proved content
+    is the first family, which is compared on its own as first_family. Binary Goldbach is open and
     is not claimed. Claude and Codex agents wrote the Lean code, see PORTING.md; it is offered
     for human audit.
   authors:
@@ -71,7 +74,8 @@ related_formalizations:
 status:
   scope: >-
     Formalized: Theorem 2 of the paper, theorem2_of_table2_hyp, with the first family proved
-    and the second family from the hypothesis DtRSTable2Hyp. Not formalized: the Table 2 prime
+    (also compared on its own as first_family) and the second family assumed through the
+    hypothesis DtRSTable2Hyp, from which it follows directly. Not formalized: the Table 2 prime
     lists and their primality certificates, which the paper does not print; Theorem 1, the
     verification of binary Goldbach up to 10^14; Theorems A and B of the introduction, which
     are results of other authors; the heuristic model; and binary Goldbach, which remains open.
@@ -137,6 +141,11 @@ alignment:
   statements:
     - source: "Deshouillers, te Riele and Saouter, New experimental results concerning the Goldbach conjecture, ANTS-III, LNCS 1423 (1998), Theorem 2 on page 206, from the Table 2 prime lists of page 214"
       lean: "LeanLab.DtRS1998.DQ3.theorem2_of_table2_hyp"
+      module: "ChallengeDtRS1998"
+      status: "adapted"
+      note: "Conditional on DtRSTable2Hyp, an explicit hypothesis that states the Table 2 computation row by row; the second family follows from it directly. The first family, i = 3 to 20, is proved without it."
+    - source: "Deshouillers, te Riele and Saouter, New experimental results concerning the Goldbach conjecture, ANTS-III, LNCS 1423 (1998), Theorem 2 on page 206, first family, i = 3 to 20"
+      lean: "LeanLab.DtRS1998.DQ3.first_family"
       module: "ChallengeDtRS1998"
       status: "proved"
 

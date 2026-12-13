@@ -13,11 +13,15 @@ Theorem 2, page 206: every even integer in the interval `[10^(5 i), 10^(5 i) + 1
 `i = 3, ..., 20` and in the interval `[10^(10 i), 10^(10 i) + 10^9]` for `i = 20, ..., 30` is a
 sum of two primes.
 
-The first family is proved outright. The second family is proved from the explicit hypothesis
+The first family, `i = 3, ..., 20`, is the substantive content: the solution proves it without
+using the hypothesis, and `first_family` compares it on its own. The second family,
+`i = 20, ..., 30`, is not proved here; it is assumed through the explicit hypothesis
 `DtRSTable2Hyp`: for each row `i = 20, ..., 30` of Table 2, page 214, there is a list of at
 most `Nq` primes, `Nq` as printed, such that every even number of the row's interval is a
-prime of the list plus a prime. Section 5.2, page 212, describes how the paper's computation
-produced and certified these lists; the lists themselves are not printed.
+prime of the list plus a prime. That hypothesis already says, row by row, that the interval is
+covered by sums of two primes, so the second family follows from it in a few lines. It is the
+paper's computation taken on trust. Section 5.2, page 212, describes how that computation
+produced and certified the lists; the lists themselves are not printed.
 -/
 
 @[expose] public section
@@ -63,6 +67,11 @@ def nqTable2 : ℕ → ℕ
 `i = 20, ..., 30` a list as in `Table2RowCert` exists with `B = 10^(10 i)` and the printed `Nq`. -/
 def DtRSTable2Hyp : Prop :=
   ∀ i : ℕ, 20 ≤ i → i ≤ 30 → Table2RowCert (10 ^ (10 * i)) (nqTable2 i)
+
+/-- Theorem 2, page 206, first family, `3 ≤ i ≤ 20`, with no hypothesis. -/
+theorem first_family :
+    ∀ i : ℕ, 3 ≤ i → i ≤ 20 → IntervalSum (10 ^ (5 * i)) (10 ^ 8) := by
+  sorry
 
 /-- Theorem 2, page 206, from the hypothesis `DtRSTable2Hyp`. -/
 theorem theorem2_of_table2_hyp (h : DtRSTable2Hyp) : FullTheorem2 := by
