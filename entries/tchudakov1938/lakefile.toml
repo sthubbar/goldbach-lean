@@ -1,0 +1,19 @@
+name = "tchudakov1938"
+version = "0.1.0"
+defaultTargets = ["ChallengeTchudakov1938", "SolutionTchudakov1938"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.35.0-rc3"
+
+[[lean_lib]]
+name = "LeanLab"
+
+[[lean_lib]]
+name = "ChallengeTchudakov1938"
+roots = ["ChallengeTchudakov1938"]
+
+[[lean_lib]]
+name = "SolutionTchudakov1938"
+roots = ["SolutionTchudakov1938"]

@@ -1,0 +1,153 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "On the density of the set of even numbers which are not representable as a sum of two odd primes"
+  description: >-
+    A Lean 4 proof, with no unproved steps, of the main theorem of N. G. Tchudakov (Chudakov),
+    On the density of the set of even numbers which are not representable as a sum of two odd
+    primes, Izvestiya Akademii Nauk SSSR, Seriya Matematicheskaya 2:1, 1938, pages 25-40. Let
+    nu of x be the number of even numbers n with 6 <= n <= x that are not a sum of two odd
+    primes. Inequality (1) on page 26 states that for every M > 0 there is C_M > 0 with
+    nu of x < C_M x / (log x)^M; the compared theorem, LeanLab.Tchudakov1938.theorem1, states
+    this for every natural x >= 2, with no hypothesis. The proof is not Tchudakov's circle method
+    text: it bounds nu of x by E of x, the number of even 4 <= m <= x that are not sums of two
+    primes, since an even n >= 6 that is a sum of two primes is a sum of two odd primes, and uses
+    the bound E of X << X log^-A X for every A, proved by Heath-Brown's 1985 route from the
+    Siegel-Walfisz theorem, as in the registered entries heathbrown1985 and estermann1938 of this
+    repository. Binary Goldbach is open and is not claimed. AI agents, Claude by Anthropic, wrote
+    the lab's Lean code; the ported zeta function code is by the PrimeNumberTheoremAnd
+    contributors, as listed in PORTING.md and THIRD_PARTY.md. It is offered for human audit.
+  authors:
+    - "Steve Hubbard"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Steve Hubbard"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11P32", "11P55", "11N13"]
+
+sources:
+  - title: "On the density of the set of even numbers which are not representable as a sum of two odd primes"
+    authors:
+      - "N. G. Tchudakov (Chudakov)"
+    id: "Izv. Akad. Nauk SSSR Ser. Mat. 2:1 (1938), 25-40"
+    type: "article"
+    location: "Izvestiya Akademii Nauk SSSR, Seriya Matematicheskaya (Bulletin de l'Academie des Sciences de l'URSS, Classe des sciences mathematiques et naturelles) 2:1, 1938, pages 25-40, in Russian with an English summary on page 40"
+    relationship: "formalizes"
+    note: >-
+      Formalizes inequality (1) on page 26, read from the scan of the paper. Page 25 defines
+      nu of x as the number of even numbers between 6 and x that are not a sum of two odd
+      primes; the Lean count is the even n with 6 <= n <= x. The paper states (1) for x large,
+      x > c_0, with real x and the natural logarithm, written lg (page 26 uses
+      lg e^{c_2/beta} = c_2/beta). The Lean statement takes every natural x >= 2; this is the
+      same statement, since finitely many small x are absorbed into C_M and a real x >= 2
+      reduces to its floor at a factor (log 3 / log 2)^M. Page 39 and the English summary on
+      page 40 state the bound with <= for 6 <= x and the abstract on page 25 counts the interval
+      (1, x); these differ from (1) only in the constant. Junk values: x >= 2 gives log x > 0,
+      so the right side is never a division by zero. The statement is not vacuous: Main.lean
+      proves nu 6 = 0 by 6 = 3 + 3. The proof follows Heath-Brown 1985 and the Siegel-Walfisz
+      theorem, not the paper's circle method argument. The author has not been contacted.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "The ternary Goldbach problem"
+    authors:
+      - "D. R. Heath-Brown"
+    id: "doi:10.4171/RMI/2"
+    type: "article"
+    location: "Revista Matematica Iberoamericana 1, 1985, pages 45-59"
+    relationship: "adapts"
+    note: >-
+      The route of the proof: the Siegel-Walfisz theorem, Theorem 1 and Corollary 1, which give
+      the bound on E of X used here. Formalized in the registered entry heathbrown1985 of this
+      repository. The author has not been contacted about this entry.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "PrimeNumberTheoremAnd"
+    authors:
+      - "the PrimeNumberTheoremAnd project contributors"
+    id: "https://github.com/AlexKontorovich/PrimeNumberTheoremAnd"
+    type: "formalization"
+    location: "commit c39a751132c88b6e8080b74c74023fd95b3d8be0"
+    relationship: "other"
+    note: >-
+      Sixteen files under LeanLab/PNTPort/StrongPNT, the zero-free region for zeta and the prime
+      number theorem with classical error term, and the narrow ports LeanLab/PNTPort/Perron/Sinc
+      and Cauchy with one lemma in Perron/Cutoff, are ported from this Apache-2.0 project with
+      small fixes for Mathlib v4.35.0-rc3, listed in PORTING.md.
+    license: "Apache-2.0"
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "https://github.com/sthubbar/goldbach-lean/tree/main/entries/heathbrown1985"
+    relationship: "registered entry of this repository whose Challenge states the E of X bound"
+    note: >-
+      Its compared theorem LeanLab.PNTPort.PsiChi.goldbach_logPowerSaving, E of X << X log^-A X
+      for every A, is the bound this entry rests on; nu of x <= E of x. This entry adds
+      Tchudakov's count of evens that are not sums of two odd primes, in his notation.
+  - id: "https://github.com/sthubbar/goldbach-lean/tree/main/entries/estermann1938"
+    relationship: "registered entry of this repository on the same bound in Estermann's notation"
+  - id: "https://github.com/AlexKontorovich/PrimeNumberTheoremAnd"
+    relationship: "source of the ported StrongPNT and Perron files"
+
+status:
+  scope: >-
+    Formalized, with no hypothesis: Tchudakov's inequality (1), for every real M > 0 there is
+    C > 0 with nu of x < C x / (log x)^M for every natural x >= 2, theorem theorem1. No compared
+    theorem goes beyond the paper. Not formalized: Tchudakov's own circle method proof, his
+    lemmas, an effective constant, and binary Goldbach, which remains open.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.5 (claude-opus-5-5), Anthropic"]
+      framework: "Claude Cowork"
+      tool_setup: >-
+        Autonomous agents wrote every lab Lean file, ran lake build, read the paper, and ran
+        separate AI subagents as statement auditors; Lean 4 v4.35.0-rc3, Mathlib v4.35.0-rc3.
+      cost:
+        wall_time: "agent runs over 2026-10-16 to 2026-10-20 for the closure and 2026-10-19 for the Tchudakov files, and packaging on 2026-12-13"
+        spend_usd: "subscription-based"
+        hardware: "API-only, cloud sandbox and a desktop workstation"
+      prompting_notes: >-
+        The agents ran under a standing research brief to formalize published Goldbach-related
+        papers and the analytic inputs they cite, recording every cited input until proved.
+  spend_usd: "subscription-based"
+  notes: >-
+    Steve Hubbard directed the project and decided what to publish; AI agents wrote the lab's own
+    Lean code and the statements, and ported the PrimeNumberTheoremAnd files, whose code is by
+    the PrimeNumberTheoremAnd contributors. Cited literature results that the lab states without
+    proof elsewhere were removed from this repository copy. No human expert has reviewed the
+    mathematics.
+
+fidelity:
+  divergences: >-
+    nu of x counts the even n with 6 <= n <= x that are not a sum of two odd primes, as on
+    page 25. The bound is stated for every natural x >= 2 instead of every real x > c_0; small
+    x are absorbed into the constant and a real x reduces to its floor at a factor depending
+    only on M. Logarithms are natural, as the paper's lg; another base changes only the
+    constant. M ranges over the positive reals.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Claude Opus 5.5, Anthropic, an AI statement auditor, not a human"
+  notes: >-
+    Statements checked against the scan of pages 25, 26, 39 and 40 by AI agents, not human:
+    the definition of nu, the range 6 <= n <= x, odd primes, the quantifier over M, the strict
+    inequality and the natural logarithm. A test theorem in Main.lean, nu_six, shows nu 6 = 0.
+    Not reviewed by a human expert.
+
+alignment:
+  namespace: "LeanLab"
+  statements:
+    - source: "Tchudakov 1938, inequality (1), page 26"
+      lean: "LeanLab.Tchudakov1938.theorem1"
+      module: "ChallengeTchudakov1938"
+      status: "proved"
+
+acknowledgements: "Mathlib and the Lean FRO; the PrimeNumberTheoremAnd contributors; D. R. Heath-Brown for the route of the proof."

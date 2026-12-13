@@ -1,0 +1,17 @@
+{
+  "challenge_module": "ChallengeTchudakov1938",
+  "solution_module": "SolutionTchudakov1938",
+  "theorem_names": [
+    "LeanLab.Tchudakov1938.theorem1"
+  ],
+  "definition_names": [
+    "LeanLab.Tchudakov1938.IsOddGoldbachSum",
+    "LeanLab.Tchudakov1938.nu",
+    "LeanLab.Tchudakov1938.theorem1_stmt"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
