@@ -1,0 +1,28 @@
+{
+  "challenge_module": "ChallengeHelfgottMajor",
+  "solution_module": "SolutionHelfgottMajor",
+  "theorem_names": [
+    "LeanLab.HelfgottMajor.SplitGaussian123.major_arcs_of_book_zero_count"
+  ],
+  "definition_names": [
+    "LeanLab.HelfgottMajor.ZeroCount1623.stripZeros",
+    "LeanLab.HelfgottMajor.ZeroCount1623.mult",
+    "LeanLab.HelfgottMajor.ZeroCount1623.halfWeight",
+    "LeanLab.HelfgottMajor.ZeroCount1623.bookCount",
+    "LeanLab.HelfgottMajor.ZeroCount1623.bookMain",
+    "LeanLab.HelfgottMajor.ZeroCount1623.bookError",
+    "LeanLab.HelfgottArcs.e",
+    "LeanLab.HelfgottArcs.fhat",
+    "LeanLab.HelfgottArcs.Schi",
+    "LeanLab.HelfgottArcs.etaHeart",
+    "LeanLab.HelfgottArcs.HelfgottInput",
+    "LeanLab.HelfgottArcs.MajorShape",
+    "LeanLab.HelfgottMajor.MainHyps123.BookZeroCount",
+    "LeanLab.HelfgottMajor.Decomp123.Theorem11"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

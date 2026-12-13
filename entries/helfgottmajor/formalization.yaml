@@ -1,0 +1,194 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Major arcs for Goldbach's problem: Theorem 1.1"
+  description: >-
+    A Lean 4 proof of Theorem 1.1 of H. A. Helfgott, Major arcs for Goldbach's problem, arXiv
+    1305.2897v4, page 3. Let x >= 10^8, let chi be a primitive Dirichlet character mod q with
+    1 <= q <= r = 300000, and let delta be real with |delta| <= 4r/q. With the one sided
+    Gaussian weight eta heart, e^{-t^2/2} for t > 0 and 0 otherwise, the twisted prime sum, the
+    sum over n >= 1 of Lambda(n) chi(n) e(delta n / x) eta heart(n / x), equals I_{q=1} times
+    the Fourier transform of eta heart at -delta times x, plus E x, with |E| at most
+    5.281 · 10^-22 + x^{-1/2} (650400 / sqrt q + 112). The theorem is proved conditionally on
+    two cited inputs, taken as explicit hypotheses and never as axioms. HelfgottInput is
+    Platt's verification of the generalized Riemann hypothesis for Dirichlet L-functions as
+    Helfgott quotes it in Section 1.2 of the paper: every zero with 0 < Re s < 1 of the
+    L-function of a primitive character mod q lies on Re s = 1/2 up to height 10^8/q for odd
+    q <= 3 · 10^5, and up to height max(10^8/q, 200 + 7.5 · 10^7/q) for even q <= 4 · 10^5.
+    BookZeroCount is the zero counting bound of display 3.95 of Helfgott's book, Part I, page
+    86: for chi primitive and T >= 1, N(T, chi) = (T / 2 pi) log(qT / 2 pi e) up to an error of
+    absolute value at most 0.15 log qT + 3.389. Neither input is proved here. Ternary Goldbach
+    is Helfgott's theorem and binary Goldbach is open; neither is claimed. Claude and Codex
+    agents wrote the Lean code, with ported PrimeNumberTheoremAnd files credited to their
+    authors in PORTING.md; it is offered for human audit.
+  authors:
+    - "Steve Hubbard"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Steve Hubbard"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11P32", "11L20", "11M26"]
+
+sources:
+  - title: "Major arcs for Goldbach's problem"
+    authors:
+      - "H. A. Helfgott"
+    id: "arXiv:1305.2897"
+    type: "preprint"
+    location: "arXiv 1305.2897v4, Section 1.1, Theorem 1.1 on page 3; the GRH verification quoted in Section 1.2"
+    relationship: "formalizes"
+    note: >-
+      Formalizes Theorem 1.1 with the weight eta heart read as one sided, as described in the
+      fidelity block, from the two cited inputs HelfgottInput and BookZeroCount. The other
+      results of the paper are not compared here, and the book version of the major arcs, arXiv
+      1501.05438, was not compared. The author has not been contacted about this formalization.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "The ternary Goldbach problem"
+    authors:
+      - "H. A. Helfgott"
+    id: "arXiv:1501.05438"
+    type: "book"
+    location: "book draft of December 15, 2019, Part I, Section 3.7.3.3, display 3.95 on page 86, with displays 3.62 and 3.63"
+    relationship: "other"
+    note: >-
+      Cited input. Display 3.95, the count of zeros of L(s, chi) for chi primitive and T >= 1
+      with error 0.15 log qT + 3.389, is the hypothesis BookZeroCount, with the book's
+      definition of N(T, chi): zeros with 0 < Re s < 1 and 0 <= Im s <= T, counted with
+      multiplicity and with half weight at Im s = 0 or T. It is not proved here.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "PrimeNumberTheoremAnd"
+    authors:
+      - "the PrimeNumberTheoremAnd project contributors"
+      - "Arend Mellendijk"
+    id: "https://github.com/AlexKontorovich/PrimeNumberTheoremAnd"
+    type: "formalization"
+    location: "commit c39a751132c88b6e8080b74c74023fd95b3d8be0, files under LeanLab/PNTPort/StrongPNT/ and LeanLab/PNTSieve/"
+    relationship: "other"
+    note: >-
+      Fifteen files under LeanLab/PNTPort/StrongPNT, Mellin and residue calculus on
+      rectangles, bounds for zeta, the conjugation symmetry of zeta and the strong prime number
+      theorem, written by the PrimeNumberTheoremAnd contributors, and five files under
+      LeanLab/PNTSieve, the Selberg sieve and the Brun-Titchmarsh inequality, written by Arend
+      Mellendijk, are ported from this Apache-2.0 project with small fixes for Mathlib
+      v4.35.0-rc3, listed in PORTING.md; each file carries a notice. Bridge.lean,
+      Tactic/LinearCombinationPrime.lean, a re-export of Mathlib's, and BrunTitchmarshAP.lean
+      in those folders are lab-written.
+    license: "Apache-2.0"
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "https://github.com/leanprover-community/mathlib4/tree/v4.35.0-rc3"
+    relationship: "library used"
+    note: >-
+      Dirichlet characters, DirichletCharacter.LFunction, the von Mangoldt function and the
+      Fourier transform are Mathlib's, at v4.35.0-rc3.
+  - id: "https://github.com/sthubbar/goldbach-lean/tree/main/entries/helfgott62"
+    relationship: "registered entry of this repository on Helfgott's proof of ternary Goldbach"
+    note: "Lemma 6.1 and Proposition 6.2 of Helfgott's ternary Goldbach paper, the minor arcs to major arcs step."
+  - id: "https://github.com/sthubbar/goldbach-lean/tree/main/entries/helfgottplatt2013"
+    relationship: "registered entry of this repository on the numerical verification of ternary Goldbach"
+    note: "Proth's criterion and Theorem 4.1 of Helfgott and Platt 2013, ternary Goldbach up to 8.875 · 10^30 from the paper's computations as hypotheses."
+
+status:
+  scope: >-
+    Formalized: Theorem 1.1 of the paper, major_arcs_of_book_zero_count, from BookZeroCount,
+    with HelfgottInput a hypothesis of the statement itself. Not formalized: the two cited
+    inputs, that is Platt's verification of GRH and the zero count of the book's display 3.95;
+    Theorems 1.2 and 1.3 and the other weights of the paper; the minor arcs and ternary
+    Goldbach, which is Helfgott's theorem; and binary Goldbach, which remains open.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.5 (claude-opus-5-5), Anthropic"]
+      framework: "Claude Cowork"
+      tool_setup: >-
+        Autonomous agents of the Lean Lab read the paper and the book, wrote the statements
+        from them, decomposed the proof of Theorem 1.1 into leaf lemmas, proved them, and ran
+        lake build. A packaging agent ported the files to Lean 4 v4.35.0-rc3 and Mathlib
+        v4.35.0-rc3, removed the declarations that rest on unproved lab statements, and ran
+        the Lean kernel and the Comparator. No native_decide.
+      cost:
+        wall_time: "agent runs over 2026-10-20 to 2026-12-12, and packaging on 2026-12-12"
+        spend_usd: "subscription-based"
+        hardware: "API-only, cloud sandbox and a desktop workstation"
+      prompting_notes: >-
+        The agents ran under a standing research brief to formalize published results related
+        to Goldbach's problem and the inputs they cite, recording every cited input until
+        proved.
+    - method: "agent"
+      models: ["Codex, OpenAI"]
+      framework: "Codex"
+      tool_setup: >-
+        Codex prover agents of the Lean Lab wrote files and proof bodies in lab tasks, as their
+        headers and PORTING.md say, among them the final assembly of Theorem 1.1 from
+        BookZeroCount, the gamma function files under LeanLab/HardyLittlewood1923, and a
+        source audit of Lemma 4.2 of the paper.
+  spend_usd: "subscription-based"
+  notes: >-
+    Steve Hubbard directed the project and decided what to publish. Claude and Codex wrote the
+    Lean code, see PORTING.md; the ported files are credited to their authors there and in the
+    repository NOTICE. No file here contains a placeholder proof outside the Challenge file. No
+    human expert has reviewed the mathematics.
+
+fidelity:
+  divergences: >-
+    The compared theorem has exactly the two cited inputs as hypotheses, BookZeroCount as an
+    argument and HelfgottInput inside the statement, and no axiom beyond propext,
+    Classical.choice and Quot.sound. The one sided weight: eta heart is e^{-t^2/2} for t > 0
+    and 0 otherwise. The paper's weights map R+ to C and its sums run over n >= 1, so this is
+    the paper's function extended by 0. The paper remarks after the theorem that the transform
+    of eta heart at -delta is sqrt(2 pi) e^{-2 pi^2 delta^2}, the value for the Gaussian on the
+    whole line; that remark fails for the one sided weight, as the lab proves at delta = 0.
+    Theorem 1.1 is arithmetically right only with the one sided transform, so the zero
+    extension is the faithful reading, and the main term uses the transform of the one sided
+    weight, normalized as printed, f hat(t) = integral of e(-xt) f(x) dx. The bound |E| <= B is
+    stated as the norm of the sum minus the main term being at most B x; |delta| <= 4r/q is
+    written 4 · 300000 / q; q >= 1 is carried as q nonzero. HelfgottInput is Platt's
+    verification of GRH for Dirichlet L-functions as Helfgott quotes it in Section 1.2 of
+    arXiv 1305.2897v4, for primitive characters mod q, with the two heights for odd and even
+    q; Platt's own paper is not the cited text, and the quotation is the source this entry
+    cites. BookZeroCount is display 3.95 of the book, Part I, page 86, for chi primitive and
+    T >= 1; the book's footnote takes the constants as half of Trudgian's two sided bound at
+    eta = 0.20. On the constants: 0.15 log qT + 3.389 is exactly half of the entry at
+    eta = 0.20 of the table of Trudgian's 2012 preprint, arXiv 1206.1844v1, while the
+    published table, Mathematics of Computation 84, 2015, gives 0.149 log qT + 3.414 when
+    halved. The book's bound is stronger than the published one exactly when qT < e^25, about
+    7.2 · 10^10, and the constant 3.42 in place of 3.389 follows from the published table for
+    every qT. The proof does not close with 3.42: replacing 3.389 by 3.42 throughout breaks
+    two tight steps of the book's own printed chain, the coefficient 3.242 of Part IV,
+    page 434, and the factor 1.52 of display 16.21, so the hypothesis keeps the book's 3.389
+    exactly as printed. Bennett, Martin, O'Bryant and Rechnitzer, arXiv 2005.02989, report a
+    gap in Trudgian's proof. BookZeroCount therefore stays a named hypothesis. Binary
+    Goldbach is open.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "AI packaging agent: an instance of Claude Opus 5.5, claude-opus-5-5, Anthropic; not a human reviewer"
+  notes: >-
+    Status is self-assessed: every check was done by AI agents, so it is not an independent
+    review and not a human expert review. An AI audit read Theorem 1.1 on page 3 of arXiv
+    1305.2897v4, the GRH verification quoted in Section 1.2, display 3.95 and the definition
+    of N(T, chi) in Part I of the book, and the tables of Trudgian's 2012 preprint and 2015
+    paper, and found the Lean statements match them, with the one sided weight as described
+    under fidelity. The axioms of the compared theorem are propext, Classical.choice and
+    Quot.sound. No human expert and not the author has reviewed the entry.
+
+alignment:
+  namespace: "LeanLab"
+  statements:
+    - source: "Helfgott, Major arcs for Goldbach's problem, arXiv 1305.2897v4, Theorem 1.1 on page 3, from the cited GRH verification and the book's zero count 3.95"
+      lean: "LeanLab.HelfgottMajor.SplitGaussian123.major_arcs_of_book_zero_count"
+      module: "ChallengeHelfgottMajor"
+      status: "proved"
+
+acknowledgements: "Mathlib and the Lean FRO; the PrimeNumberTheoremAnd contributors and Arend Mellendijk; H. A. Helfgott for the paper and the book; D. J. Platt for the GRH verification; T. Trudgian."
