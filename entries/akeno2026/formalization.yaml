@@ -13,7 +13,9 @@ project:
     0 <= n <= X of Lambda(n) e((alpha + b/d) n) w(n/X) is at most
     C X^{2+epsilon} (D/q + qD/X + D^2 X^{-1/3}), where Lambda is the von Mangoldt function and
     e(x) = exp(2 pi i x). These are the hypotheses of the paper's theorem, stated as explicit
-    hypotheses; there is no cited input and no axiom, so the theorem is unconditional. Theorem
+    hypotheses; there is no cited input, so the theorem is unconditional. It uses no custom
+    axiom: only Lean's standard axioms propext, Classical.choice and Quot.sound, which the real
+    floor in the compared definitions needs. Theorem
     1.1 of the paper, the level of distribution of Goldbach primes, is not formalized; binary
     Goldbach is open and is not claimed. AI agents wrote the Lean code, Codex, DeepSeek and
     Claude, as listed in PORTING.md, and it is offered for human audit.
@@ -61,6 +63,16 @@ related_formalizations:
     note: >-
       The von Mangoldt function, ContDiff, the complex exponential and Finset sums are
       Mathlib's, at v4.35.0-rc3.
+  - id: "https://github.com/sthubbar/lean-lab/tree/120103be918eb80ba74faab694c0c31ccbbe8336"
+    relationship: "adapts"
+    note: >-
+      The earlier Lean development of this proof, by the same author, pinned at commit
+      120103be918eb80ba74faab694c0c31ccbbe8336. The fifteen modules under LeanLab/Akeno2026
+      were ported from it to the Lean module system and Mathlib v4.35.0-rc3, as PORTING.md
+      lists, with two Fourier decay lemmas that rc3 lacks ported into Decomp86. The lab's root
+      akeno_thm2_1_assembled proves the older weaker form with D^2/q; the compared theorem
+      akeno_thm2_1_printed reuses that proof term up to the final weakening step and states the
+      printed bound with D/q.
 
 status:
   scope: >-
@@ -109,7 +121,7 @@ fidelity:
     The sum over d ~ D is over integers d with D < d <= 2D, written Finset.Ioc of the floors
     of D and 2D; the sum over b in Z/dZ is over b in Finset.range d; the sum over n is over
     Finset.range of the floor of X plus 1, which equals the full sum because w is supported on
-    [0, 1] and Lambda(0) = 0. The bound << is an explicit constant C >= 0 that depends only on
+    [0, 1] and Lambda(0) = 0. The bound << is an existential constant C >= 0 that depends only on
     epsilon and w. X >= 1 and D > 0 are explicit hypotheses, implicit in the paper. The
     compared theorem uses no axiom beyond propext, Classical.choice and Quot.sound. The lab's
     root, akeno_thm2_1_assembled, proves the weaker older form with D^2/q; the compared
