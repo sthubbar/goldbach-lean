@@ -1,0 +1,24 @@
+{
+  "challenge_module": "ChallengeTogashiUchiyama1964",
+  "solution_module": "SolutionTogashiUchiyama1964",
+  "theorem_names": [
+    "LeanLab.AlmostPrimeSums.Decomp1544c.togashiUchiyama_of_lemma4",
+    "LeanLab.AlmostPrimeSums.Decomp1544c.togashiUchiyama_theorem"
+  ],
+  "definition_names": [
+    "LeanLab.AlmostPrimeSums.TogashiUchiyamaSection5.Aset",
+    "LeanLab.AlmostPrimeSums.TogashiUchiyamaSection5.sieved",
+    "LeanLab.AlmostPrimeSums.TogashiUchiyamaSection5.S1set",
+    "LeanLab.AlmostPrimeSums.TogashiUchiyamaScale.Q",
+    "LeanLab.AlmostPrimeSums.TogashiUchiyamaScale.Cpaper",
+    "LeanLab.AlmostPrimeSums.TogashiUchiyamaScale.Apaper",
+    "LeanLab.AlmostPrimeSums.TogashiUchiyamaScale.M",
+    "LeanLab.AlmostPrimeSums.TogashiUchiyamaScale.LowerSieveInput",
+    "LeanLab.AlmostPrimeSums.Decomp1544b.Ttwin"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,19 @@
+name = "togashiuchiyama1964"
+version = "0.1.0"
+defaultTargets = ["ChallengeTogashiUchiyama1964", "SolutionTogashiUchiyama1964"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.35.0-rc3"
+
+[[lean_lib]]
+name = "LeanLab"
+
+[[lean_lib]]
+name = "ChallengeTogashiUchiyama1964"
+roots = ["ChallengeTogashiUchiyama1964"]
+
+[[lean_lib]]
+name = "SolutionTogashiUchiyama1964"
+roots = ["SolutionTogashiUchiyama1964"]

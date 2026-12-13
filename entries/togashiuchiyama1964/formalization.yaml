@@ -1,0 +1,170 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Togashi and Uchiyama: large even numbers as sums of two almost primes of order three"
+  description: >-
+    A Lean 4 proof of the Theorem of A. Togashi and S. Uchiyama, On the representation of
+    large even integers as sums of two almost primes. I, J. Fac. Sci. Hokkaido Univ. Ser. I
+    Math. 18 (1964), page 60, in the form of the paper's Section 5: every sufficiently large
+    even N is n + (N - n) with 1 < n < N - 1, n coprime to N, and n and N - n each with at
+    most three prime factors counted with multiplicity. The proof is conditional on one input,
+    the paper's own Lemma 4 on page 63, a lower bound for the sifted set S_1 = P(N^{1/6})
+    whose proof the paper only sketches. Lemma 4 is an explicit hypothesis of the compared
+    theorems, LowerSieveInput Ttwin epsilon, and never an axiom; it is not proved here. Every
+    other step of the paper is proved: Lemma 3, Lemma 5 and the summed Selberg upper sieve
+    bound of Section 3, the bound I(epsilon) < 79.3026, the bound for S_3, and the counting
+    of Section 5. Binary Goldbach is open and is not claimed. Claude and Codex agents wrote
+    the Lean code, with ported PrimeNumberTheoremAnd files credited to their author in
+    PORTING.md and THIRD_PARTY.md; it is offered for human audit.
+  authors:
+    - "Steve Hubbard"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Steve Hubbard"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11P32", "11N36"]
+
+sources:
+  - title: "On the representation of large even integers as sums of two almost primes. I"
+    authors:
+      - "Akiyo Togashi"
+      - "Saburô Uchiyama"
+    id: "https://hdl.handle.net/2115/56055"
+    type: "article"
+    location: "Journal of the Faculty of Science, Hokkaido University, Ser. I Mathematics 18 (1964), 60-68; the Theorem on page 60, Lemma 4 on page 63, Lemma 5 and Section 3 on pages 63 to 65, Section 5 on pages 67 and 68"
+    relationship: "formalizes"
+    note: >-
+      Formalizes the Theorem of page 60 in the form proved in Section 5, conditional on the
+      paper's Lemma 4. Fidelity notes. First, Lemma 4 is printed as
+      S_1 > 26.4612 A_N phi(N)/log^2 N + O(phi(N)(log log N)^2/log^3 N); the hypothesis
+      LowerSieveInput Ttwin epsilon asks only that, eventually for even N,
+      S_1 > (26.4612 - epsilon) A_N phi(N)/log^2 N. This epsilon form is weaker than the
+      printed O-term, since A_N is bounded below by a positive constant (proved), so the
+      printed Lemma 4 implies LowerSieveInput Ttwin epsilon for every epsilon > 0. The root
+      theorem togashiUchiyama_of_lemma4 lets the prover choose epsilon, with 0 < epsilon <
+      1/30, and the wrapper togashiUchiyama_theorem takes Lemma 4 for every epsilon > 0.
+      Second, the conclusion adds that n is coprime to N, which the Theorem of page 60 does
+      not state and Section 5 provides. Third, the hypothesis is not vacuous: Lemma 5 and the
+      summed upper sieve bound (upperSieveInput_of_leaves, by the Selberg sieve, Lemma 1,
+      Lemma 3 and the Mertens estimates), the numerical bound I(epsilon) < 79.3026, the S_3
+      bound and the counting of Section 5 are all proved, so only Lemma 4 is assumed. T is the
+      twin prime product of page 61, Ttwin, and A_N is Apaper Ttwin N. The paper notes that
+      the result is originally due to A. I. Vinogradov. The authors have not been contacted
+      about this formalization.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "PrimeNumberTheoremAnd"
+    authors:
+      - "the PrimeNumberTheoremAnd project contributors"
+      - "Arend Mellendijk"
+    id: "https://github.com/AlexKontorovich/PrimeNumberTheoremAnd"
+    type: "formalization"
+    location: "commit c39a751132c88b6e8080b74c74023fd95b3d8be0, files under LeanLab/PNTSieve/"
+    relationship: "other"
+    note: >-
+      Four files under LeanLab/PNTSieve, AuxResults.lean, Basic.lean, Selberg.lean and
+      SelbergBounds.lean, the Selberg sieve written by Arend Mellendijk, are ported from this
+      Apache-2.0 project with small fixes for Mathlib v4.35.0-rc3, as in the registered
+      helfgottmajor entry; each file carries its copyright notice. See THIRD_PARTY.md.
+    license: "Apache-2.0"
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "https://github.com/leanprover-community/mathlib4/tree/v4.35.0-rc3"
+    relationship: "library used"
+    note: >-
+      ArithmeticFunction.cardFactors, Euler's totient, the Euler–Mascheroni constant,
+      products over Nat.Primes and the filter atTop are Mathlib's, at v4.35.0-rc3.
+  - id: "https://github.com/sthubbar/goldbach-lean/tree/main/entries/helfgottmajor"
+    relationship: "registered entry of this repository that shares files"
+    note: >-
+      The PNTSieve files and the ChenExplicit, Common and HeathBrown1985 support files are
+      copied from the helfgottmajor entry unchanged.
+  - id: "https://github.com/sthubbar/goldbach-lean/tree/main/entries/dudek2017"
+    relationship: "registered entry of this repository on sums of a prime and an almost prime"
+    note: "Shares AlmostPrimes/DDLemma22.lean, the prime sum step of Dudek and Dunn's Lemma 2.2."
+
+status:
+  scope: >-
+    Formalized: the Theorem of page 60 in the Section 5 form with (n, N) = 1, as
+    togashiUchiyama_of_lemma4 and togashiUchiyama_theorem, from the paper's Lemma 4 as an
+    explicit hypothesis; Lemmas 1, 3 and 5, the summed upper sieve bound of Section 3, the
+    numerical bounds of Section 4 and the counting of Section 5. Not formalized: the proof of
+    Lemma 4, which the paper sketches by Buhštab's method; part II of the paper; and binary
+    Goldbach, which remains open.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.5 (claude-opus-5-5), Anthropic"]
+      framework: "Claude Cowork"
+      tool_setup: >-
+        Autonomous agents of the Lean Lab read the paper, wrote the statements from it,
+        decomposed the proof into leaf lemmas, proved them, and ran lake build. A packaging
+        agent ported the files to the Lean module system on Lean 4 v4.35.0-rc3 and Mathlib
+        v4.35.0-rc3 and reworded stale doc comments; the Palomar preflight runs the Lean
+        kernel and the Comparator. No native_decide.
+      cost:
+        wall_time: "agent runs over 2026-10-16 to 2026-11-01, and packaging on 2026-12-13"
+        spend_usd: "subscription-based"
+        hardware: "API-only, cloud sandbox and a desktop workstation"
+      prompting_notes: >-
+        The agents ran under a standing research brief to formalize published results related
+        to Goldbach's problem and the inputs they cite, recording every cited input until
+        proved.
+    - method: "agent"
+      models: ["Codex, OpenAI"]
+      framework: "Codex"
+      tool_setup: >-
+        Codex prover agents of the Lean Lab wrote files and proof bodies in lab tasks, as the
+        file headers say, among them the Section 5 scale and epsilon files, the Decomp1528
+        Mertens estimates, and the leaves and the final assembly of Decomp1544b and
+        Decomp1544c.
+  spend_usd: "subscription-based"
+  notes: >-
+    Steve Hubbard directed the project and decided what to publish. Claude and Codex wrote the
+    Lean code, see PORTING.md; the ported files are credited to their author there, in
+    THIRD_PARTY.md and in the repository NOTICE. No file here contains a placeholder proof
+    outside the Challenge file. No human expert has reviewed the mathematics.
+
+fidelity:
+  divergences: >-
+    Lemma 4 of page 63 is the hypothesis LowerSieveInput Ttwin epsilon, in an epsilon form
+    weaker than the printed O-term, as explained in the source note; it is a hypothesis of
+    the compared theorems and never an axiom. The conclusion adds (n, N) = 1 and
+    1 < n < N - 1, from Section 5. Almost primes of order three are written
+    ArithmeticFunction.cardFactors n <= 3, prime factors counted with multiplicity, the
+    paper's V(n) <= 3. "Sufficiently large even N" is the filter atTop on the natural
+    numbers. The compared theorems use no axiom beyond propext, Classical.choice and
+    Quot.sound.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "AI packaging agent: an instance of Claude Opus 5.5, claude-opus-5-5, Anthropic; not a human reviewer"
+  notes: >-
+    Status is self-assessed: every check was done by AI agents, so it is not an independent
+    review and not a human expert review. An AI audit read the Theorem on page 60, Lemma 4 on
+    page 63 and Section 5 on pages 67 and 68 and found the Lean statements match them, with
+    the differences listed under fidelity. No human expert and not the authors have reviewed
+    the entry.
+
+alignment:
+  namespace: "LeanLab"
+  statements:
+    - source: "Togashi and Uchiyama 1964, the Theorem on page 60 in the form of Section 5, from Lemma 4 on page 63 at a prover-chosen epsilon"
+      lean: "LeanLab.AlmostPrimeSums.Decomp1544c.togashiUchiyama_of_lemma4"
+      module: "ChallengeTogashiUchiyama1964"
+      status: "proved"
+    - source: "Togashi and Uchiyama 1964, the Theorem on page 60 in the form of Section 5, from Lemma 4 on page 63 for every epsilon > 0"
+      lean: "LeanLab.AlmostPrimeSums.Decomp1544c.togashiUchiyama_theorem"
+      module: "ChallengeTogashiUchiyama1964"
+      status: "proved"
+
+acknowledgements: "Mathlib and the Lean FRO; Arend Mellendijk and the PrimeNumberTheoremAnd contributors; A. Togashi and S. Uchiyama for the paper."
