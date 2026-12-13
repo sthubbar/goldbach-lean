@@ -43,6 +43,21 @@ noncomputable section
 namespace LeanLab.AlmostPrimeSums.Decomp1544a
 open LeanLab.AlmostPrimeSums.TogashiUchiyamaSection5
 
+/-- For r nonzero, reduction from ZMod (n ^ r) to ZMod n is a local ring homomorphism.
+Ported from Mathlib `ZMod.isLocalHom_castHom_pow`, added after v4.35.0-rc3. -/
+theorem isLocalHom_castHom_pow_port {n r : ℕ} [NeZero n] (hr : r ≠ 0) :
+    IsLocalHom (ZMod.castHom (dvd_pow_self n hr) (ZMod n)) where
+  map_nonunit x := by
+    obtain ⟨_, rfl⟩ := ZMod.natCast_zmod_surjective x
+    simp [ZMod.isUnit_iff_coprime, Nat.coprime_pow_right_iff (Nat.pos_of_ne_zero hr)]
+
+/-- ZMod (p ^ r) is a local ring for p prime and r nonzero.
+Ported from the Mathlib instance added after v4.35.0-rc3. -/
+instance isLocalRing_zmod_pow_port (p r : ℕ) [Fact p.Prime] [NeZero r] :
+    IsLocalRing (ZMod (p ^ r)) :=
+  have := isLocalHom_castHom_pow_port (n := p) (NeZero.ne r)
+  (ZMod.castHom (dvd_pow_self p (NeZero.ne r)) (ZMod p)).domain_isLocalRing
+
 /-! ### Lemma 1, p. 61 -/
 
 /-- The residues r mod d with d ∣ r(N - r), computed in ℤ. -/
@@ -906,7 +921,8 @@ theorem Wq_full_sum (N : ℕ) :
       rw [ArithmeticFunction.prodPrimeFactors_apply hprime.ne_zero, hprime.primeFactors, prod_singleton]
       have hp2 : (2 : ℝ) < p := by exact_mod_cast (mem_siftPrimes.mp hp).2.2.1
       field_simp
-      ring
+      have hX := mul_inv_cancel₀ (show (-2 + (p : ℝ)) ≠ 0 by linarith)
+      linear_combination (-1 : ℝ) * hX
 
 /-- At every real cutoff w, Wq is bounded above by the finite product of p divided by p minus 2 over the sifting primes. Section 3 p. 64 and positivity of its summands. -/
 theorem Wq_le_eulerProduct (N : ℕ) (w : ℝ) :

@@ -72,7 +72,10 @@ theorem log_factorial_le_sum (n : ℕ) :
   calc (n.factorial.factorization p : ℝ) * log p ≤
       ((n : ℝ) / ((p : ℝ) - 1)) * log p :=
         mul_le_mul_of_nonneg_right hb (Real.log_nonneg hp1.le)
-    _ = _ := by field_simp; ring
+    _ = _ := by
+      field_simp
+      have hX := mul_inv_cancel₀ (show (-1 + (p : ℝ)) ≠ 0 by linarith)
+      linear_combination ((n : ℝ) * Real.log (p : ℝ)) * hX
 
 /-- LEAF. Legendre lower half: for every natural n,
 n Σ_{p ≤ n} log p / p - θ(n) ≤ log n!.
