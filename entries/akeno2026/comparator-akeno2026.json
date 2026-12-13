@@ -1,0 +1,17 @@
+{
+  "challenge_module": "ChallengeAkeno2026",
+  "solution_module": "SolutionAkeno2026",
+  "theorem_names": [
+    "LeanLab.Akeno2026.Decomp86.akeno_thm2_1_printed"
+  ],
+  "definition_names": [
+    "LeanLab.Akeno2026.e",
+    "LeanLab.Akeno2026.expSumLHS",
+    "LeanLab.Akeno2026.ExpSumBoundPrinted"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -67,6 +67,7 @@ Each entry is its own Lake project, the `project_path` of its Palomar submission
 | `entries/pomerance2011` | `ChallengePomerance2011.lean` | `comparator-pomerance2011.json` | Pomerance's explicit Pólya–Vinogradov inequality: Pomerance 2011, Theorem 1, for a primitive character modulo q > 1 and every interval of integers, with the even and the odd constants; unconditional. |
 | `entries/tchudakov1938` | `ChallengeTchudakov1938.lean` | `comparator-tchudakov1938.json` | Tchudakov 1938, inequality (1): for every M > 0, the number of even n with 6 ≤ n ≤ x that are not a sum of two odd primes is less than C_M x / (log x)^M for every natural x ≥ 2; unconditional. |
 | `entries/togashiuchiyama1964` | `ChallengeTogashiUchiyama1964.lean` | `comparator-togashiuchiyama1964.json` | Togashi and Uchiyama 1964: every large even N is n + (N − n) with (n, N) = 1 and each part having at most three prime factors, from the paper's own Lemma 4 (p. 63) as a named hypothesis, never an axiom. |
+| `entries/akeno2026` | `ChallengeAkeno2026.lean` | `comparator-akeno2026.json` | Akeno 2026, Theorem 2.1, equation (2): the sum over d ∼ D and b mod d of the squared von Mangoldt exponential sum at α + b/d is at most a constant times X^(2+ε)(D/q + qD/X + D²X^(−1/3)); unconditional. |
 
 Note on `entries/bordignonstarichkova2024grh`, PALOMAR-2026-10-28-000016 version 2: see its `NOTE-sieve-input.md` on the level of the sieve input.
 
