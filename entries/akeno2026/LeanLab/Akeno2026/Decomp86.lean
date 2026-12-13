@@ -2662,6 +2662,29 @@ theorem typeII_product_derivatives (w : ℝ → ℝ) (hw : ContDiff ℝ ∞ w)
 open MeasureTheory
 open scoped FourierTransform
 
+/-- The norm of the Fourier transform on the real line is at most the integral of the norm.
+Ported from Mathlib `Real.norm_fourier_le_integral_norm`, added after v4.35.0-rc3. -/
+theorem norm_fourier_le_integral_norm_port (f : ℝ → ℂ) (w : ℝ) :
+    ‖𝓕 f w‖ ≤ ∫ v, ‖f v‖ := by
+  exact VectorFourier.norm_fourierIntegral_le_integral_norm Real.fourierChar _ (innerₗ ℝ) f w
+
+/-- Decay of the Fourier transform of a function with integrable derivatives.
+Ported from Mathlib `Real.one_add_pow_mul_norm_fourier_le`, added after v4.35.0-rc3. -/
+theorem one_add_pow_mul_norm_fourier_le_port {f : ℝ → ℂ} {n : ℕ} (hf : ContDiff ℝ n f)
+    (h'f : ∀ k ≤ n, Integrable (iteratedDeriv k f)) (u : ℝ) :
+    (1 + |u| ^ n) * ‖𝓕 f u‖ ≤
+      (∫ v, ‖f v‖) + ((2 * π) ^ n)⁻¹ * ∫ v, ‖iteratedDeriv n f v‖ := by
+  rw [one_add_mul]
+  apply add_le_add (norm_fourier_le_integral_norm_port f u)
+  rw [inv_mul_eq_div, le_div_iff₀ (by positivity)]
+  calc
+    _ = (2 * π * |u|) ^ n * ‖𝓕 f u‖ := by rw [mul_pow]; ring
+    _ = ‖𝓕 (iteratedDeriv n f) u‖ := by
+      rw [Real.fourier_iteratedDeriv hf (fun k hk ↦ h'f k (mod_cast hk)) le_rfl, norm_smul,
+        norm_pow]
+      simp [abs_of_nonneg pi_nonneg]
+    _ ≤ _ := norm_fourier_le_integral_norm_port _ u
+
 /-- Pages 4 and 6, an explicit Fourier bound from a common bound for the derivatives. -/
 theorem weightFourier_decay_of_derivative_bound (w : ℝ → ℝ) (hw : ContDiff ℝ ∞ w)
     (hs : Function.support w ⊆ Set.Icc 0 1) (k : ℕ) {B : ℝ} (hB : 0 ≤ B)
@@ -2710,7 +2733,7 @@ theorem weightFourier_decay_of_derivative_bound (w : ℝ → ℝ) (hw : ContDiff
     calc
       _ ≤ ‖∫ x in Set.Icc (0 : ℝ) 1, ‖iteratedDeriv i f x‖‖ := le_abs_self _
       _ ≤ B := by simpa using hbound
-  have hdec := Real.one_add_pow_mul_norm_fourier_le (n := k)
+  have hdec := one_add_pow_mul_norm_fourier_le_port (n := k)
     (hf.of_le (by exact_mod_cast le_top)) (fun i hi => hdi i) t
   have hdec' : (1 + |t| ^ k) * ‖𝓕 f t‖ ≤ (1 + ((2 * π) ^ k)⁻¹) * B := by
     calc
