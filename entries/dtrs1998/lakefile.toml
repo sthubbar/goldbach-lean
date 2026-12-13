@@ -1,0 +1,19 @@
+name = "dtrs1998"
+version = "0.1.0"
+defaultTargets = ["ChallengeDtRS1998", "SolutionDtRS1998"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.35.0-rc3"
+
+[[lean_lib]]
+name = "LeanLab"
+
+[[lean_lib]]
+name = "ChallengeDtRS1998"
+roots = ["ChallengeDtRS1998"]
+
+[[lean_lib]]
+name = "SolutionDtRS1998"
+roots = ["SolutionDtRS1998"]
