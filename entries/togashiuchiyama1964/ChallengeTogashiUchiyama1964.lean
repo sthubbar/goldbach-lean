@@ -15,7 +15,7 @@ The paper proves it in Section 5, pp. 67 and 68, from its Lemma 4 of p. 63, a lo
 the sifted set `S₁ = P(N^{1/6})` whose proof the paper only sketches, following Buhštab. Here
 Lemma 4 is the named hypothesis `LowerSieveInput Ttwin ε` of both theorems, stated openly in
 their types and never assumed globally.
-Every other step, including Lemma 5 (the Selberg upper sieve sum), the bound `I(ε) < 79.3026`,
+Every other step, including Lemma 5 in an epsilon form (the Selberg upper sieve sum), the bound `I(ε) < 79.3026`,
 the `S₃` bound and the counting of Section 5, is proved in the solution.
 
 The target theorems are:
