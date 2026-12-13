@@ -9,13 +9,12 @@ read through a text extraction of the scan; QUESTIONs in STATEMENTS.md.
 
 * Theorem 1: for 1 < γ < 3/2, the number E_γ(N) of n ≤ N such that
   |p₁ + p₂ − exp((log n)^γ)| < 1 has no solution in odd primes satisfies
-  E_γ(N) ≪ N exp(−c (log N)^{3−2γ}) for some c > 0. Stated as the Prop `Theorem1`;
-  the lab's cited form of it is not part of this copy, see PORTING.md.
-* PROVED: Theorem 1 gives density zero; a solution gives an even Goldbach number,
+  E_γ(N) ≪ N exp(−c (log N)^{3−2γ}) for some c > 0. CITED, unproved (removed in this port).
+* PROVED in full: Theorem 1 gives density zero; a solution gives an even Goldbach number,
   a sum of two odd primes, within distance 1 of exp((log n)^γ), and that even integer is unique,
   our reading of the paper's remark that almost all of its even neighbours ṽ_n are Goldbach
   numbers; the abstract itself says only for almost all n.
-* Theorem 2, the exponential sum bound, is stated in `State1539Data264`.
+* Theorem 2, the exponential sum bound, is not stated: its α range was not legible.
 
 AI-written Lean code, Claude, 2026-10-17. Checked only by the Lean kernel.
 Binary Goldbach itself is OPEN.
@@ -48,6 +47,7 @@ theorem Eγ_le (γ : ℝ) (N : ℕ) : Eγ γ N ≤ N := by
 def Theorem1 : Prop :=
   ∀ γ : ℝ, 1 < γ → γ < 3 / 2 → ∃ c : ℝ, 0 < c ∧ ∃ C : ℝ, ∀ N : ℕ, 2 ≤ N →
     (Eγ γ N : ℝ) ≤ C * N * Real.exp (-c * Real.log N ^ (3 - 2 * γ))
+
 
 /-- Theorem 1 gives density zero for each `γ` in the range. -/
 theorem densityZero_of_theorem1 (h : Theorem1) {γ : ℝ} (h1 : 1 < γ) (h2 : γ < 3 / 2) :

@@ -15,8 +15,8 @@ The derivative inputs are exported together as `section8_derivative_inputs` with
 Theorem 2 remains CONDITIONAL ON the cited Karacuba Lemma 10.
 AI wrote the task140 proof bodies using GPT-6 Codex.
 
-The provable structure of §8 is split into LEAF lemmas and ASSEMBLIES; in this copy every leaf
-is proved. Each assembly has a real proof of its own and is CONDITIONAL ON the leaves it uses, and on the
+The provable structure of §8 is split into LEAF sorries and ASSEMBLIES. Each assembly has a
+real proof with no unproved step of its own and is CONDITIONAL ON the leaves it uses, and on the
 State1539 statements it takes as hypotheses.
 
 Chain:
@@ -85,7 +85,7 @@ noncomputable def upperB (γ θ A N : ℝ) : ℝ :=
 noncomputable def Sset (γ θ A N : ℝ) : Finset ℕ :=
   (Finset.Icc 1 (kN γ N - 1)).filter (fun s : ℕ => lowerB γ θ A N ≤ s ∧ (s : ℝ) ≤ upperB γ θ A N)
 
-/-! ### Proved helpers -/
+/-! ### Proved helpers, fully proved -/
 
 theorem Q_s0 (γ : ℝ) : ∀ s : ℕ, Q γ s 0 = q s
   | 0 => by simp [Q, q]
