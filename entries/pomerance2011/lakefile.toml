@@ -1,0 +1,19 @@
+name = "pomerance2011"
+version = "0.1.0"
+defaultTargets = ["ChallengePomerance2011", "SolutionPomerance2011"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.35.0-rc3"
+
+[[lean_lib]]
+name = "LeanLab"
+
+[[lean_lib]]
+name = "ChallengePomerance2011"
+roots = ["ChallengePomerance2011"]
+
+[[lean_lib]]
+name = "SolutionPomerance2011"
+roots = ["SolutionPomerance2011"]

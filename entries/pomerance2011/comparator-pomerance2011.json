@@ -1,0 +1,13 @@
+{
+  "challenge_module": "ChallengePomerance2011",
+  "solution_module": "SolutionPomerance2011",
+  "theorem_names": [
+    "LeanLab.HelfgottMajor.PomeranceInt682.pomerance_theorem_1_int"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
