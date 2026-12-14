@@ -16,8 +16,8 @@ with the constant `(8n)^(0.5 n l)` is PROVED here.
 
 * `karTStar`: NEW DEFINITION, the sum `T_1*` of the enunciation of Lemma 6 p. 97.
 * `karOmega`: NEW DEFINITION, the region `Ω_y` p. 98.
-* `karTaylorCoeff_top`: PROVED, display (28) p. 98, `Y_{n+1} = m α_{n+1}`.
-* `karLemma2_box_pointwise`, `karLemma2_box_integration`: PROVED, p. 98 to 99, the perturbation
+* `karTaylorCoeff_top_w`: PROVED, display (28) p. 98, `Y_{n+1} = m α_{n+1}`.
+* `karLemma2_box_pointwise_w`, `karLemma2_box_integration_w`: PROVED, p. 98 to 99, the perturbation
   on `Ω_y` with the explicit constant `π n` and the integration over `Ω_y`.
 * `karLemma2_weighted_cube_moment_le`, `karLemma2_extra_phase`: PROVED, p. 103, Lemma 4 of
   Chapter I: the fixed top coefficient does not increase the mean value.
@@ -26,14 +26,14 @@ with the constant `(8n)^(0.5 n l)` is PROVED here.
 * `leaf_karLemma2_elimination`: PROVED in unit weyl2-elim, was a LEAF, p. 99 to 100, the
   triangular elimination with explicit `D = (n+1)!/(r-1)!` and error constant, by a strong
   downward induction over an abstract triangular system, `elim_tri` and `elim_tri_geom`.
-* `karLemma2_count_near_integers`: PROVED, a counting lemma in the place of Chapter I Lemma 8c
+* `karLemma2_count_near_integers_w`: PROVED, a counting lemma in the place of Chapter I Lemma 8c
   p. 27 to 28, with the bound `(4 δ q + 1)(2 M P'/q + 1)`.
-* `karLemma2_overlap_count`: PROVED from the last two, p. 99 to 101, the overlap count
+* `karLemma2_overlap_count_w`: PROVED from the last two, p. 99 to 101, the overlap count
   `H = (8n)^(n^3) m (1 + q P^(1-r-ρ'))(P/q + 1)`.
-* `karLemma2_display30`, `karLemma2_display34`: PROVED, p. 102 and p. 104, with explicit constants.
-* `karLemma2_parameters`: PROVED, p. 102 to 105, the choice of parameters and the final
+* `karLemma2_display30_w`, `karLemma2_display34_w`: PROVED, p. 102 and p. 104, with explicit constants.
+* `karLemma2_parameters_w`: PROVED, p. 102 to 105, the choice of parameters and the final
   arithmetic with the explicit constant `(8n)^(0.5 n l)`, real numbers only.
-* `karLemma2_overlap_count_and_parameters`: PROVED from the overlap count and the parameters.
+* `karLemma2_overlap_count_and_parameters_w`: PROVED from the overlap count and the parameters.
 * `leaf_karLemma2_power_mean_bound_of_leaves`: the parent leaf verbatim, PROVED from the two
   leaves and `KarLemma1`.
 
@@ -62,7 +62,7 @@ def karOmega (n P : ℕ) (ρ' : ℝ) (c : ℕ → ℝ) : Set (Fin n → ℝ) :=
       (c ((j : ℕ) + 1) + (P : ℝ) ^ (-(((j : ℕ) + 1 : ℕ) : ℝ) - ρ') / 2)
 
 /-- PROVED: display (28) p. 98, "in particular `Y_{n+1} = m α_{n+1}`". -/
-theorem karTaylorCoeff_top (m n : ℕ) (α : ℕ → ℝ) (y : ℕ) :
+theorem karTaylorCoeff_top_w (m n : ℕ) (α : ℕ → ℝ) (y : ℕ) :
     karTaylorCoeff m n α y (n + 1) = m * α (n + 1) := by
   unfold karTaylorCoeff
   rw [Finset.sum_eq_single (n + 1)]
@@ -90,8 +90,8 @@ private theorem sum_range_succ_cast (n : ℕ) :
 for any such point" and "It follows from this that
 `|S_1*(y)|^(2b(k+h)) ≪ |T_1*|^(2b(k+h)) + Y^(2b(k+h))`", in explicit form: for every point `β` of
 the region `Ω` round `(c 1, ..., c n)` the sum with coefficients `c` satisfies
-`|S|^(2B) ≤ 2^(2B-1) (|T_1*(β)|^(2B) + (π n P^(1-ρ'))^(2B))`. From `karLemma2_coeff_perturb`. -/
-theorem karLemma2_box_pointwise (n P B : ℕ) (hP : 0 < P) (ρ' : ℝ) (c : ℕ → ℝ)
+`|S|^(2B) ≤ 2^(2B-1) (|T_1*(β)|^(2B) + (π n P^(1-ρ'))^(2B))`. From `karLemma2_coeff_perturb_w`. -/
+theorem karLemma2_box_pointwise_w (n P B : ℕ) (hP : 0 < P) (ρ' : ℝ) (c : ℕ → ℝ)
     (β : Fin n → ℝ) (hβ : β ∈ karOmega n P ρ' c) :
     ‖∑ x ∈ Finset.Icc 1 P, eC (∑ s ∈ Finset.Icc 1 (n + 1), c s * (x : ℝ) ^ s)‖ ^ (2 * B) ≤
       2 ^ (2 * B - 1) *
@@ -116,7 +116,7 @@ theorem karLemma2_box_pointwise (n P B : ℕ) (hP : 0 < P) (ρ' : ℝ) (c : ℕ 
       ← Fin.sum_univ_eq_sum_range (fun i => c' (i + 1) * (x : ℝ) ^ (i + 1)) n]
     congr 1
     exact Finset.sum_congr rfl fun j _ => by rw [hc'fin]
-  have hpert := karLemma2_coeff_perturb n P c c'
+  have hpert := karLemma2_coeff_perturb_w n P c c'
   rw [hT] at hpert
   have hterm : ∀ x ∈ Finset.Icc 1 P, ∑ s ∈ Finset.Icc 1 (n + 1), |c s - c' s| * (x : ℝ) ^ s ≤
       n * ((P : ℝ) ^ (-ρ') / 2) := by
@@ -191,9 +191,9 @@ private theorem karOmega_volume (n P : ℕ) (hP : 0 < P) (ρ' : ℝ) (c : ℕ �
     linarith
 
 /-- PROVED: Vinogradov 1947 Chapter VI p. 98 to 99, from "Since `e(β) = 1 + O(|β|)`" to the display
-after "we obtain" on p. 99, in explicit form. The pointwise bound `karLemma2_box_pointwise` is
+after "we obtain" on p. 99, in explicit form. The pointwise bound `karLemma2_box_pointwise_w` is
 integrated over the box of volume `V = P^(-n(n+1)/2 - n ρ')` and divided by `V`. -/
-theorem karLemma2_box_integration (n P B : ℕ) (hP : 0 < P) (ρ' : ℝ) (c : ℕ → ℝ) :
+theorem karLemma2_box_integration_w (n P B : ℕ) (hP : 0 < P) (ρ' : ℝ) (c : ℕ → ℝ) :
     ‖∑ x ∈ Finset.Icc 1 P, eC (∑ s ∈ Finset.Icc 1 (n + 1), c s * (x : ℝ) ^ s)‖ ^ (2 * B) ≤
       2 ^ (2 * B - 1) *
         ((P : ℝ) ^ (((n * (n + 1) : ℕ) : ℝ) / 2 + n * ρ') *
@@ -211,7 +211,7 @@ theorem karLemma2_box_integration (n P B : ℕ) (hP : 0 < P) (ρ' : ℝ) (c : �
           / 2 ^ (2 * B - 1) - (Real.pi * n * (P : ℝ) ^ (1 - ρ')) ^ (2 * B) ≤
         ‖karTStar n P (c (n + 1)) β‖ ^ (2 * B) := by
     intro β hβ
-    have h := karLemma2_box_pointwise n P B hP ρ' c β hβ
+    have h := karLemma2_box_pointwise_w n P B hP ρ' c β hβ
     rw [sub_le_iff_le_add, div_le_iff₀' h2pos]
     exact h
   have hge := MeasureTheory.setIntegral_ge_of_const_le_real hcompact.measurableSet
@@ -930,7 +930,7 @@ a slightly different shape of the bound. Let `M > 0`, `δ ≥ 0`, `α = a M / q 
 `δ` of an integer is at most `(4 δ q + 1)(2 M P'/q + 1)`. Proof: cut the range into blocks of
 `[q/(2M)] + 1` consecutive integers; for two different `t, t'` of a block `α (t - t')` is at
 distance at least `1/(2q)` from every integer, so the block holds at most `4 δ q + 1` solutions. -/
-theorem karLemma2_count_near_integers (M : ℕ) (hM : 0 < M) (δ : ℝ) (hδ : 0 ≤ δ) (a : ℤ) (q : ℕ)
+theorem karLemma2_count_near_integers_w (M : ℕ) (hM : 0 < M) (δ : ℝ) (hδ : 0 ≤ δ) (a : ℤ) (q : ℕ)
     (θ : ℝ) (hg : Int.gcd a q = 1) (hq : 0 < q) (hθ : |θ| ≤ 1) (N : ℤ) (P' : ℕ) :
     (((Finset.Ico N (N + P')).filter fun t : ℤ =>
         ∃ C : ℤ, |(a * M / q + θ * M / (q : ℝ) ^ 2) * t - C| ≤ δ).card : ℝ) ≤
@@ -1058,7 +1058,7 @@ private theorem overlap_const_prod (n r : ℕ) (hn : 12 ≤ n) :
   exact_mod_cast h2
 
 open Classical in
-/-- PROVED from `leaf_karLemma2_elimination` and `karLemma2_count_near_integers`: Vinogradov 1947
+/-- PROVED from `leaf_karLemma2_elimination` and `karLemma2_count_near_integers_w`: Vinogradov 1947
 Chapter VI, the overlap count of Lemma 6 p. 99 to 101, the display
 `Σ_y τ(Ω_y) ≪ H` p. 99 with the implied constant made explicit as `(8 n)^(n^3)` and with
 `H = m (1 + q P^(1-r-ρ'))(P q^(-1) + 1)`, a little weaker than the `(m + q P^(-r-ρ'+1))(P q^(-1) + 1)`
@@ -1066,7 +1066,7 @@ of the source and enough for display (34). For `1 ≤ y ≤ Y ≤ P` at most tha
 `Ω_y` round the Taylor points contain a point that differs from `β` by integers: fix one such
 `y_0`, the elimination puts every other `y` among the `t = y - y_0` with
 `‖D m α_r t‖ ≤ c' P^(1-r-ρ')`, and the counting lemma with `D m` for `M` counts them. -/
-theorem karLemma2_overlap_count (n m P Y : ℕ) (hn : 12 ≤ n) (hm : 0 < m) (hP : 0 < P)
+theorem karLemma2_overlap_count_w (n m P Y : ℕ) (hn : 12 ≤ n) (hm : 0 < m) (hP : 0 < P)
     (hY : Y ≤ P) (α : ℕ → ℝ) (r : ℕ) (hr2 : 2 ≤ r) (hr : r ≤ n + 1) (a : ℤ) (q : ℕ) (θ : ℝ)
     (hg : Int.gcd a q = 1) (hq : 1 < q) (hθ : |θ| ≤ 1)
     (hα : α r = a / q + θ / (q : ℝ) ^ 2) (ρ' : ℝ) (β : Fin n → ℝ) :
@@ -1094,7 +1094,7 @@ theorem karLemma2_overlap_count (n m P Y : ℕ) (hn : 12 ≤ n) (hm : 0 < m) (hP
       c' = (((1 + (n + 1).factorial * (n + 1) * 2 ^ (n + 1) : ℕ) : ℝ)) ^ n := ⟨_, rfl⟩
   have hc'1 : 1 ≤ c' := by
     rw [hc'def]; exact one_le_pow₀ (by exact_mod_cast Nat.le_add_right 1 _)
-  have hcnt := karLemma2_count_near_integers (D * m) (Nat.mul_pos hDpos hm) (c' * Pp)
+  have hcnt := karLemma2_count_near_integers_w (D * m) (Nat.mul_pos hDpos hm) (c' * Pp)
     (mul_nonneg (by linarith) hPp0) a q θ hg (by omega) hθ (1 - y₀) Y
   have hcard := Finset.card_le_card_of_injOn (s := (Finset.Icc 1 Y).filter fun y =>
       ∃ z : Fin n → ℤ, (fun j => β j + z j) ∈ karOmega n P ρ' (karTaylorCoeff m n α y))
@@ -1153,9 +1153,9 @@ theorem karLemma2_overlap_count (n m P Y : ℕ) (hn : 12 ≤ n) (hm : 0 < m) (hP
 
 /-- PROVED: Vinogradov 1947
 Chapter VI display (34) p. 104, `H ≪ m P^(1-τ)` "in the three cases in the enunciation", with the
-explicit constant 4, for the overlap bound of `karLemma2_overlap_count`:
+explicit constant 4, for the overlap bound of `karLemma2_overlap_count_w`:
 `m (1 + q P^(1-r-ρ'))(P/q + 1) ≤ 4 m P^(1-τ)`. -/
-theorem karLemma2_display34 (m P r q : ℕ) (hm : 0 < m) (hP : 1 < P) (hr2 : 2 ≤ r) (hq : 1 < q)
+theorem karLemma2_display34_w (m P r q : ℕ) (hm : 0 < m) (hP : 1 < P) (hr2 : 2 ≤ r) (hq : 1 < q)
     (ρ' : ℝ) (hρ : 0 ≤ ρ') :
     ((m : ℝ) * (1 + q * (P : ℝ) ^ (1 - (r : ℝ) - ρ'))) * ((P : ℝ) / q + 1) ≤
       4 * m * (P : ℝ) ^ (1 - karTau P q r) := by
@@ -1238,7 +1238,7 @@ private theorem exp_five_lt : Real.exp 5 < 1872 := by
 
 /-- PROVED: Vinogradov 1947 Chapter VI display (30) p. 102: if `k ≥ n log(3n(n+1)/τ)` then
 `σ = (1 - 1/n)^k ≤ τ / (3n(n+1))`, from `1 - ν ≤ e^(-ν)`. -/
-theorem karLemma2_display30 (n k : ℕ) (hn : 2 ≤ n) (τ : ℝ) (hτ : 0 < τ)
+theorem karLemma2_display30_w (n k : ℕ) (hn : 2 ≤ n) (τ : ℝ) (hτ : 0 < τ)
     (hk : (n : ℝ) * Real.log (3 * n * (n + 1) / τ) ≤ k) :
     (1 - 1 / (n : ℝ)) ^ k ≤ τ / (3 * n * (n + 1)) := by
   have hN : (0 : ℝ) < n := by exact_mod_cast (by omega : 0 < n)
@@ -1412,7 +1412,7 @@ private theorem param_core (n m P r q : ℕ) (hn : 12 ≤ n) (hm : 0 < m) (hP1 :
   obtain ⟨σ, hσdef⟩ : ∃ σ : ℝ, σ = (1 - 1 / (n : ℝ)) ^ k := ⟨_, rfl⟩
   rw [← hσdef]
   have hσ : Dn * σ ≤ τ / 6 := by
-    have h30 := karLemma2_display30 n k (by omega) τ hτ0 (by rw [← hℓ]; exact hk_lo)
+    have h30 := karLemma2_display30_w n k (by omega) τ hτ0 (by rw [← hℓ]; exact hk_lo)
     rw [← hσdef] at h30
     rw [hDnv]
     calc (n : ℝ) * (n + 1) / 2 * σ ≤ n * (n + 1) / 2 * (τ / (3 * n * (n + 1))) :=
@@ -1583,7 +1583,7 @@ displays (30) and (31), the insertion into Lemma 6, displays (33) and (34), and 
 arithmetic, display (35), redone with the explicit lab constants for `n ≥ 12`. A statement about
 real numbers only. Witnesses `ρ' = ρ`, `k = ⌈n log(3n(n+1)/τ)⌉`, `Y = [P^(1-ρ)]`. The range
 hypotheses `P ≥ (8 n)^(13 n^3)` and `m < P^(τ/2)` are used only to get `P > 1`. -/
-theorem karLemma2_parameters :
+theorem karLemma2_parameters_w :
     ∀ n m P : ℕ, 12 ≤ n → 0 < m → 0 < P → ∀ r : ℕ, 2 ≤ r → r ≤ n + 1 →
     ∀ q : ℕ, 1 < q → (q : ℝ) < (P : ℝ) ^ r →
       (8 * (n : ℝ)) ^ (13 * n ^ 3) ≤ (P : ℝ) →
@@ -1613,14 +1613,14 @@ theorem karLemma2_parameters :
   obtain ⟨hτ0, hτ1⟩ := s5_03_karTau_pos_le_one (P : ℝ) (q : ℝ) r hP1r (by exact_mod_cast hq) hqP
   intro τ l ρ
   exact param_core n m P r q hn hm hP1 τ l ρ rfl rfl hτ0 hτ1
-    (fun ρ' hρ' => karLemma2_display34 m P r q hm hP1 hr2 hq ρ' hρ')
+    (fun ρ' hρ' => karLemma2_display34_w m P r q hm hP1 hr2 hq ρ' hρ')
 
 open Classical in
-/-- PROVED from `karLemma2_overlap_count` and `karLemma2_parameters`: the overlap count
+/-- PROVED from `karLemma2_overlap_count_w` and `karLemma2_parameters_w`: the overlap count
 of Lemma 6 p. 99 to 101 together with the choice of parameters of Theorem I p. 102 to 105, in the
 form the assembly uses, with the overlap bound `H` and the parameters as witnesses. Does not use
 the mean value theorem. -/
-theorem karLemma2_overlap_count_and_parameters :
+theorem karLemma2_overlap_count_and_parameters_w :
     ∀ n m P : ℕ, 12 ≤ n → 0 < m → 0 < P → ∀ α : ℕ → ℝ, ∀ r : ℕ, 2 ≤ r → r ≤ n + 1 →
     ∀ (a : ℤ) (q : ℕ) (θ : ℝ), Int.gcd a q = 1 → 1 < q → (q : ℝ) < (P : ℝ) ^ r → |θ| ≤ 1 →
       α r = a / q + θ / (q : ℝ) ^ 2 →
@@ -1643,10 +1643,10 @@ theorem karLemma2_overlap_count_and_parameters :
         (8 * n : ℝ) ^ (0.5 * n * l) * (m : ℝ) ^ (2 * ρ / τ) * (P : ℝ) ^ (1 - ρ) := by
   intro n m P hn hm hP α r hr2 hr a q θ hg hq hqP hθ hα hlarge hs
   obtain ⟨Y, k, B, ρ', hY, hYP, hk, hBdef, hρ', hfin⟩ :=
-    karLemma2_parameters n m P hn hm hP r hr2 hr q hq hqP hlarge hs
+    karLemma2_parameters_w n m P hn hm hP r hr2 hr q hq hqP hlarge hs
   intro τ l ρ
   exact ⟨Y, k, B, ρ', _, hY, hk, hBdef, hρ',
-    fun β => karLemma2_overlap_count n m P Y hn hm hP hYP α r hr2 hr a q θ hg hq hθ hα
+    fun β => karLemma2_overlap_count_w n m P Y hn hm hP hYP α r hr2 hr a q θ hg hq hθ hα
       ρ' β, hfin⟩
 
 /-- PROVED from the two leaves, the proved steps of this file and `KarLemma1`: the statement of
@@ -1671,7 +1671,7 @@ theorem leaf_karLemma2_power_mean_bound_of_leaves (h1 : KarLemma1) :
         (8 * n : ℝ) ^ (0.5 * n * l) * (m : ℝ) ^ (2 * ρ / τ) * (P : ℝ) ^ (1 - ρ) := by
   intro n m P hn hm hP α r hr2 hr a q θ hg hq hqP hθ hα hlarge hs
   obtain ⟨Y, k, B, ρ', H, hY, hk, hBdef, hρ', hH, hfin⟩ :=
-    karLemma2_overlap_count_and_parameters n m P hn hm hP α r hr2 hr a q θ hg hq hqP hθ hα
+    karLemma2_overlap_count_and_parameters_w n m P hn hm hP α r hr2 hr a q θ hg hq hqP hθ hα
       hlarge hs
   intro τ l ρ
   have hB1 : 1 ≤ B := by
@@ -1689,8 +1689,8 @@ theorem leaf_karLemma2_power_mean_bound_of_leaves (h1 : KarLemma1) :
                 ‖karTStar n P (m * α (n + 1)) β‖ ^ (2 * B))
             + (Real.pi * n * (P : ℝ) ^ (1 - ρ')) ^ (2 * B)) := by
     intro y
-    have h := karLemma2_box_integration n P B hP ρ' (karTaylorCoeff m n α y)
-    rw [karTaylorCoeff_top] at h
+    have h := karLemma2_box_integration_w n P B hP ρ' (karTaylorCoeff m n α y)
+    rw [karTaylorCoeff_top_w] at h
     exact h
   -- the sum of the box integrals, the top coefficient, the mean value theorem
   have hC1 := leaf_karLemma2_overlap_integral n P B Y hP ρ' hρ' (m * α (n + 1))

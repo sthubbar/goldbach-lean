@@ -29,7 +29,7 @@ open LeanLab.ExceptionalSet.UpJ200.DecompJ200 (window)
 
 attribute [local instance] Classical.propDecidable
 
-/-- P0082 page 358 Lemma 4, applied on page 364 after display (23). With `Δ = E^(-1/8)`, at most
+/- P0082 page 358 Lemma 4, applied on page 364 after display (23). With `Δ = E^(-1/8)`, at most
 `B N Δ` members of the window have `{F(n)} < Δ` or `{F(n)} > 1 - Δ`, for every small `κ`.
 
 Proved from the sealed discrepancy input `U1539.Lemma4`, P0082 page 359, through the instance

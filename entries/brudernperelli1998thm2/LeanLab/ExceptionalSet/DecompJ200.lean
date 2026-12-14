@@ -660,7 +660,9 @@ private lemma exists_calE_small {p : ℝ} (hp : 0 < p) (hp1 : p < 1) {κ : ℝ} 
   have hL₀pow : L₀ ^ (1 - p) = κ / 12 := by
     rw [hL₀]
     rw [← Real.rpow_mul (show (0 : ℝ) ≤ κ / 12 by linarith)]
-    rw [show (1 / (1 - p)) * (1 - p) = 1 by field_simp, Real.rpow_one]
+    rw [show (1 / (1 - p)) * (1 - p) = 1 by
+      have h1p : (1 : ℝ) - p ≠ 0 := by linarith
+      field_simp, Real.rpow_one]
   have hkey : κ / 12 ≤ (Real.log M) ^ (1 - p) := by rw [← hL₀pow]; exact hpow
   have hsplit : (Real.log M) ^ (1 - p) * (Real.log M) ^ p = Real.log M := by
     rw [← Real.rpow_add hLpos, show 1 - p + p = 1 by ring, Real.rpow_one]

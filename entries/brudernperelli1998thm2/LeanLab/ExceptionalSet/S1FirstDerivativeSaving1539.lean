@@ -641,6 +641,7 @@ private lemma g_tail (x β Θ₀ K H : ℝ) (k : ℕ) (hx : 1 ≤ x) (hk : 3 ≤
     _ ≤ (3 : ℝ) ^ K * x ^ (-(3 * (Θ₀ - β))) :=
         mul_le_mul h3 h4 (by positivity) (by positivity)
 
+set_option maxHeartbeats 1000000 in
 /-- G. The saving for increasing phase, in terms of eK and deriv: from D and F. -/
 theorem s1_saving_core :
     ∀ θ Θ Θ₀ δ : ℝ, 0 < δ → δ < 1 → 0 < Θ → Θ < θ → θ < Θ₀ → Θ₀ < 1 →

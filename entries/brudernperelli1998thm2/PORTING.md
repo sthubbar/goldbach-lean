@@ -157,8 +157,16 @@ VI, pages 99 to 100, the mean value theorem of Karacuba's Lemma 1, a padding of 
   discharges it with the proved `leaf_karLemma2_elimination`.
 * The lab builds on Lean and Mathlib v4.35.0; this entry pins v4.35.0-rc3, because Palomar's
   Challenge renderer fails on v4.35.0 and later, PalomarRegistry/PalomarSubmission issue 161.
-  218 of the 428 modules had not been built on rc3 in any earlier entry; the
-  Palomar preflight is their first rc3 build.
+  218 of the 428 modules had not been built on rc3 in any earlier entry. The rc3 build
+  needed these changes, none of them to a statement: `attribute [-instance]
+  instAddCommGroupOfIsSimpleAddGroupOfIsNilpotent` in `PrimeValues113` and
+  `KarLemma1Congruences`, since that rc3 instance hides the negation of `ZMod p` from `ring`;
+  nonzero facts for `field_simp` in `State1539`, `Decomp404b` and `DecompJ200`; a raised
+  heartbeat limit on `s1_saving_core`; a dangling doc comment in `MajorBoundLeavesJ200` made an
+  ordinary comment; and the copies in `SPLIT_fable1129_weyl_estimate`,
+  `SPLIT_fable1129_weyl_estimate2` and `Lemma9EndToEnd1129` of lemmas also declared in
+  `SPLIT_s5_S5_03_mvt_range` renamed with the suffix `_w`, since both now sit in one import
+  closure.
 
 ## What is proved
 

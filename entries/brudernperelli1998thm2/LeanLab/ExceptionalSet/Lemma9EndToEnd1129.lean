@@ -80,11 +80,11 @@ private theorem e2e_overlap_const_prod (n r : ℕ) (hn : 12 ≤ n) :
   exact_mod_cast h2
 
 open Classical in
-/-- PROVED from the hypothesis `hElim` and `karLemma2_count_near_integers`: Vinogradov 1947
-Chapter VI, the overlap count of Lemma 6 p. 99 to 101, the statement of `karLemma2_overlap_count`
+/-- PROVED from the hypothesis `hElim` and `karLemma2_count_near_integers_w`: Vinogradov 1947
+Chapter VI, the overlap count of Lemma 6 p. 99 to 101, the statement of `karLemma2_overlap_count_w`
 verbatim, CONDITIONAL ON the elimination statement of p. 99 to 100. -/
 theorem karLemma2_overlap_count_of_elimination
-    (hElim : type_of% @leaf_karLemma2_elimination) : type_of% @karLemma2_overlap_count := by
+    (hElim : type_of% @leaf_karLemma2_elimination) : type_of% @karLemma2_overlap_count_w := by
   intro n m P Y hn hm hP hY α r hr2 hr a q θ hg hq hθ hα ρ' β
   have hPpos : (0 : ℝ) < P := by exact_mod_cast hP
   have hqpos : (0 : ℝ) < q := by exact_mod_cast (by omega : 0 < q)
@@ -106,7 +106,7 @@ theorem karLemma2_overlap_count_of_elimination
       c' = (((1 + (n + 1).factorial * (n + 1) * 2 ^ (n + 1) : ℕ) : ℝ)) ^ n := ⟨_, rfl⟩
   have hc'1 : 1 ≤ c' := by
     rw [hc'def]; exact one_le_pow₀ (by exact_mod_cast Nat.le_add_right 1 _)
-  have hcnt := karLemma2_count_near_integers (D * m) (Nat.mul_pos hDpos hm) (c' * Pp)
+  have hcnt := karLemma2_count_near_integers_w (D * m) (Nat.mul_pos hDpos hm) (c' * Pp)
     (mul_nonneg (by linarith) hPp0) a q θ hg (by omega) hθ (1 - y₀) Y
   have hcard := Finset.card_le_card_of_injOn (s := (Finset.Icc 1 Y).filter fun y =>
       ∃ z : Fin n → ℤ, (fun j => β j + z j) ∈ karOmega n P ρ' (karTaylorCoeff m n α y))
@@ -166,13 +166,13 @@ theorem karLemma2_overlap_count_of_elimination
 open Classical in
 /-- PROVED from `hElim`: the overlap count of Lemma 6 p. 99 to 101 with the choice of parameters
 of Theorem I p. 102 to 105, Vinogradov 1947 Chapter VI, the statement of
-`karLemma2_overlap_count_and_parameters` verbatim, CONDITIONAL ON the elimination statement. -/
+`karLemma2_overlap_count_and_parameters_w` verbatim, CONDITIONAL ON the elimination statement. -/
 theorem karLemma2_overlap_count_and_parameters_of_elimination
     (hElim : type_of% @leaf_karLemma2_elimination) :
-    type_of% @karLemma2_overlap_count_and_parameters := by
+    type_of% @karLemma2_overlap_count_and_parameters_w := by
   intro n m P hn hm hP α r hr2 hr a q θ hg hq hqP hθ hα hlarge hs
   obtain ⟨Y, k, B, ρ', hY, hYP, hk, hBdef, hρ', hfin⟩ :=
-    karLemma2_parameters n m P hn hm hP r hr2 hr q hq hqP hlarge hs
+    karLemma2_parameters_w n m P hn hm hP r hr2 hr q hq hqP hlarge hs
   intro τ l ρ
   exact ⟨Y, k, B, ρ', _, hY, hk, hBdef, hρ',
     fun β => karLemma2_overlap_count_of_elimination hElim n m P Y hn hm hP hYP α r hr2 hr a q θ
@@ -220,8 +220,8 @@ theorem karLemma2_power_mean_bound_of_elimination
                 ‖karTStar n P (m * α (n + 1)) β‖ ^ (2 * B))
             + (Real.pi * n * (P : ℝ) ^ (1 - ρ')) ^ (2 * B)) := by
     intro y
-    have h := karLemma2_box_integration n P B hP ρ' (karTaylorCoeff m n α y)
-    rw [karTaylorCoeff_top] at h
+    have h := karLemma2_box_integration_w n P B hP ρ' (karTaylorCoeff m n α y)
+    rw [karTaylorCoeff_top_w] at h
     exact h
   -- the sum of the box integrals, the top coefficient, the mean value theorem
   have hC1 := leaf_karLemma2_overlap_integral n P B Y hP ρ' hρ' (m * α (n + 1))
@@ -269,7 +269,7 @@ theorem karLemma2_shifted_average_bound_of_elimination
   refine ⟨Y, 1, hY, le_refl 1, ?_⟩
   refine lt_of_le_of_lt ?_ hb
   simp only [Finset.Icc_self, Finset.sum_singleton, Nat.cast_one, mul_one]
-  have hpm := karLemma2_power_mean
+  have hpm := karLemma2_power_mean_w
     (fun y => ‖∑ x ∈ Finset.Icc 1 P,
       eC (∑ s ∈ Finset.Icc 1 (n + 1), karTaylorCoeff m n α y s * (x : ℝ) ^ s)‖)
     (fun _ => norm_nonneg _) Y B hY hB
@@ -277,7 +277,7 @@ theorem karLemma2_shifted_average_bound_of_elimination
         eC (m * ∑ j ∈ Finset.Icc 1 (n + 1), α j * ((x : ℝ) + y) ^ j)‖ =
       ∑ y ∈ Finset.Icc 1 Y, ‖∑ x ∈ Finset.Icc 1 P,
         eC (∑ s ∈ Finset.Icc 1 (n + 1), karTaylorCoeff m n α y s * (x : ℝ) ^ s)‖ :=
-    Finset.sum_congr rfl fun y _ => karLemma2_taylor_shift m n P α y
+    Finset.sum_congr rfl fun y _ => karLemma2_taylor_shift_w m n P α y
   rw [hEq]
   linarith
 

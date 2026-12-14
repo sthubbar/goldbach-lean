@@ -14,11 +14,11 @@ unverified against the source; see the notes file. The proof in the source uses 
 `x ↦ x + y`, `0 ≤ y < Y`, not the double shift `x + y z`; so the split takes `Z = 1`.
 
 * `karTaylorCoeff`: NEW DEFINITION, display (28) p. 98, `Y_s = m f^(s)(y) / s!`.
-* `karLemma2_taylor_shift`: PROVED, display (28) and the display after it p. 98: the shifted sum
+* `karLemma2_taylor_shift_w`: PROVED, display (28) and the display after it p. 98: the shifted sum
   has the same modulus as the sum with the Taylor coefficients `Y_s(y)`.
-* `karLemma2_power_mean`: PROVED, display (27) p. 97, Holder: the mean of the `|S(y)|` is at most
+* `karLemma2_power_mean_w`: PROVED, display (27) p. 97, Holder: the mean of the `|S(y)|` is at most
   the power mean of order `2B`.
-* `karLemma2_coeff_perturb`: PROVED, helper for the next step, p. 98: moving the coefficients
+* `karLemma2_coeff_perturb_w`: PROVED, helper for the next step, p. 98: moving the coefficients
   inside the box `Ω_y` changes the sum by `O(P^(1-ρ'))`, in explicit form. Not in the assembly.
 * `leaf_karLemma2_power_mean_bound`: LEAF, HARD, CONDITIONAL ON `KarLemma1`: the rest of Lemma 6
   and of Theorem I, for the power mean of the Taylor form sums.
@@ -55,7 +55,7 @@ private theorem sum_Icc_one_eq_range (g : ℕ → ℝ) (N : ℕ) :
   | succ N ih => rw [Finset.sum_Icc_succ_top (by omega), Finset.sum_range_succ, ih]
 
 /-- Display (28) p. 98, Taylor's theorem for the polynomial: `m f(x + y) = m f(y) + Σ_s Y_s x^s`. -/
-theorem karLemma2_taylor_point (m n : ℕ) (α : ℕ → ℝ) (y : ℕ) (x : ℝ) :
+theorem karLemma2_taylor_point_w (m n : ℕ) (α : ℕ → ℝ) (y : ℕ) (x : ℝ) :
     (m : ℝ) * ∑ j ∈ Finset.Icc 1 (n + 1), α j * (x + y) ^ j =
       (m : ℝ) * ∑ j ∈ Finset.Icc 1 (n + 1), α j * (y : ℝ) ^ j +
         ∑ s ∈ Finset.Icc 1 (n + 1), karTaylorCoeff m n α y s * x ^ s := by
@@ -85,7 +85,7 @@ theorem karLemma2_taylor_point (m n : ℕ) (α : ℕ → ℝ) (y : ℕ) (x : ℝ
 /-- PROVED: Vinogradov 1947 Chapter VI, display (28) and the next display p. 98,
 `S*(y) = Σ_x e(Y_1 x + ... + Y_n x^n + m α_{n+1} x^(n+1))` up to the unimodular factor
 `e(m f(y))`: the shifted sum and the Taylor form sum have the same modulus. -/
-theorem karLemma2_taylor_shift (m n P : ℕ) (α : ℕ → ℝ) (y : ℕ) :
+theorem karLemma2_taylor_shift_w (m n P : ℕ) (α : ℕ → ℝ) (y : ℕ) :
     ‖∑ x ∈ Finset.Icc 1 P, eC (m * ∑ j ∈ Finset.Icc 1 (n + 1), α j * ((x : ℝ) + y) ^ j)‖ =
       ‖∑ x ∈ Finset.Icc 1 P,
         eC (∑ s ∈ Finset.Icc 1 (n + 1), karTaylorCoeff m n α y s * (x : ℝ) ^ s)‖ := by
@@ -94,12 +94,12 @@ theorem karLemma2_taylor_shift (m n P : ℕ) (α : ℕ → ℝ) (y : ℕ) :
         eC ((m : ℝ) * ∑ j ∈ Finset.Icc 1 (n + 1), α j * (y : ℝ) ^ j) *
           eC (∑ s ∈ Finset.Icc 1 (n + 1), karTaylorCoeff m n α y s * (x : ℝ) ^ s) := by
     intro x _
-    rw [karLemma2_taylor_point, eC_add_w]
+    rw [karLemma2_taylor_point_w, eC_add_w]
   rw [Finset.sum_congr rfl h, ← Finset.mul_sum, norm_mul, norm_eC, one_mul]
 
 /-- PROVED: Vinogradov 1947 Chapter VI display (27) p. 97, Holder's inequality in root form: the
 mean of nonnegative numbers `g(y)`, `1 ≤ y ≤ Y`, is at most their power mean of order `2B`. -/
-theorem karLemma2_power_mean (g : ℕ → ℝ) (hg : ∀ y, 0 ≤ g y) (Y B : ℕ) (hY : 1 ≤ Y)
+theorem karLemma2_power_mean_w (g : ℕ → ℝ) (hg : ∀ y, 0 ≤ g y) (Y B : ℕ) (hY : 1 ≤ Y)
     (hB : 1 ≤ B) :
     (1 / (Y : ℝ)) * ∑ y ∈ Finset.Icc 1 Y, g y ≤
       ((1 / (Y : ℝ)) * ∑ y ∈ Finset.Icc 1 Y, g y ^ (2 * B)) ^ ((1 : ℝ) / (2 * B)) := by
@@ -134,7 +134,7 @@ private theorem eC_sub_le_w (a b : ℝ) : ‖eC a - eC b‖ ≤ 2 * Real.pi * |a
 from `c` to `c'` changes the modulus of the sum by at most `2π Σ_x Σ_s |c_s - c'_s| x^s`, from
 `e(β) = 1 + O(|β|)`. With `|c_s - c'_s| ≤ P^(-s-ρ')/2` for `s ≤ n` and `c_{n+1} = c'_{n+1}`,
 the box `Ω_y` of the source, the right side is at most `π n P^(1-ρ')`. -/
-theorem karLemma2_coeff_perturb (n P : ℕ) (c c' : ℕ → ℝ) :
+theorem karLemma2_coeff_perturb_w (n P : ℕ) (c c' : ℕ → ℝ) :
     ‖∑ x ∈ Finset.Icc 1 P, eC (∑ s ∈ Finset.Icc 1 (n + 1), c s * (x : ℝ) ^ s)‖ ≤
       ‖∑ x ∈ Finset.Icc 1 P, eC (∑ s ∈ Finset.Icc 1 (n + 1), c' s * (x : ℝ) ^ s)‖ +
         2 * Real.pi * ∑ x ∈ Finset.Icc 1 P, ∑ s ∈ Finset.Icc 1 (n + 1),
@@ -157,7 +157,7 @@ theorem karLemma2_coeff_perturb (n P : ℕ) (c c' : ℕ → ℝ) :
   linarith
 
 /- Steps left in the source for the LEAF below: replace each `(Y_1, ..., Y_n)` by a box `Ω_y` of
-sides `P^(-s-ρ')` at cost `O(P^(1-ρ'))` per sum, see `karLemma2_coeff_perturb`, and integrate over
+sides `P^(-s-ρ')` at cost `O(P^(1-ρ'))` per sum, see `karLemma2_coeff_perturb_w`, and integrate over
 the box, p. 98 to 99; the boxes cover each point modulo one at most
 `H = (m + q P^(1-r-ρ'))(P q^(-1) + 1)` times, by the elimination p. 99 to 100 and Lemma 8c of
 Chapter I, which is Karacuba Lemma 3; the remaining integral over the unit cube is the mean value

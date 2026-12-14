@@ -6,6 +6,9 @@ public import LeanLab.Tchudakov1938.Decomp113
 
 @[expose] public section
 
+-- Mathlib v4.35.0-rc3: this instance gives `ZMod p` a second negation that `ring` cannot see through.
+attribute [-instance] instAddCommGroupOfIsSimpleAddGroupOfIsNilpotent
+
 namespace LeanLab.Tchudakov1938.PrimeValues113
 open scoped BigOperators
 open Finset

@@ -169,8 +169,10 @@ automation:
 
 fidelity:
   divergences: >-
-    The statement has no hypothesis. N is a natural number with N >= 1, where the paper leaves N
-    unspecified; small N are absorbed into the constant, so this is the paper's claim. The
+    The statement has no hypothesis. N is a natural number with N >= 1, where section 2 of the
+    paper, page 355, takes N sufficiently large without saying whether it is an integer; small N
+    are absorbed into the constant B, and real N reduces to the natural number ceiling of N at the
+    cost of at most two terms, so this is the paper's claim. The
     implied constant of the paper is the explicit existential B, chosen with kappa before N and
     alpha, and B is not required to be positive; kappa and B depend on gamma, c and C. The sum is
     over the integers N <= n <= 2N, closed at both ends, and the alpha range is closed at both

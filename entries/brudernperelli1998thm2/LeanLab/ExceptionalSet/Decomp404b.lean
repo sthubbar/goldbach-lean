@@ -59,6 +59,7 @@ theorem kernel_decay (Δ x : ℝ) (hΔ : 0 < Δ) (hΔ1 : Δ < 1) (hx : x ≠ 0) 
   have he : Kfun Δ x =
       (Real.sin (Real.pi * x) ^ 2 - Real.sin (Real.pi * (1 - Δ) * x) ^ 2) /
         (Δ * Real.pi ^ 2 * x ^ 2) := by
+    have h1Δ : 1 - Δ ≠ 0 := by linarith
     rw [Kfun, Real.sinc_of_ne_zero hp, Real.sinc_of_ne_zero hq]
     field_simp
   have hden : 0 < Δ * Real.pi ^ 2 * x ^ 2 := by positivity

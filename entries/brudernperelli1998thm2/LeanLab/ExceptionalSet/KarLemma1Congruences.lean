@@ -9,6 +9,9 @@ AI wrote the Lean code. -/
 
 @[expose] public section
 
+-- Mathlib v4.35.0-rc3: this instance gives `ZMod p` a second negation that `ring` cannot see through.
+attribute [-instance] instAddCommGroupOfIsSimpleAddGroupOfIsNilpotent
+
 
 namespace LeanLab.ExceptionalSet.U1539.KaracubaSplit
 
