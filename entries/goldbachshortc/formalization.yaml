@@ -2,7 +2,7 @@
 version: "v0.4"
 
 project:
-  name: "CONDITIONAL on RH and cited explicit inputs: Goldbach numbers in intervals shorter than log^2 x"
+  name: "Goldbach numbers in intervals shorter than log² x under the Riemann hypothesis"
   description: >-
     CONDITIONAL. A Lean 4 proof that, under the Riemann Hypothesis and a list of cited explicit
     inputs taken as hypotheses, for every real x at least 4 and every K with 9/4 <= K <= 5/2 the
@@ -99,13 +99,13 @@ related_formalizations:
       log^2 x under the same hypotheses. This entry vendors it and extends it to the shorter
       length (log x - 2 log log x)^2 + K log x. It is not registered in Palomar as far as the
       recent.json of 2026-12-12 shows.
-  - title: "CONDITIONAL on RH: Goldbach numbers in intervals of length 2.19 log^2 x"
+  - title: "Goldbach numbers in intervals of length 2.19 log² x under the Riemann hypothesis"
     id: "Palomar submission kqwtch3ab1cs, not yet registered"
     location: "github.com/sthubbar/goldbach-lean entries/goldbach219"
     relationship: >-
       The Lean Lab's entry by the method of Chirre and Hagen, constant 2.19, with a different
       and shorter list of hypotheses. Independent of this entry; no shared files.
-  - title: "CONDITIONAL on RH and cited zero counts: Goldbach numbers in intervals of length 4.45 log^2 x"
+  - title: "Goldbach numbers in intervals of length 4.45 log² x under the Riemann hypothesis"
     id: "PALOMAR-2026-10-28-000002"
     location: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-28-000002&version=1, github.com/sthubbar/goldbach-lean entries/goldbachintervalsrh445"
     relationship: >-

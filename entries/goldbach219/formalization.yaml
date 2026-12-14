@@ -2,7 +2,7 @@
 version: "v0.4"
 
 project:
-  name: "CONDITIONAL on RH: Goldbach numbers in intervals of length 2.19 log^2 x"
+  name: "Goldbach numbers in intervals of length 2.19 log² x under the Riemann hypothesis"
   description: >-
     CONDITIONAL. A Lean 4 proof that, under the Riemann Hypothesis, for every real x at least 4
     the interval (x, x + 2.19 (log x)^2] contains a Goldbach number, a sum of two odd primes.
@@ -77,7 +77,7 @@ sources:
     author_endorsement: "not-contacted"
 
 related_formalizations:
-  - title: "CONDITIONAL on RH and cited zero counts: Goldbach numbers in intervals of length 4.45 log^2 x"
+  - title: "Goldbach numbers in intervals of length 4.45 log² x under the Riemann hypothesis"
     id: "PALOMAR-2026-10-28-000002"
     location: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-28-000002&version=1, github.com/sthubbar/goldbach-lean entries/goldbachintervalsrh445"
     relationship: "The Lean Lab's earlier entry by the same method with constant 4.45; this entry shares its ChirreHagen2025 files and improves the constant to 2.19."

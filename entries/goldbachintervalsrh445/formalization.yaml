@@ -2,7 +2,7 @@
 version: "v0.4"
 
 project:
-  name: "CONDITIONAL on RH and cited zero counts: Goldbach numbers in intervals of length 4.45 log^2 x"
+  name: "Goldbach numbers in intervals of length 4.45 log² x under the Riemann hypothesis"
   description: >-
     CONDITIONAL. A Lean 4 proof that, under the Riemann Hypothesis, for every real x at least
     3 there is a Goldbach number n, a sum of two odd primes, with x < n < x + 4.45 (log x)^2.

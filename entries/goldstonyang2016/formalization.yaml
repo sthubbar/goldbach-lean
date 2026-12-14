@@ -2,7 +2,7 @@
 version: "v0.4"
 
 project:
-  name: "Conditional on RH: the Cesàro average of the number of Goldbach representations, after Goldston and Yang"
+  name: "The average number of Goldbach representations"
   description: >-
     Conditional on RH: a sorry-free Lean 4 proof of Theorem 2 of D. A. Goldston and L. Yang, The
     average number of Goldbach representations, arXiv 1601.06902, in Prime numbers and

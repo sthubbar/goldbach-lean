@@ -2,7 +2,7 @@
 version: "v0.4"
 
 project:
-  name: "Theorem 2 of Deshouillers, te Riele and Saouter 1998: Goldbach on intervals near 10^15 to 10^100, and CONDITIONAL on the Table 2 prime lists near 10^200 to 10^300"
+  name: "New experimental results concerning the Goldbach conjecture"
   description: >-
     A Lean 4 formalization of Theorem 2 of J.-M. Deshouillers, H. J. J. te Riele and
     Y. Saouter, New experimental results concerning the Goldbach conjecture, ANTS-III, Lecture

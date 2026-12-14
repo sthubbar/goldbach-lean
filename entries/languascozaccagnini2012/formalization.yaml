@@ -2,7 +2,7 @@
 version: "v0.4"
 
 project:
-  name: "Conditional on RH: the number of Goldbach representations on average, after Languasco and Zaccagnini"
+  name: "The number of Goldbach representations of an integer"
   description: >-
     Conditional on RH: a sorry-free Lean 4 proof of Theorem 1 of A. Languasco and A. Zaccagnini,
     The number of Goldbach representations of an integer, Proc. Amer. Math. Soc. 140 2012,
