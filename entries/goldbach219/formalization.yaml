@@ -4,7 +4,7 @@ version: "v0.4"
 project:
   name: "Goldbach numbers in intervals of length 2.19 log² x under the Riemann hypothesis"
   description: >-
-    CONDITIONAL. A Lean 4 proof that, under the Riemann Hypothesis, for every real x at least 4
+    Conditional on the Riemann hypothesis and the cited inputs listed below. A Lean 4 proof that, under the Riemann Hypothesis, for every real x at least 4
     the interval (x, x + 2.19 (log x)^2] contains a Goldbach number, a sum of two odd primes.
     This lowers the constant 123 of A. Chirre and M. V. Hagen, On Goldbach numbers in short
     intervals, arXiv 2512.23534, and 4.45 of the Lean Lab's earlier registered entry, by their
@@ -93,7 +93,7 @@ related_formalizations:
 
 status:
   scope: >-
-    Formalized: goldbach_219_all, under RH through ZetaZeroFamily, CONDITIONAL ON the named
+    Formalized: goldbach_219_all, under RH through ZetaZeroFamily, conditional on the named
     hypotheses ZetaZeroFamily, hT and hEv. Not formalized: the explicit formula, the Hadamard
     product bound, the location of the first zero, the Brent-Platt-Trudgian zero count, the
     Schoenfeld bound and the even Goldbach verification to 4*10^18; they enter as hypotheses.
@@ -128,7 +128,7 @@ automation:
 
 fidelity:
   divergences: >-
-    The result is CONDITIONAL, and RH enters only through the named hypothesis ZetaZeroFamily
+    The result is conditional, and RH enters only through the named hypothesis ZetaZeroFamily
     gamma Z, an argument of the theorem, never an axiom. Its first conjunct is Mathlib's
     RiemannHypothesis. Its second says that for every real t the set of indices i with
     gamma i = t has extended cardinality equal to analyticOrderAt riemannZeta (1/2 + it), so

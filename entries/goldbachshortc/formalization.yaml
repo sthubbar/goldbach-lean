@@ -4,7 +4,7 @@ version: "v0.4"
 project:
   name: "Goldbach numbers in intervals shorter than log² x under the Riemann hypothesis"
   description: >-
-    CONDITIONAL. A Lean 4 proof that, under the Riemann Hypothesis and a list of cited explicit
+    Conditional on the Riemann hypothesis and the cited explicit inputs listed below. A Lean 4 proof that, under the Riemann Hypothesis and a list of cited explicit
     inputs taken as hypotheses, for every real x at least 4 and every K with 9/4 <= K <= 5/2 the
     interval (x, x + (log x - 2 log log x)^2 + K log x] contains a Goldbach number, an even sum
     of two primes. The length is at most (log x)^2 once log x >= 42.8, and it is
@@ -117,7 +117,7 @@ related_formalizations:
 
 status:
   scope: >-
-    Formalized: goldbach_c_all and goldbach_c_nine_quarters, CONDITIONAL ON the named
+    Formalized: goldbach_c_all and goldbach_c_nine_quarters, conditional on the named
     hypotheses RiemannHypothesis, SchoenfeldTheta, RHZeros, GoldbachVerifiedUpTo 4*10^18,
     Chandee, SincLogMoments, L4, L2 and SchoenfeldPsi. Not formalized: the explicit formula
     for psi, the two instances of the Weil explicit formula, the zero count, the first zero,
@@ -158,7 +158,7 @@ automation:
 
 fidelity:
   divergences: >-
-    The result is CONDITIONAL on RH and on cited explicit inputs, each a named hypothesis and
+    The result is conditional on RH and on cited explicit inputs, each a named hypothesis and
     an argument of the theorem, never an axiom. They are: RiemannHypothesis, Mathlib's;
     RiemannHypothesis -> SchoenfeldTheta, |theta(t) - t| <= sqrt(t) log^2 t/(8 pi) for
     t >= 599; SchoenfeldPsi, under RH |psi(u) - u| <= sqrt(u) log^2 u/(8 pi) for u >= 73.2;
