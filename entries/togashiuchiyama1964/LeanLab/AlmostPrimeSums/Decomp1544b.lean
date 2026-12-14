@@ -742,6 +742,8 @@ theorem Ttwin_multipliable : Multipliable (fun p : Nat.Primes => if (p : ℕ) = 
   · norm_num
   · have hp2 : 2 < (p : ℕ) := lt_of_le_of_ne p.property.two_le (Ne.symm h)
     have hpR : (2 : ℝ) < (p : ℕ) := by exact_mod_cast hp2
+    have hne : ((p : ℕ) : ℝ) - 2 ≠ 0 := by linarith
+    have hne' : (-2 : ℝ) + ((p : ℕ) : ℝ) ≠ 0 := by linarith
     field_simp
     ring
 
@@ -788,6 +790,8 @@ theorem rhoK_hasSum {K : ℕ} (hK : Even K) (hK2 : 2 ≤ K) :
         exact_mod_cast (show 2 < (p:ℕ) by omega)
       have hpN : (p:ℕ) ≠ 0 := p.property.ne_zero
       have hpNat : 2 < (p:ℕ) := by exact_mod_cast hpR
+      have hne : ((p : ℕ) : ℝ) - 2 ≠ 0 := by linarith
+      have hne' : (-2 : ℝ) + ((p : ℕ) : ℝ) ≠ 0 := by linarith
       simp only [mem_filter, Nat.mem_primeFactors_of_ne_zero hKn, p.property, true_and,
         hpNat, and_true, ite_eq_right hp2]
       by_cases hd : (p:ℕ) ∣ K <;> simp only [hd, ite_true, ite_false] <;> field_simp <;> ring
