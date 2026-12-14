@@ -2,6 +2,8 @@
   "challenge_module": "ChallengeHalupczok2012",
   "solution_module": "SolutionHalupczok2012",
   "theorem_names": [
+    "LeanLab.Halupczok2012.Task804Route.theorem2Zeroed_from_printed_inputs",
+    "LeanLab.Halupczok2012.Task804Route.theorem2_from_printed_inputs",
     "LeanLab.Halupczok2012.theorem2Zeroed_U1510",
     "LeanLab.Halupczok2012.theorem2_U1510",
     "LeanLab.Halupczok2012.theorem3_of_remark",
@@ -28,7 +30,18 @@
     "LeanLab.Halupczok2012.ppCond",
     "LeanLab.Halupczok2012.ppR",
     "LeanLab.Halupczok2012.ppM",
-    "LeanLab.Halupczok2012.PP1993Goldbach"
+    "LeanLab.Halupczok2012.PP1993Goldbach",
+    "LeanLab.Halupczok2012.Resplit398c.charE",
+    "LeanLab.Halupczok2012.Resplit398c.primSum",
+    "LeanLab.Halupczok2012.Resplit398c.PPS1984Display5",
+    "LeanLab.Halupczok2012.Resplit398c.PPS1984Display6",
+    "LeanLab.Halupczok2012.Split398aMajor.deltaChi",
+    "LeanLab.Halupczok2012.Split398aMajor.ShortSW",
+    "LeanLab.Halupczok2012.Split398aMinor.deltaChi",
+    "LeanLab.Halupczok2012.Split398aMinor.zeroSet",
+    "LeanLab.Halupczok2012.Split398aMinor.ZeroFreeHyp",
+    "LeanLab.Halupczok2012.Split398aMinor.DensityHyp",
+    "LeanLab.Halupczok2012.Split398aMinor.ExplicitFormulaHyp"
   ],
   "permitted_axioms": [
     "propext",

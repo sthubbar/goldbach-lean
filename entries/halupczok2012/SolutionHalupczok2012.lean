@@ -1,27 +1,32 @@
 module
 
 public import LeanLab.Halupczok2012.U1510Final
+public import LeanLab.Halupczok2012.Route804
 
 /-!
-# Proof of the Halupczok 2012 entry, conditional on two cited results
+# Proof of the Halupczok 2012 entry, version 2, conditional on six printed inputs
 
-`LeanLab/Halupczok2012/U1510Final.lean` proves `theorem2Zeroed_U1510` and `theorem2_U1510`,
-Theorem 1.2 of K. Halupczok, *Goldbach's problem with primes in arithmetic progressions and in
-short intervals*, JTNB 25, 2013, repaired, CONDITIONAL on `PPS1984Remark` and `PP1993Goldbach`,
-which are explicit hypotheses of both theorems and not axioms. It also proves
-`theorem3_of_remark` and `theorem5_of_PP1993`, which derive the paper's quoted Theorems 2.1 and
-2.3 from those two hypotheses.
+`LeanLab/Halupczok2012/Route804.lean` proves `Task804Route.theorem2Zeroed_from_printed_inputs`
+and `Task804Route.theorem2_from_printed_inputs`, Theorem 1.2 of K. Halupczok, *Goldbach's
+problem with primes in arithmetic progressions and in short intervals*, JTNB 25, 2013, repaired,
+CONDITIONAL on six cited inputs taken as explicit hypotheses and not as axioms: display 6 on
+p. 531 of Perelli, Pintz and Salerno 1984, `Resplit398c.PPS1984Display6`, and the Huxley and
+Iwaniec small conductor input that their display 5 invokes without stating it,
+`Resplit398c.PPS1984Display5`, and displays 6 on p. 45, 16 to 18 on p. 47 and 22 on p. 48 of
+Perelli and Pintz 1993, `Split398aMajor.ShortSW`, `Split398aMinor.ZeroFreeHyp`,
+`Split398aMinor.DensityHyp` and `Split398aMinor.ExplicitFormulaHyp`.
 
-Route, the paper's proof of Theorem 1.2. `U1439Thm2Reduction` splits the ternary sum into a
-binary part, bounded from the paper's Theorem 2.3 by Cauchy-Schwarz and an elementary divisor
-moment, and a main term part. `U1452MainTermMV` to `U1462Tails` bound the main term part from the
-paper's Theorem 2.1: the Chinese remainder step over moduli `lcm(q, s)`, the truncation of the
-singular series `𝔖` at squarefree `s ≤ L^D`, the identification of the Euler product with `T`,
-and the two tail bounds by Rankin's trick; this singular series part has no cited input.
-`NonCoprime` proves that the non-coprime terms vanish, which gives the all `q` form with `T0`.
-`U1495PPS` derives Theorem 2.1 from the Remark of Perelli, Pintz and Salerno, passing from `ψ`
-to `θ` with Mathlib's Chebyshev bound, and `U1496PP` derives Theorem 2.3 from the Goldbach
-analogue of Perelli and Pintz 1993 Theorem 3, as a difference of two of their sums, with
-`U1493Theorem5Min` for the covering by short windows. AI wrote the Lean code, Claude, Anthropic;
-it was checked by the Lean kernel. Binary Goldbach is open.
+Route. Displays 5 and 6 give the uniform Bombieri theorem in short intervals through the proved
+reduction to primitive characters, display 4, in `Display4Proof398c` and `V2Conditional1208`,
+hence the paper's Theorem 2.1, `Theorem3`. On the Perelli and Pintz side the major arc energy,
+display 4 of p. 44, comes from display 6 of p. 45 in `Split398aMajor`, and the minor arc
+energy, displays 3 and 5 of p. 44, from displays 16 to 18 and 22 in `Split398aMinor` and the
+`Minor*804` files, with the error placement of display 20 on p. 47; together they give the
+Goldbach mean square for `H = Y^{1/3+ε}` with every `0 < ε < 1/3`, hence the paper's Theorem 2.3, `Theorem5`.
+`U1462Tails` then proves both forms of Theorem 1.2 from `Theorem3` and `Theorem5`.
+
+`LeanLab/Halupczok2012/U1510Final.lean` keeps the four compared theorems of version 1,
+`theorem2Zeroed_U1510` and `theorem2_U1510` from `PPS1984Remark` and `PP1993Goldbach`, and
+`theorem3_of_remark` and `theorem5_of_PP1993`. AI agents wrote the Lean code, Claude by Anthropic, OpenAI Codex agents and an Open Math OS
+agent on DeepSeek V4.1 Flash; it was checked by the Lean kernel. Binary Goldbach is open.
 -/

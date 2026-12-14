@@ -2,28 +2,32 @@
 version: "v0.4"
 
 project:
-  name: "CONDITIONAL on Perelli-Pintz-Salerno 1984 and Perelli-Pintz 1993: Halupczok's ternary Goldbach mean value theorem with primes in progressions and short intervals, repaired"
+  name: "Halupczok's ternary Goldbach mean value theorem with primes in progressions and short intervals, repaired"
   description: >-
-    CONDITIONAL on two cited results, both taken as explicit hypotheses of the theorems and never
-    as axioms: PPS1984Remark, the printed Remark on p. 530 of A. Perelli, J. Pintz and S.
-    Salerno, Bombieri's theorem in short intervals, 1984, and PP1993Goldbach, the Goldbach
-    analogue of Theorem 3 of A. Perelli and J. Pintz, On the exceptional set for Goldbach's
-    problem in short intervals, 1993, established in its sections 3 to 5 but not printed as a
-    numbered theorem. These are the inputs that the paper's own proof quotes as its Theorems 2.1
-    and 2.3. PP1993Goldbach is therefore a weaker citation than a numbered theorem: it is the
-    unnumbered Goldbach analogue that Halupczok says the proof of Perelli and Pintz can be
-    adapted to give, stated here in the general form that argument yields. Under the two hypotheses, a complete Lean 4 proof of a repaired form of Theorem 1.2 of K.
-    Halupczok, Goldbach's problem with primes in arithmetic progressions and in short intervals,
-    J. Theor. Nombres Bordeaux 25, 2013, 331 to 351: summed over moduli q <= Q, the weighted
-    count of p1 + p2 + p3 = n with p1 = a mod q and p1, p2 in short intervals differs from its
-    singular series main term T(n, q, a) Y1 Y2 by << Y1 Y2 L^-A. As printed, the theorem sums
-    over all q <= Q with the printed T, which does not vanish when a and q have a common factor,
-    while the prime sum then is empty, so the printed statement fails, for example at a = 3,
-    q = 3. The repair takes the main term to be 0 for such q, or equivalently restricts to q
-    coprime to a. The entry also proves that the two hypotheses imply the paper's Theorems 2.1
-    and 2.3, as derived results of this entry. Binary Goldbach is open and is not claimed; ternary Goldbach is a theorem of
-    Helfgott. An AI agent wrote the Lean code; the statements were checked against the sources
-    by an AI agent and are offered for human audit.
+    Conditional on six cited inputs, all taken as explicit hypotheses of the theorems and never as
+    axioms: display 6 on p. 531 of A. Perelli, J. Pintz and S. Salerno, Bombieri's theorem in short
+    intervals, 1984, as PPS1984Display6, and the small conductor bound that their display 5 takes
+    from Huxley and Iwaniec 1975 without stating it, as PPS1984Display5, both read with one
+    constant for all interval lengths; and display 6 on p. 45, displays
+    16 to 18 on p. 47 and display 22 on p. 48 of A. Perelli and J. Pintz, On the exceptional
+    set for Goldbach's problem in short intervals, 1993, as ShortSW, the short interval
+    Siegel-Walfisz bound, ZeroFreeHyp, the zero free region with Siegel's theorem, DensityHyp,
+    the zero density estimate, and ExplicitFormulaHyp, the truncated explicit formula. Under
+    these six hypotheses, a complete proof of a repaired form of Theorem 1.2 of K. Halupczok,
+    Goldbach's problem with primes in arithmetic progressions and in short intervals, J. Theor.
+    Nombres Bordeaux 25, 2013, 331 to 351: summed over moduli q <= Q, the weighted count of
+    p1 + p2 + p3 = n with p1 = a mod q and p1, p2 in short intervals differs from its singular
+    series main term T(n, q, a) Y1 Y2 by << Y1 Y2 L^-A. As printed, the theorem sums over all
+    q <= Q with the printed T, which does not vanish when a and q have a common factor, while
+    the prime sum then is empty, so the printed statement fails, for example at a = 3, q = 3.
+    The repair takes the main term to be 0 for such q, or equivalently restricts to q coprime
+    to a. Version 2 replaces the two coarser cited results of version 1, the Remark on p. 530
+    of the 1984 paper and an unnumbered Goldbach analogue of Theorem 3 of the 1993 paper, by the six inputs, proving in the entry the steps of those two papers that lead from the
+    displays to the results quoted by Halupczok as her Theorems 2.1 and 2.3. The version 1
+    theorems from the two coarser results are kept. Binary Goldbach is open and is not
+    claimed; ternary Goldbach is a theorem of Helfgott. AI agents wrote the Lean code; the
+    statements were checked against the sources by an AI agent and are offered for human
+    audit.
   authors:
     - "Steve Hubbard"
   license: "Apache-2.0"
@@ -49,7 +53,8 @@ sources:
       through the binary sum, a binary part bounded from its Theorem 2.3 and a main term part
       bounded from its Theorem 2.1 and the singular series computation. The paper's Lemma 1 is
       not needed. The paper's quoted Theorems 2.1 and 2.3 are stated as Theorem3 and Theorem5
-      and derived from the two cited results below. The author was informed by email of the
+      and derived from the cited displays below, and in version 1 from two coarser cited
+      results. The author was informed by email of the
       defect described under fidelity. No endorsement of this formalization by the author is
       claimed.
     license: "unknown"
@@ -61,20 +66,24 @@ sources:
       - "S. Salerno"
     id: "https://www.numdam.org/item/ASNSP_1984_4_11_4_529_0/"
     type: "article"
-    location: "Ann. Scuola Norm. Sup. Pisa Cl. Sci. 4, 11, 1984, no. 4, pages 529 to 539, the Remark on page 530 with display 2 of page 529"
+    location: "Ann. Scuola Norm. Sup. Pisa Cl. Sci. 4, 11, 1984, no. 4, pages 529 to 539, displays 4, 5 and 6 on page 531; the Remark on page 530 with display 2 of page 529"
     relationship: "background"
     note: >-
-      Cited hypothesis, not formalized: PPS1984Remark is the printed Remark on p. 530, that
-      display 2, a Bombieri-Vinogradov bound for psi in intervals of length y with a maximum over
-      residues, over h <= y and over x/2 < z <= x, holds for Q <= y x^-1/2 log^-B x whenever
-      y >= x^3/5 log^C x with C = C(A). It is read with one implied constant for all such y <= x;
-      a reading of the proof on pp. 531 to 538 found that the only dependence on the exponent is
-      delta = delta(theta) in display 5, p. 531, from Huxley and Iwaniec 1975, which can be taken
-      absolute by a covering at one fixed exponent. That check is an argument by an AI agent,
-      not checked in Lean, and Huxley and Iwaniec was not read. The Lean file also states the
-      printed fixed exponent Theorem of p. 530 as PPS1984Printed and proves that the uniform
-      reading implies it. Halupczok quotes this result as her Theorem 2.1. The authors have not
-      been contacted.
+      Version 2 cites two inputs, not formalized. PPS1984Display6 is display 6 on p. 531: the sum
+      over Q'/2 < q <= Q' and primitive characters mod q of the maximum of the absolute value of E
+      at z, h and chi over h <= y and x/2 < z <= x is << y Q' L^-A-c, here for x^1/100 <= Q' <= y
+      x^-1/2 L^-B, proved on pp. 532 to 538. PPS1984Display5 is the same bound for conductors
+      Q' <= x^1/100. It is not printed: display 5 states only Q >> x^delta for a sufficiently
+      small fixed delta depending on theta, which the paper says it may assume by the results of
+      Huxley and Iwaniec 1975, and those results as quoted on p. 530 are sums over residues, not
+      over primitive characters. PPS1984Display5 is the lab's statement of that input. Both are read with one implied
+      constant for all x^3/5+eps <= y <= x. The cut at x^1/100 is the lab's choice; it lies below
+      3 theta - 7/4 = 1/20 at theta = 3/5, the least of the Huxley and Iwaniec ranges quoted on
+      p. 530 for theta >= 3/5. The reduction to primitive characters, display 4, and the step from
+      displays 4 to 6 to the paper's display 2 are proved in the entry. Version 1 cited the
+      printed Remark on p. 530, PPS1984Remark, in a reading uniform in the interval length; its
+      theorems are kept. The maxima are encoded as arbitrary choice functions. Halupczok quotes
+      the resulting theorem as her Theorem 2.1. The authors have not been contacted.
     license: "unknown"
     author_endorsement: "not-contacted"
   - title: "On the exceptional set for Goldbach's problem in short intervals"
@@ -83,19 +92,28 @@ sources:
       - "J. Pintz"
     id: "doi:10.1112/jlms/s2-47.1.41"
     type: "article"
-    location: "J. London Math. Soc. 2, 47, 1993, pages 41 to 49, sections 3 to 5, displays 1, 3, 4 and 5, pages 43 to 46"
+    location: "J. London Math. Soc. 2, 47, 1993, pages 41 to 49, display 6 on page 45, displays 16 to 18 on page 47 and display 22 on page 48; sections 3 to 5, pages 43 to 48"
     relationship: "background"
     note: >-
-      Cited hypothesis, not formalized: PP1993Goldbach is the mean square bound for R*(2n, N, Y)
-      against M*(2n, N, Y) S(2n) over N < 2n <= N + H, H = Y^1/3+eps, N^7/12+eps <= Y <= N,
-      with R* and M* as defined on p. 43. The paper does not print it as a numbered theorem: its
-      Theorem 3, p. 44, is the analogous result for 2k twin primes, derived from the twin
-      analogues of displays 4 and 5 by one sentence, while displays 1 and 3 on p. 44, 4 on p. 45
-      and 5 on p. 46 give the Goldbach form. Halupczok cites Theorem 3 and states the result she
-      needs as her Theorem 2.3, saying the proof in that reference can be adapted; the entry
-      derives her Theorem 2.3 from PP1993Goldbach by an elementary difference of two such sums.
-      The printed Theorem 3 is stated in the lab file as PP1993Thm3Printed and not used. The
-      authors have not been contacted.
+      Version 2 cites four inputs, not formalized. ShortSW is display 6 on p. 45, a short
+      interval Siegel-Walfisz bound: for every character chi mod q with q <= L^D, the sum of
+      Lambda(n) chi(n) over N - Y < n <= N differs from delta_chi Y by << Y L^-C' when
+      N^7/12+eps <= Y <= N. ZeroFreeHyp is displays 16 and 17 on p. 47, the zero free region
+      with Siegel's theorem: a zero of L(s, chi) with 1 - c0 log L / L <= Re rho < 1 and
+      |Im rho| <= N forces q >= c L^1/(2 eps'), stated for every width constant c0. DensityHyp is
+      display 18 on p. 47, the density estimate, the sum over chi mod q of N(sigma, T, chi) is
+      << (qT)^(12/5+delta)(1-sigma) log^14 qT, zeros counted with multiplicity. ExplicitFormulaHyp
+      is display 22 on p. 48, the truncated explicit formula psi(x, chi) - delta_chi x =
+      - sum over |gamma| <= Y of x^rho / rho + O(log^2 Y) for q <= Y and 4 <= x <= 2Y, with one
+      constant, stated for characters with no zero within 1/log Y of 0, which is how the paper
+      uses it. From these the entry proves the major arc energy, display 4 on p. 44, and the
+      minor arc energy, displays 3 and 5, with the error term placed as printed in display 20 on
+      p. 47, hence the Goldbach mean square with H = Y^1/3+eps for every 0 < eps < 1/3 and
+      Halupczok's Theorem 2.3. Display 16 prints the rectangle 1 - 2B log L / L <= sigma <= 1, |t| <= Y; ZeroFreeHyp covers
+      every width constant and heights up to N, both implied by the zero free region printed between
+      displays 16 and 17, which holds for all t. Version 1 cited PP1993Goldbach, the unnumbered
+      Goldbach analogue of Theorem 3 on p. 44; its theorems are kept and the printed Theorem 3
+      is not used. The authors have not been contacted.
     license: "unknown"
     author_endorsement: "not-contacted"
 
@@ -104,20 +122,26 @@ related_formalizations:
     relationship: "earlier entry of this repository, unconditional Bombieri-Vinogradov over the full range"
     note: >-
       The Bombieri-Vinogradov 1965 entry of this repository proves the classical theorem for psi
-      over 1 to x. It does not give intervals of length x^3/5+eps and is not used here; this
-      entry shares no Lean file with it. A search on 2026-10-25 of Mathlib v4.35.0-rc3 and of the
+      over 1 to x. It does not give intervals of length x^3/5+eps and is not used here; the two
+      entries share only support files, ported from PrimeNumberTheoremAnd or written in the
+      lab under PNTPort, as listed in PORTING.md. A search on 2026-10-25 of Mathlib v4.35.0-rc3 and of the
       web found no earlier Lean formalization of any result of Halupczok 2012, of Bombieri's
       theorem in short intervals, or of a short interval Goldbach mean square.
 
 status:
   scope: >-
-    Formalized, CONDITIONAL on PPS1984Remark and PP1993Goldbach as explicit hypotheses: Halupczok
-    Theorem 1.2 repaired, theorem2Zeroed_U1510, the sum over all q <= Q with the main term T0,
-    which is 0 when a and q are not coprime; and Theorem 1.2 restricted to q coprime to a with
-    the printed T, theorem2_U1510. Derived results of this entry, not theorems of the paper:
-    theorem3_of_remark, PPS1984Remark implies the paper's quoted Theorem 2.1, and
-    theorem5_of_PP1993, PP1993Goldbach implies the paper's quoted Theorem 2.3. Not formalized: the two cited results themselves; the paper's Theorem 1.1, Theorems 6 and 7
-    of the arXiv version, and its corollaries; and a Lean proof that the
+    Formalized, conditional on six cited inputs as explicit hypotheses, PPS1984Display5,
+    PPS1984Display6, ShortSW, ZeroFreeHyp, DensityHyp and ExplicitFormulaHyp: Halupczok Theorem
+    1.2 repaired, theorem2Zeroed_from_printed_inputs, the sum over all q <= Q with the main term
+    T0, which is 0 when a and q are not coprime; and Theorem 1.2 restricted to q coprime to a
+    with the printed T, theorem2_from_printed_inputs. Kept from version 1, conditional on the two
+    coarser cited results PPS1984Remark and PP1993Goldbach: theorem2Zeroed_U1510 and
+    theorem2_U1510, the same two forms, and the derived results of this entry, not theorems of
+    the paper, theorem3_of_remark, PPS1984Remark implies the paper's quoted Theorem 2.1, and
+    theorem5_of_PP1993, PP1993Goldbach implies the paper's quoted Theorem 2.3. Not formalized:
+    the six cited inputs and the two coarser results themselves; the paper's Theorem 1.1,
+    Theorems 6 and 7 of the arXiv version, and its corollaries; the variant with a maximum over
+    residues a for Q << Y1^1/2, stated after Theorem 1.2 on p. 334; and a Lean proof that the
     hypotheses of Theorem 1.2 can be met. Binary Goldbach remains open.
   sorry_count: 0
   sorry_in_definitions: 0
@@ -126,25 +150,42 @@ status:
 automation:
   methods:
     - method: "agent"
-      models: ["Claude Opus 5.5 (claude-opus-5-5), Anthropic"]
+      models: ["Claude Opus 5.5, claude-opus-5-5, Anthropic"]
       framework: "Claude Cowork"
       tool_setup: >-
-        Autonomous agents wrote every lab Lean file, ran lake build, read the paper and the two
-        cited sources from page images, and ran separate AI subagents as statement checkers;
-        Lean 4 v4.35.0-rc3, Mathlib v4.35.0-rc3.
+        Autonomous agents wrote lab Lean files, ran lake build, read the paper and the two
+        cited sources from page images, and ran separate AI subagents as statement checkers; a
+        packaging agent pruned the lab closure to the declarations the compared theorems use and
+        ported it to Lean 4 v4.35.0-rc3, Mathlib v4.35.0-rc3.
       cost:
-        wall_time: "agent runs over 2026-10-17 to 2026-10-25, many hours in total"
+        wall_time: "agent runs over 2026-10-17 to 2026-12-14, many hours in total"
         spend_usd: "subscription-based"
         hardware: "API-only, cloud sandbox and a desktop workstation"
       prompting_notes: >-
         The agents ran under a standing research brief to formalize published Goldbach-related
         papers, check their statements and proofs, report gaps, and reduce every cited input to a
-        printed published statement where possible; the defect was found while encoding the
-        statement.
+        published statement where possible; the defect was found while encoding the statement.
+    - method: "agent"
+      models: ["OpenAI Codex, model version not recorded in the lab run logs"]
+      framework: "OpenAI Codex"
+      tool_setup: >-
+        Codex agents worked open proof steps of version 2 in the lab, wrote Lean files and ran
+        lake build and axiom prints; the lab records these runs as CODEX-task804 and
+        CODEX-task835 for the Halupczok2012 folder.
+    - method: "agent"
+      models: ["DeepSeek V4.1 Flash Max, as named in the lab commit message"]
+      framework: "Open Math OS"
+      tool_setup: >-
+        An Open Math OS agent worked open proof steps of version 2 in the lab and wrote Lean
+        files.
   spend_usd: "subscription-based"
   notes: >-
     Steve Hubbard directed the project and decided what to publish; AI agents found the defect
-    and wrote all Lean code and the statements. No human expert has reviewed the mathematics.
+    and wrote all Lean code and the statements. Version 1 was written by Claude agents. Some
+    files of version 2 were written by OpenAI Codex agents and by an Open Math OS agent on
+    DeepSeek V4.1 Flash, as the packager recorded from the lab commit history and run logs; the
+    entry does not record which model wrote each file. No human expert has reviewed the
+    mathematics.
 
 fidelity:
   divergences: >-
@@ -154,13 +195,13 @@ fidelity:
     equal d, which is below X1, so the prime sum is empty, while the term T(n, q, a) Y1 Y2
     remains; at a = 3, q = 3 it is about 0.767 Y1 Y2, larger than the claimed bound, so the
     printed statement is false. The proof says it assumes q and a coprime without loss of
-    generality. The repair: theorem2Zeroed_U1510 keeps the sum over all q <= Q and replaces T by
+    generality. The repair: theorem2Zeroed_from_printed_inputs and theorem2Zeroed_U1510 keep the sum over all q <= Q and replaces T by
     T0, equal to T when gcd(a, q) = 1 and to 0 otherwise, as the paper's binary singular series
     S(r, q, a) in display 1 already is, and adds the hypothesis Q <= X1, which follows from
     Q << Y1 X1^-1/2 L^-B once X1 is at least c6 squared, so it can be absorbed into the
-    threshold Y0 and does not weaken the theorem; theorem2_U1510 keeps T and restricts the sum to q coprime
+    threshold Y0 and does not weaken the theorem; theorem2_from_printed_inputs and theorem2_U1510 keep T and restrict the sum to q coprime
     to a. The lab lemma theorem2Zeroed_of_theorem2 derives the first form from the second, by
-    ternSum_noncoprime. Both are
+    ternSum_noncoprime. The version 1 theorems are
     conditional: PPS1984Remark and PP1993Goldbach are hypotheses of the theorems, not axioms,
     and are described under sources; PP1993Goldbach is not a numbered printed theorem, and
     PPS1984Remark is used in a reading uniform in the interval length. Encoding: every <<, >>
@@ -180,49 +221,77 @@ fidelity:
     theorem3_of_remark and theorem5_of_PP1993 are derived results of this entry, not theorems of
     the paper.
 
+    Version 2 inputs: the six inputs are stated as Prop definitions taken as hypotheses.
+    PPS1984Display5 and PPS1984Display6 split the conductor range at x^1/100. PPS1984Display6 is
+    display 6 as printed; PPS1984Display5 is not printed, display 5 says only that the results of
+    Huxley and Iwaniec allow Q >> x^delta, and PPS1984Display5 is the lab's statement of that input
+    for primitive characters, with the cut chosen below the Huxley and Iwaniec ranges quoted on
+    p. 530. Both
+    are read with one constant for all x^3/5+eps <= y <= x, the same uniform reading as version
+    1; they quantify over an extra exponent c > 0 in L^-A-c. ShortSW is uniform over every
+    character mod q, principal or not, primitive or not. ZeroFreeHyp is stated for every width
+    constant c0 of the rectangle 1 - c0 log L / L <= Re rho, so the width 2B log L / L printed in display 16 is the case c0 = 2B, and its height bound N is
+    at least the printed Y, both covered by the zero free region the page prints; it includes
+    Siegel's theorem, so its constant is ineffective. DensityHyp counts zeros with multiplicity through any finite sets of zeros in the region.
+    Page 43 defines N of sigma, T and chi as a number of distinct zeros, so this is formally a little
+    stronger than the page's notation; it is the convention of Montgomery's Theorem 12.1, which
+    display 18 cites.
+    ExplicitFormulaHyp has one constant for all q <= Y and 4 <= x <= 2Y and is assumed only for
+    characters with no zero 0 < Re rho < 1 within 1/log Y of 0, which keeps the term b(chi)
+    inside O(log^2 Y); the paper applies display 22 only to such good characters.
+    Its error is C log^2 Y where display 22 prints O of L^2 with L = log N; in the paper's range
+    N^7/12 <= Y <= N the two agree up to a constant factor. The restriction to such characters
+    makes it weaker than the page, whose unconditional form omits the term b of chi. The entry
+    uses the minor arc error term as printed in display 20 on p. 47, outside the sum over
+    characters and the integral.
+
 review:
   status: "self-assessed"
   reviewers:
     - "AI statement auditor: a separate instance of Claude Opus 5.5 (claude-opus-5-5), Anthropic; not a human reviewer"
   notes: >-
-    Status is self-assessed: every check below was done by AI agents of the same model that
-    wrote the Lean code, so it is not an independent review and not a human expert review. Two
-    separate checks were made. First, the packaging agent built the entry, ran the Lean kernel
-    and the Comparator, which printed Your solution is okay, and printed the axioms of every
-    compared theorem, propext, Classical.choice and Quot.sound only. Second, a distinct AI
-    statement audit, Claude Opus 5.5, on 2026-10-25: a fresh agent instance, with no part in
-    writing the proof, read Theorem 1.2, the notation section and the proof in Section 4 from
-    the JTNB pdf and arXiv 1212.4406v1, with page 333 checked as a page image, Theorems 2.1 and
-    2.3 on pages 338 and 339, and the Theorem and Remark on page 530 of Perelli, Pintz and
-    Salerno 1984 as a page image. It compared Thm2Hyp, ternSum, T, S, T0, Theorem2,
-    Theorem2Zeroed, Theorem3, Theorem5, PPS1984Remark and PP1993Goldbach with them. It checked
-    the ranges of q and a, the exponents, the windows for p1 and p2, the error term L^-A with L
-    equal to log Y2, the order of the quantifiers over A, B, the hypothesis constants, C and
-    Y0, and that every power and logarithm has a positive base under the hypotheses. It
-    confirmed the defect: the printed T(n, 3, 3) lies between 0.66 and 0.767 for every odd n
-    prime to 3, while the prime sum for a = 3, q = 3 is empty
-    once X1 exceeds 3, and the proof assumes q and a coprime without loss of generality. It
-    found the added hypothesis Q <= X1 implied by the others for large Y0, so harmless. It
-    found PPS1984Remark a match to the printed Remark in its reading with one implied constant
-    for all y, a reading the Remark's form y >= x^3/5 (log x)^C invites, and judged it
-    plausibly true; it found PP1993Goldbach at least as strong as the paper's Theorem 2.3, with
-    no junk value that would make it false, and judged it plausibly true, but it could not read
-    Perelli and Pintz 1993, which is paywalled, and judged that hypothesis against the paper's
-    statement of Theorem 2.3 only. On its advice the two implications were labelled derived
-    results of this entry in the docstrings and this file, the lab module holding
-    ternSum_noncoprime was renamed NonCoprime with one docstring made neutral, the fidelity
-    section was extended, and the author endorsement was set to other with a neutral note. The
-    auditor then rebuilt the entry and reran the Comparator, which again printed Your solution
-    is okay. No human expert and no author of the sources has reviewed the entry.
+    Status is self-assessed: every check was done by AI agents, so it is not an independent
+    review and not a human expert review. Version 2: the packaging agent built the entry on
+    Lean and Mathlib v4.35.0-rc3, ran the Lean kernel and the Comparator, which printed Your
+    solution is okay, and printed the axioms of every compared theorem, propext,
+    Classical.choice and Quot.sound only. Version 2, on 2026-12-14: a distinct AI statement audit, Claude Opus 5.5, a fresh agent
+    instance with no part in writing the proof, read pp. 529 to 531 of Perelli, Pintz and
+    Salerno 1984, pp. 43 to 48 of Perelli and Pintz 1993 and pp. 331 to 334, 338 and 339 of the
+    JTNB paper as page images, and compared the six version 2 hypotheses, the Challenge
+    definitions and the six compared theorems with them. It found each hypothesis true and no
+    stronger than its source except as stated under fidelity, found that PPS1984Display5 is not
+    a printed display but the Huxley and Iwaniec input that display 5 invokes, and confirmed the
+    axioms propext, Classical.choice and Quot.sound. Version 1, on 2026-10-25: a distinct AI statement
+    audit, Claude Opus 5.5, a fresh agent instance with no part in writing the proof, read
+    Theorem 1.2, the notation section and the proof in Section 4 from the JTNB pdf and arXiv
+    1212.4406v1, with page 333 checked as a page image, Theorems 2.1 and 2.3 on pages 338 and
+    339, and the Theorem and Remark on page 530 of Perelli, Pintz and Salerno 1984 as a page
+    image. It compared Thm2Hyp, ternSum, T, S, T0, Theorem2, Theorem2Zeroed, Theorem3, Theorem5,
+    PPS1984Remark and PP1993Goldbach with them, checked ranges, exponents, windows, the error
+    term, the order of the quantifiers and the positivity of every base, and confirmed the
+    defect: the printed T(n, 3, 3) lies between 0.66 and 0.767 for every odd n prime to 3, while
+    the prime sum for a = 3, q = 3 is empty once X1 exceeds 3. It found the added hypothesis
+    Q <= X1 harmless, PPS1984Remark a match to the printed Remark in its uniform reading, and
+    PP1993Goldbach at least as strong as the paper's Theorem 2.3; it could not read Perelli and
+    Pintz 1993, which is paywalled. No human expert and no author of the sources has reviewed
+    the entry.
 
 alignment:
   namespace: "LeanLab"
   statements:
-    - source: "Halupczok 2012, Theorem 1.2, repaired: all q with the main term set to 0 off the coprime q; conditional on PPS1984Remark and PP1993Goldbach"
+    - source: "Halupczok 2012, Theorem 1.2, repaired: all q with the main term set to 0 off the coprime q; conditional on PPS1984 p. 531 display 6 and the Huxley and Iwaniec input of display 5, and PP1993 p. 45 display 6, p. 47 displays 16 to 18 and p. 48 display 22"
+      lean: "LeanLab.Halupczok2012.Task804Route.theorem2Zeroed_from_printed_inputs"
+      module: "ChallengeHalupczok2012"
+      status: "adapted"
+    - source: "Halupczok 2012, Theorem 1.2, restricted to q coprime to a; conditional on PPS1984 p. 531 display 6 and the Huxley and Iwaniec input of display 5, and PP1993 p. 45 display 6, p. 47 displays 16 to 18 and p. 48 display 22"
+      lean: "LeanLab.Halupczok2012.Task804Route.theorem2_from_printed_inputs"
+      module: "ChallengeHalupczok2012"
+      status: "adapted"
+    - source: "Halupczok 2012, Theorem 1.2, repaired: all q with the main term set to 0 off the coprime q; conditional on PPS1984Remark and PP1993Goldbach, version 1"
       lean: "LeanLab.Halupczok2012.theorem2Zeroed_U1510"
       module: "ChallengeHalupczok2012"
       status: "adapted"
-    - source: "Halupczok 2012, Theorem 1.2, restricted to q coprime to a; conditional on PPS1984Remark and PP1993Goldbach"
+    - source: "Halupczok 2012, Theorem 1.2, restricted to q coprime to a; conditional on PPS1984Remark and PP1993Goldbach, version 1"
       lean: "LeanLab.Halupczok2012.theorem2_U1510"
       module: "ChallengeHalupczok2012"
       status: "adapted"
@@ -235,4 +304,4 @@ alignment:
       module: "ChallengeHalupczok2012"
       status: "proved"
 
-acknowledgements: "Mathlib and the Lean FRO; K. Halupczok for the paper; A. Perelli, J. Pintz and S. Salerno for the cited results."
+acknowledgements: "Mathlib and the Lean FRO; K. Halupczok for the paper; A. Perelli, J. Pintz and S. Salerno for the cited results; the PrimeNumberTheoremAnd project and Arend Mellendijk for ported code."

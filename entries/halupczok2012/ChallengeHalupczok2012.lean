@@ -3,7 +3,7 @@ module
 public import Mathlib
 
 /-!
-# Halupczok 2012, Theorem 1.2 repaired, CONDITIONAL on two cited results
+# Halupczok 2012, Theorem 1.2 repaired, CONDITIONAL on six cited inputs
 
 K. Halupczok, *Goldbach's problem with primes in arithmetic progressions and in short
 intervals*, J. Théor. Nombres Bordeaux 25, 2013, no. 2, pages 331 to 351, doi 10.5802/jtnb.839,
@@ -17,29 +17,43 @@ printed `T(n, q, a)` does not vanish when `(a, q) > 1`. For such `q ≤ X₁` th
 empty, so for `a = 3` the single term `q = 3` is about `0.767 Y₁ Y₂`, larger than the claimed
 bound. The printed statement is false as written.
 
-The repair, two equivalent forms, both proved here:
-* `theorem2Zeroed_U1510`: the sum over ALL `q ≤ Q`, as printed, with the main term `T0`, which is
-  `T` when `(a, q) = 1` and `0` otherwise, as the paper's binary singular series `S(r, q, a)` of
-  display 1 is. One harmless hypothesis `Q ≤ X₁` is added; the paper's bound on `Q` implies it
-  for large `X₁`.
-* `theorem2_U1510`: the sum restricted to `q ≤ Q` with `(a, q) = 1`, with the printed `T`.
+The repair, two equivalent forms: the sum over ALL `q ≤ Q`, as printed, with the main term
+`T0`, which is `T` when `(a, q) = 1` and `0` otherwise, as the paper's binary singular series
+`S(r, q, a)` of display 1 is, with one harmless added hypothesis `Q ≤ X₁` that the paper's bound
+on `Q` implies for large `X₁`; and the sum restricted to `q ≤ Q` with `(a, q) = 1`, with the
+printed `T`.
 
-CONDITIONAL. Both theorems take two cited results of other authors as explicit hypotheses,
-never as axioms; they are the inputs the paper's own proof quotes:
-* `PPS1984Remark`: the printed Remark on p. 530 of A. Perelli, J. Pintz and S. Salerno,
+CONDITIONAL, version 2. `theorem2Zeroed_from_printed_inputs` and `theorem2_from_printed_inputs`
+prove the two forms from six cited inputs, five printed displays of other authors and one input
+those authors take from Huxley and Iwaniec 1975, all explicit hypotheses and never axioms:
+* `Resplit398c.PPS1984Display6`: display 6 on p. 531 of A. Perelli, J. Pintz and S. Salerno,
   *Bombieri's theorem in short intervals*, Ann. Scuola Norm. Sup. Pisa Cl. Sci. 4, 11, 1984,
-  529 to 539, in its reading with constants uniform in the interval length. The paper quotes
-  this result as its Theorem 2.1, p. 338; `theorem3_of_remark` proves that the Remark implies the
-  paper's Theorem 2.1, written `Theorem3`.
-* `PP1993Goldbach`: the Goldbach analogue of Theorem 3 of A. Perelli and J. Pintz, *On the
-  exceptional set for Goldbach's problem in short intervals*, J. London Math. Soc. 2, 47, 1993,
-  41 to 49, established in its sections 3 to 5 but not printed as a numbered theorem. The paper
-  states the result it needs as its Theorem 2.3, p. 339, and says it is an adaptation of the
-  proof in that reference; `theorem5_of_PP1993` proves that `PP1993Goldbach` implies the paper's
-  Theorem 2.3, written `Theorem5`.
+  529 to 539, read with one constant for all `y`;
+* `Resplit398c.PPS1984Display5`: the small conductor bound that the same page takes from
+  Huxley and Iwaniec 1975 at its display 5, which prints only `Q ≫ x^δ`; the Lean form, for
+  primitive characters and conductors up to `x^{1/100}`, is the lab's statement of that input
+  and is not printed in either paper;
+* `Split398aMajor.ShortSW`: display 6 on p. 45 of A. Perelli and J. Pintz, *On the exceptional
+  set for Goldbach's problem in short intervals*, J. London Math. Soc. 2, 47, 1993, 41 to 49;
+* `Split398aMinor.ZeroFreeHyp`: displays 16 and 17 on p. 47 of the same paper;
+* `Split398aMinor.DensityHyp`: display 18 on p. 47;
+* `Split398aMinor.ExplicitFormulaHyp`: display 22 on p. 48.
+
+Version 1 of this entry proved the same two forms, `theorem2Zeroed_U1510` and `theorem2_U1510`,
+from two coarser cited results, which are kept here since they still hold:
+* `PPS1984Remark`: the printed Remark on p. 530 of Perelli, Pintz and Salerno 1984, in its
+  reading with constants uniform in the interval length. The paper quotes this result as its
+  Theorem 2.1, p. 338; `theorem3_of_remark` proves that the Remark implies the paper's
+  Theorem 2.1, written `Theorem3`.
+* `PP1993Goldbach`: the Goldbach analogue of Theorem 3 of Perelli and Pintz 1993, established
+  in its sections 3 to 5 but not printed as a numbered theorem. The paper states the result it
+  needs as its Theorem 2.3, p. 339, and says it is an adaptation of the proof in that
+  reference; `theorem5_of_PP1993` proves that `PP1993Goldbach` implies the paper's Theorem 2.3,
+  written `Theorem5`.
 
 Binary Goldbach is open; nothing here claims it, and ternary Goldbach is a theorem of Helfgott.
-An AI agent, Claude by Anthropic, wrote the Lean code. Lean names keep the namespaces of the
+AI agents wrote the Lean code: Claude by Anthropic, OpenAI Codex agents and an Open Math OS
+agent on DeepSeek V4.1 Flash. Lean names keep the namespaces of the
 lab where the proofs were written; `Theorem2` is the arXiv numbering of Theorem 1.2.
 
 Conventions. `[X, X+Y]` is the set of integers `m` with `X < m ≤ X + Y`, and `L = log Y₂`. Every
@@ -241,6 +255,151 @@ def PP1993Goldbach : Prop :=
       C * Y ^ (1 / 3 + ε) * Y ^ 2 * Real.log N ^ (-A)
 
 end LeanLab.Halupczok2012
+
+namespace LeanLab.Halupczok2012.Resplit398c
+
+open Finset
+open scoped Classical ArithmeticFunction.vonMangoldt
+
+/-- The quantity `E(z, h, χ)` of Perelli, Pintz and Salerno 1984, p. 531, under the first
+display: the sum of `Λ(n) χ(n)` over the integers `z < n ≤ z + h`, minus `h` when `χ` is the
+principal character. For `z ≥ 0` these `n` are those in `Ioc ⌊z⌋ ⌊z + h⌋`. -/
+noncomputable def charE {q : ℕ} (z h : ℝ) (χ : DirichletCharacter ℂ q) : ℂ :=
+  (∑ n ∈ Ioc ⌊z⌋₊ ⌊z + h⌋₊, (Λ n : ℂ) * χ n) - if χ = 1 then (h : ℂ) else 0
+
+/-- The left side of display 6 of Perelli, Pintz and Salerno 1984, p. 531: the sum over
+`Q'/2 < q ≤ Q'` and over the primitive characters `χ` mod `q` of `|E(z, h, χ)|`. The maxima over
+`0 < h ≤ y` and `x/2 < z ≤ x` are written as arbitrary choice functions `h`, `z` of `q` and `χ`. -/
+noncomputable def primSum (Q' : ℝ) (h z : (q : ℕ) → DirichletCharacter ℂ q → ℝ) : ℝ :=
+  ∑ q ∈ (Icc 1 ⌊Q'⌋₊).filter (fun q : ℕ => Q' / 2 < (q : ℝ)),
+    ∑ χ ∈ (univ : Finset (DirichletCharacter ℂ q)).filter (fun χ => χ.IsPrimitive),
+      ‖charE (z q χ) (h q χ) χ‖
+
+/-- CITED HYPOTHESIS, not proved here: the small conductor input of Perelli, Pintz and Salerno
+1984, p. 531. Their display 5 prints only `Q ≫ x^δ` for a sufficiently small fixed `δ` depending on `θ`,
+saying that the results of Huxley and Iwaniec 1975 allow this; the bound below is the lab's
+statement of that input, not a printed display. For `A, c, ε > 0`
+there are `C` and `x0` with `primSum Q' h z ≤ C y Q' (log x)^{-A-c}` whenever `x ≥ x0`,
+`x^{3/5+ε} ≤ y ≤ x` and `1 ≤ Q' ≤ x^{1/100}`, with one constant for all such `y`. -/
+def PPS1984Display5 : Prop :=
+  ∀ A c ε : ℝ, 0 < A → 0 < c → 0 < ε → ∃ C x0 : ℝ, ∀ x y Q' : ℝ,
+    x0 ≤ x → x ^ (3 / 5 + ε) ≤ y → y ≤ x → 1 ≤ Q' → Q' ≤ x ^ (1 / 100 : ℝ) →
+    ∀ h z : (q : ℕ) → DirichletCharacter ℂ q → ℝ,
+    (∀ q χ, 0 < h q χ ∧ h q χ ≤ y) → (∀ q χ, x / 2 < z q χ ∧ z q χ ≤ x) →
+    primSum Q' h z ≤ C * y * Q' * Real.log x ^ (-A - c)
+
+/-- CITED HYPOTHESIS, not proved here: display 6 of Perelli, Pintz and Salerno 1984, p. 531,
+proved on pp. 532 to 538, the larger conductors. For `A, c, ε > 0` there are `B > 0`, `C` and
+`x0` with `primSum Q' h z ≤ C y Q' (log x)^{-A-c}` whenever `x ≥ x0`, `x^{3/5+ε} ≤ y ≤ x` and
+`x^{1/100} ≤ Q' ≤ y x^{-1/2} (log x)^{-B}`, with one constant for all such `y`. -/
+def PPS1984Display6 : Prop :=
+  ∀ A c ε : ℝ, 0 < A → 0 < c → 0 < ε → ∃ B : ℝ, 0 < B ∧ ∃ C x0 : ℝ, ∀ x y Q' : ℝ,
+    x0 ≤ x → x ^ (3 / 5 + ε) ≤ y → y ≤ x → x ^ (1 / 100 : ℝ) ≤ Q' →
+    Q' ≤ y * x ^ (-(1 / 2) : ℝ) * Real.log x ^ (-B) →
+    ∀ h z : (q : ℕ) → DirichletCharacter ℂ q → ℝ,
+    (∀ q χ, 0 < h q χ ∧ h q χ ≤ y) → (∀ q χ, x / 2 < z q χ ∧ z q χ ≤ x) →
+    primSum Q' h z ≤ C * y * Q' * Real.log x ^ (-A - c)
+
+end LeanLab.Halupczok2012.Resplit398c
+
+namespace LeanLab.Halupczok2012.Split398aMajor
+
+open Finset MeasureTheory
+open scoped Classical ArithmeticFunction.vonMangoldt ArithmeticFunction.Moebius
+open LeanLab.Halupczok2012
+
+/-- The principal character indicator `δ_χ` of Perelli and Pintz 1993, p. 45: `1` when `χ` is
+the principal character and `0` otherwise. -/
+noncomputable def deltaChi {q : ℕ} (χ : DirichletCharacter ℂ q) : ℂ :=
+  if χ = 1 then 1 else 0
+
+/-- CITED HYPOTHESIS, not proved here: display 6 of Perelli and Pintz 1993, p. 45, a short
+interval Siegel-Walfisz bound. For `ε, D, C' > 0` there are `K` and `N0` such that for every
+character `χ` mod `q`, `|∑_{N - Y < n ≤ N} Λ(n) χ(n) - δ_χ Y| ≤ K Y (log N)^{-C'}` whenever
+`N ≥ N0`, `N^{7/12+ε} ≤ Y ≤ N` and `1 ≤ q ≤ (log N)^D`. -/
+def ShortSW : Prop :=
+  ∀ ε D C' : ℝ, 0 < ε → 0 < D → 0 < C' → ∃ K N0 : ℝ, ∀ N Y : ℝ, ∀ q : ℕ,
+    ∀ χ : DirichletCharacter ℂ q,
+    N0 ≤ N → N ^ (7 / 12 + ε) ≤ Y → Y ≤ N → 1 ≤ q → (q : ℝ) ≤ Real.log N ^ D →
+    ‖(∑ n ∈ kRange (N - Y) Y, (Λ n : ℂ) * χ (n : ZMod q)) - deltaChi χ * (Y : ℂ)‖ ≤
+      K * Y * Real.log N ^ (-C')
+
+end LeanLab.Halupczok2012.Split398aMajor
+
+namespace LeanLab.Halupczok2012.Split398aMinor
+
+open Finset MeasureTheory
+open scoped Classical ArithmeticFunction.vonMangoldt
+
+noncomputable section
+
+/-- The principal character indicator `δ_χ` of Perelli and Pintz 1993, p. 43: `1` when `χ` is
+the principal character and `0` otherwise. -/
+def deltaChi {q : ℕ} (χ : DirichletCharacter ℂ q) : ℂ := if χ = 1 then 1 else 0
+
+/-- The zeros `ρ` of `L(s, χ)` with `σ ≤ Re ρ`, `0 < Re ρ < 1` and `|Im ρ| ≤ T`, as a set. -/
+def zeroSet {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ q) (σ T : ℝ) : Set ℂ :=
+  {ρ | χ.LFunction ρ = 0 ∧ σ ≤ ρ.re ∧ 0 < ρ.re ∧ ρ.re < 1 ∧ |ρ.im| ≤ T}
+
+/-- CITED HYPOTHESIS, not proved here: displays 16 and 17 of Perelli and Pintz 1993, p. 47, the
+zero free region with Siegel's theorem. For `ε', c0 > 0` there are `c > 0` and `N0` such that,
+for `N ≥ N0`, a zero `ρ` of `L(s, χ)`, `χ` mod `q`, with
+`1 - c0 log log N / log N ≤ Re ρ < 1` and `|Im ρ| ≤ N` forces `q ≥ c (log N)^{1/(2ε')}`. -/
+def ZeroFreeHyp : Prop :=
+  ∀ ε' c0 : ℝ, 0 < ε' → 0 < c0 → ∃ c N0 : ℝ, 0 < c ∧ ∀ N : ℝ, N0 ≤ N →
+    ∀ (q : ℕ) [NeZero q] (χ : DirichletCharacter ℂ q) (ρ : ℂ),
+      χ.LFunction ρ = 0 → 1 - c0 * Real.log (Real.log N) / Real.log N ≤ ρ.re → ρ.re < 1 →
+      |ρ.im| ≤ N → c * Real.log N ^ (1 / (2 * ε')) ≤ q
+
+/-- CITED HYPOTHESIS, not proved here: display 18 of Perelli and Pintz 1993, p. 47, the zero
+density estimate `∑_{χ mod q} N(σ, T, χ) ≪ (qT)^{(12/5+δ)(1-σ)} (log qT)^14` for `T ≥ 2` and
+`1/2 ≤ σ ≤ 1`, with zeros counted with multiplicity: for any finite sets `Z χ` of zeros of
+`L(s, χ)` with `σ ≤ Re ρ < 1` and `|Im ρ| ≤ T`, the sum of their orders is at most that bound. -/
+def DensityHyp : Prop :=
+  ∀ δ : ℝ, 0 < δ → ∃ C : ℝ, 0 < C ∧ ∀ (q : ℕ) [NeZero q] (T σ : ℝ), 2 ≤ T → 1 / 2 ≤ σ →
+    σ ≤ 1 → ∀ Z : DirichletCharacter ℂ q → Finset ℂ,
+      (∀ χ ρ, ρ ∈ Z χ → χ.LFunction ρ = 0 ∧ σ ≤ ρ.re ∧ ρ.re < 1 ∧ |ρ.im| ≤ T) →
+      (∑ χ : DirichletCharacter ℂ q, ∑ ρ ∈ Z χ, (analyticOrderNatAt χ.LFunction ρ : ℝ)) ≤
+        C * ((q : ℝ) * T) ^ ((12 / 5 + δ) * (1 - σ)) * Real.log ((q : ℝ) * T) ^ 14
+
+/-- CITED HYPOTHESIS, not proved here: display 22 of Perelli and Pintz 1993, p. 48, the truncated
+explicit formula `ψ(x, χ) - δ_χ x = -∑_{|γ| ≤ Y} x^ρ/ρ + O((log Y)^2)` for `q ≤ Y` and
+`4 ≤ x ≤ 2Y`, with one constant, the sum over the zeros of `zeroSet χ 0 Y` with multiplicity, for
+characters with no zero `0 < Re ρ < 1` within `1/log Y` of `0`. -/
+def ExplicitFormulaHyp : Prop :=
+  ∃ C : ℝ, 0 < C ∧ ∀ (Y : ℝ) (q : ℕ) [NeZero q] (χ : DirichletCharacter ℂ q) (x : ℝ),
+    2 ≤ Y → (q : ℝ) ≤ Y → 4 ≤ x → x ≤ 2 * Y →
+    (∀ ρ : ℂ, χ.LFunction ρ = 0 → 0 < ρ.re → ρ.re < 1 → 1 / Real.log Y ≤ ‖ρ‖) →
+    ‖(∑ n ∈ kRange 0 x, (Λ n : ℂ) * χ n) - deltaChi χ * x +
+      ∑ᶠ ρ ∈ zeroSet χ 0 Y, (analyticOrderNatAt χ.LFunction ρ : ℂ) * (x : ℂ) ^ ρ / ρ‖ ≤
+      C * Real.log Y ^ 2
+
+end
+
+end LeanLab.Halupczok2012.Split398aMinor
+
+namespace LeanLab.Halupczok2012.Task804Route
+
+/-- **Halupczok 2012, Theorem 1.2 in its coprime reading, CONDITIONAL on six cited inputs**,
+all explicit hypotheses: Perelli, Pintz and Salerno 1984, p. 531, display 6 and the Huxley and
+Iwaniec input invoked at display 5; Perelli and Pintz 1993, p. 45, display 6, p. 47, displays 16
+to 18, and p. 48, display 22. -/
+theorem theorem2_from_printed_inputs
+    (hHI : Resplit398c.PPS1984Display5) (hPD : Resplit398c.PPS1984Display6)
+    (h6 : Split398aMajor.ShortSW) (hZ : Split398aMinor.ZeroFreeHyp)
+    (hD : Split398aMinor.DensityHyp) (hEF : Split398aMinor.ExplicitFormulaHyp) : Theorem2 := by
+  sorry
+
+/-- **Halupczok 2012, Theorem 1.2 repaired, CONDITIONAL on the same six cited inputs**: the sum
+over all `q ≤ Q` with the main term `T0`. -/
+theorem theorem2Zeroed_from_printed_inputs
+    (hHI : Resplit398c.PPS1984Display5) (hPD : Resplit398c.PPS1984Display6)
+    (h6 : Split398aMajor.ShortSW) (hZ : Split398aMinor.ZeroFreeHyp)
+    (hD : Split398aMinor.DensityHyp) (hEF : Split398aMinor.ExplicitFormulaHyp) :
+    Theorem2Zeroed := by
+  sorry
+
+end LeanLab.Halupczok2012.Task804Route
 
 namespace LeanLab.Halupczok2012
 
