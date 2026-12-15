@@ -2,7 +2,7 @@
 version: "v0.4"
 
 project:
-  name: "Mémoire sur les nombres premiers"
+  name: "Chebyshev's explicit bounds for the prime counting function ψ"
   description: >-
     A Lean 4 proof, with no unproved steps and no hypotheses, of explicit two-sided bounds for
     Chebyshev's function psi from P. L. Chebyshev, Mémoire sur les nombres premiers, 1852, with
