@@ -120,10 +120,11 @@ status:
     Formalized: Theorem 2 of the paper, theorem2_proved, with no hypothesis, together with the
     paper's Lemma 10 and Lemmas 11 to 16 of section 8 that its proof uses. Not formalized: the
     paper's Theorem 1 and the lemmas of sections 3 to 7, Karacuba's Lemma 2 for degrees below 12,
-    explicit values of kappa and B, and binary Goldbach, which remains open.
+    explicit values of kappa and B, and binary Goldbach, which remains open. The proof depends
+    only on Lean's standard axioms listed below, with no other axiom and no unproved input.
   sorry_count: 0
   sorry_in_definitions: 0
-  axioms: []
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
 
 automation:
   methods:

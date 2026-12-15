@@ -4,16 +4,18 @@ version: "v0.4"
 project:
   name: "Halupczok's ternary Goldbach mean value theorem with primes in progressions and short intervals, repaired"
   description: >-
-    Conditional on six cited inputs, all taken as explicit hypotheses of the theorems and never as
-    axioms: display 6 on p. 531 of A. Perelli, J. Pintz and S. Salerno, Bombieri's theorem in short
-    intervals, 1984, as PPS1984Display6, and the small conductor bound that their display 5 takes
-    from Huxley and Iwaniec 1975 without stating it, as PPS1984Display5, both read with one
-    constant for all interval lengths; and display 6 on p. 45, displays
+    Conditional on six inputs, all taken as explicit hypotheses of the theorems and never as
+    axioms. Five are printed displays: display 6 on p. 531 of A. Perelli, J. Pintz and S. Salerno,
+    Bombieri's theorem in short intervals, 1984, as PPS1984Display6; and display 6 on p. 45, displays
     16 to 18 on p. 47 and display 22 on p. 48 of A. Perelli and J. Pintz, On the exceptional
     set for Goldbach's problem in short intervals, 1993, as ShortSW, the short interval
     Siegel-Walfisz bound, ZeroFreeHyp, the zero free region with Siegel's theorem, DensityHyp,
-    the zero density estimate, and ExplicitFormulaHyp, the truncated explicit formula. Under
-    these six hypotheses, a complete proof of a repaired form of Theorem 1.2 of K. Halupczok,
+    the zero density estimate, and ExplicitFormulaHyp, the truncated explicit formula. The sixth,
+    PPS1984Display5, is a hypothesis formulated by this project, motivated by the use of Huxley
+    and Iwaniec 1975 at display 5 of the 1984 paper: a bound for sums over primitive characters
+    of conductor at most x^(1/100). It is printed in neither paper, and this entry does not
+    derive it from them. Both 1984 hypotheses are read with one constant for all interval
+    lengths. Under these six hypotheses, a complete proof of a repaired form of Theorem 1.2 of K. Halupczok,
     Goldbach's problem with primes in arithmetic progressions and in short intervals, J. Theor.
     Nombres Bordeaux 25, 2013, 331 to 351: summed over moduli q <= Q, the weighted count of
     p1 + p2 + p3 = n with p1 = a mod q and p1, p2 in short intervals differs from its singular
@@ -69,14 +71,15 @@ sources:
     location: "Ann. Scuola Norm. Sup. Pisa Cl. Sci. 4, 11, 1984, no. 4, pages 529 to 539, displays 4, 5 and 6 on page 531; the Remark on page 530 with display 2 of page 529"
     relationship: "background"
     note: >-
-      Version 2 cites two inputs, not formalized. PPS1984Display6 is display 6 on p. 531: the sum
+      Version 2 takes two hypotheses from this setting, neither proved here. PPS1984Display6 is display 6 on p. 531: the sum
       over Q'/2 < q <= Q' and primitive characters mod q of the maximum of the absolute value of E
       at z, h and chi over h <= y and x/2 < z <= x is << y Q' L^-A-c, here for x^1/100 <= Q' <= y
       x^-1/2 L^-B, proved on pp. 532 to 538. PPS1984Display5 is the same bound for conductors
       Q' <= x^1/100. It is not printed: display 5 states only Q >> x^delta for a sufficiently
       small fixed delta depending on theta, which the paper says it may assume by the results of
       Huxley and Iwaniec 1975, and those results as quoted on p. 530 are sums over residues, not
-      over primitive characters. PPS1984Display5 is the lab's statement of that input. Both are read with one implied
+      over primitive characters. PPS1984Display5 is therefore a hypothesis formulated by this project and motivated by that
+      input; its derivation from the Huxley and Iwaniec results is not documented here. Both are read with one implied
       constant for all x^3/5+eps <= y <= x. The cut at x^1/100 is the lab's choice; it lies below
       3 theta - 7/4 = 1/20 at theta = 3/5, the least of the Huxley and Iwaniec ranges quoted on
       p. 530 for theta >= 3/5. The reduction to primitive characters, display 4, and the step from
@@ -95,14 +98,17 @@ sources:
     location: "J. London Math. Soc. 2, 47, 1993, pages 41 to 49, display 6 on page 45, displays 16 to 18 on page 47 and display 22 on page 48; sections 3 to 5, pages 43 to 48"
     relationship: "background"
     note: >-
-      Version 2 cites four inputs, not formalized. ShortSW is display 6 on p. 45, a short
+      Version 2 cites four inputs, not formalized. Languasco and Perelli, Mathematika 43, 1996,
+      Section 5, remark that displays 21 and 24 of this paper repeat the mistake of Lemma 1 of
+      Kaczorowski, Perelli and Pintz, and that a technical correction applies here too; the
+      displays taken as hypotheses are 6, 16 to 18 and 22, not 21 or 24. ShortSW is display 6 on p. 45, a short
       interval Siegel-Walfisz bound: for every character chi mod q with q <= L^D, the sum of
       Lambda(n) chi(n) over N - Y < n <= N differs from delta_chi Y by << Y L^-C' when
       N^7/12+eps <= Y <= N. ZeroFreeHyp is displays 16 and 17 on p. 47, the zero free region
       with Siegel's theorem: a zero of L(s, chi) with 1 - c0 log L / L <= Re rho < 1 and
       |Im rho| <= N forces q >= c L^1/(2 eps'), stated for every width constant c0. DensityHyp is
       display 18 on p. 47, the density estimate, the sum over chi mod q of N(sigma, T, chi) is
-      << (qT)^(12/5+delta)(1-sigma) log^14 qT, zeros counted with multiplicity. ExplicitFormulaHyp
+      << (qT)^((12/5+delta)(1-sigma)) (log qT)^14, zeros counted with multiplicity. ExplicitFormulaHyp
       is display 22 on p. 48, the truncated explicit formula psi(x, chi) - delta_chi x =
       - sum over |gamma| <= Y of x^rho / rho + O(log^2 Y) for q <= Y and 4 <= x <= 2Y, with one
       constant, stated for characters with no zero within 1/log Y of 0, which is how the paper
@@ -130,7 +136,7 @@ related_formalizations:
 
 status:
   scope: >-
-    Formalized, conditional on six cited inputs as explicit hypotheses, PPS1984Display5,
+    Formalized, conditional on six inputs as explicit hypotheses, the project's PPS1984Display5 and the cited
     PPS1984Display6, ShortSW, ZeroFreeHyp, DensityHyp and ExplicitFormulaHyp: Halupczok Theorem
     1.2 repaired, theorem2Zeroed_from_printed_inputs, the sum over all q <= Q with the main term
     T0, which is 0 when a and q are not coprime; and Theorem 1.2 restricted to q coprime to a
@@ -139,13 +145,13 @@ status:
     theorem2_U1510, the same two forms, and the derived results of this entry, not theorems of
     the paper, theorem3_of_remark, PPS1984Remark implies the paper's quoted Theorem 2.1, and
     theorem5_of_PP1993, PP1993Goldbach implies the paper's quoted Theorem 2.3. Not formalized:
-    the six cited inputs and the two coarser results themselves; the paper's Theorem 1.1,
+    the six inputs and the two coarser results themselves; the paper's Theorem 1.1,
     Theorems 6 and 7 of the arXiv version, and its corollaries; the variant with a maximum over
     residues a for Q << Y1^1/2, stated after Theorem 1.2 on p. 334; and a Lean proof that the
     hypotheses of Theorem 1.2 can be met. Binary Goldbach remains open.
   sorry_count: 0
   sorry_in_definitions: 0
-  axioms: []
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
 
 automation:
   methods:
@@ -224,8 +230,8 @@ fidelity:
     Version 2 inputs: the six inputs are stated as Prop definitions taken as hypotheses.
     PPS1984Display5 and PPS1984Display6 split the conductor range at x^1/100. PPS1984Display6 is
     display 6 as printed; PPS1984Display5 is not printed, display 5 says only that the results of
-    Huxley and Iwaniec allow Q >> x^delta, and PPS1984Display5 is the lab's statement of that input
-    for primitive characters, with the cut chosen below the Huxley and Iwaniec ranges quoted on
+    Huxley and Iwaniec allow Q >> x^delta, and PPS1984Display5 is a hypothesis formulated by this project, motivated by that input, for primitive
+    characters, with the cut chosen below the Huxley and Iwaniec ranges quoted on
     p. 530. Both
     are read with one constant for all x^3/5+eps <= y <= x, the same uniform reading as version
     1; they quantify over an extra exponent c > 0 in L^-A-c. ShortSW is uniform over every
@@ -258,9 +264,10 @@ review:
     instance with no part in writing the proof, read pp. 529 to 531 of Perelli, Pintz and
     Salerno 1984, pp. 43 to 48 of Perelli and Pintz 1993 and pp. 331 to 334, 338 and 339 of the
     JTNB paper as page images, and compared the six version 2 hypotheses, the Challenge
-    definitions and the six compared theorems with them. It found each hypothesis true and no
-    stronger than its source except as stated under fidelity, found that PPS1984Display5 is not
-    a printed display but the Huxley and Iwaniec input that display 5 invokes, and confirmed the
+    definitions and the six compared theorems with them. It found each of the five
+    printed hypotheses no stronger than its source except as stated under fidelity, found that
+    PPS1984Display5 is not a printed display but a project formulated hypothesis motivated by the
+    Huxley and Iwaniec input that display 5 invokes, and confirmed the
     axioms propext, Classical.choice and Quot.sound. Version 1, on 2026-10-25: a distinct AI statement
     audit, Claude Opus 5.5, a fresh agent instance with no part in writing the proof, read
     Theorem 1.2, the notation section and the proof in Section 4 from the JTNB pdf and arXiv
@@ -279,11 +286,11 @@ review:
 alignment:
   namespace: "LeanLab"
   statements:
-    - source: "Halupczok 2012, Theorem 1.2, repaired: all q with the main term set to 0 off the coprime q; conditional on PPS1984 p. 531 display 6 and the Huxley and Iwaniec input of display 5, and PP1993 p. 45 display 6, p. 47 displays 16 to 18 and p. 48 display 22"
+    - source: "Halupczok 2012, Theorem 1.2, repaired: all q with the main term set to 0 off the coprime q; conditional on PPS1984 p. 531 display 6, the project formulated PPS1984Display5 motivated by display 5, and PP1993 p. 45 display 6, p. 47 displays 16 to 18 and p. 48 display 22"
       lean: "LeanLab.Halupczok2012.Task804Route.theorem2Zeroed_from_printed_inputs"
       module: "ChallengeHalupczok2012"
       status: "adapted"
-    - source: "Halupczok 2012, Theorem 1.2, restricted to q coprime to a; conditional on PPS1984 p. 531 display 6 and the Huxley and Iwaniec input of display 5, and PP1993 p. 45 display 6, p. 47 displays 16 to 18 and p. 48 display 22"
+    - source: "Halupczok 2012, Theorem 1.2, restricted to q coprime to a; conditional on PPS1984 p. 531 display 6, the project formulated PPS1984Display5 motivated by display 5, and PP1993 p. 45 display 6, p. 47 displays 16 to 18 and p. 48 display 22"
       lean: "LeanLab.Halupczok2012.Task804Route.theorem2_from_printed_inputs"
       module: "ChallengeHalupczok2012"
       status: "adapted"

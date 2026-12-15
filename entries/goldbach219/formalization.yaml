@@ -100,7 +100,7 @@ status:
     Binary Goldbach remains open.
   sorry_count: 0
   sorry_in_definitions: 0
-  axioms: []
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
 
 automation:
   methods:
@@ -162,12 +162,22 @@ review:
     Status is self-assessed: every check was done by AI agents, so it is not a human expert
     review. Before packaging, AI checks of the Lean Lab, recorded as J009521 to J009524 and
     FABLE-CHECK-idea1 on the lab's duet branch, read each named input against the literature:
-    the Hadamard bound holds under RH for the zero family with multiplicity and fails for
-    duplicated indices, which the second conjunct rules out; the explicit formula holds under
+    the Hadamard bound holds under RH for the zero family with multiplicity, by the derivation
+    below, and fails for duplicated indices, which the second conjunct rules out; the explicit formula holds under
     RH only with symmetric truncations T n tending to infinity, which the third conjunct
     imposes; the diagonal bound follows from BPTN and Ordinates14, and is proved here; hT has a
     margin of a factor 1.85 over Schoenfeld; hEv is the published range. So under RH every
-    hypothesis holds for the actual zeros and the theorem is not vacuous. The packaging agent
+    hypothesis holds for the actual zeros and the theorem is not vacuous. Derivation of
+    HadamardKa (3/2), on paper and not in Lean: the Hadamard product of xi, Davenport,
+    Multiplicative Number Theory, chapter 12, gives, for s = 2 + it and under RH,
+    sum over all zeros of 3/(9/4 + (t - gamma)^2) = 2 Re (zeta'/zeta)(2 + it) + 2/(1 + t^2)
+    - log pi + Re psi(2 + it/2), with psi the digamma function, since the real part of
+    1/(s - rho) is (3/2)/(9/4 + (t - gamma)^2). Here 2 Re (zeta'/zeta)(2 + it) is at most
+    -2 (zeta'/zeta)(2) < 1.1400, and for Re z > 0 Euler-Maclaurin summation gives
+    |psi(z) - log z + 1/(2z)| <= 1/(4 |z|^2), so with z = 2 + it/2 and |t| >= 14,
+    Re psi(z) <= log(|t|/2) + (1/2) log(1 + 16/t^2) + 1/(4 |z|^2) <= log |t| - 0.6931 + 0.0393
+    + 0.0048. With 2/(1 + t^2) <= 0.0102 and log pi > 1.1447 the sum is at most log |t| - 0.64.
+    Take t = gamma_i; every term is positive, so the bound holds for every finite subset. The packaging agent
     built the entry with lake build and printed the axioms of the compared theorem: propext,
     Classical.choice and Quot.sound only. The Comparator ran in Palomar's preflight workflow
     on the goldbach-lean repository, not on the agent's machine, and passed. No human expert and no author of Chirre and

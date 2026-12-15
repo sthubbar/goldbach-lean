@@ -81,7 +81,20 @@ sources:
     license: "Apache-2.0"
     author_endorsement: "not-contacted"
 
-related_formalizations: []
+related_formalizations:
+  - title: "Lean Lab preprints, Paper A: Goldbach numbers in intervals of length 4.45 log^2 x"
+    id: "https://github.com/sthubbar/lean-lab-preprints"
+    location: "commit 74c2d1ab2c2716ff50d5ace219ce45eab05adb51, Paper A, the import closure of LeanLab.Routes.U1508Compose445"
+    relationship: >-
+      The earlier public Lean development of the same theorem, by the same author and AI agents.
+      The 137 modules under LeanLab here come from it, changed only as PORTING.md lists; 45 of
+      them are also in other entries of this repository, named there.
+  - title: "PrimeNumberTheoremAnd"
+    id: "https://github.com/AlexKontorovich/PrimeNumberTheoremAnd"
+    location: "commit c39a751132c88b6e8080b74c74023fd95b3d8be0"
+    relationship: >-
+      Source of the sixteen ported files under LeanLab/PNTPort/StrongPNT, Apache-2.0, written by
+      its contributors; see the sources above and PORTING.md.
 
 status:
   scope: >-
@@ -93,7 +106,7 @@ status:
     remains open.
   sorry_count: 0
   sorry_in_definitions: 0
-  axioms: []
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
 
 automation:
   methods:
