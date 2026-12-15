@@ -38,11 +38,30 @@ sources:
       Formalizes Theorem 1, read in arXiv 1011.3198 and checked 2026-10-21. The paper writes R
       for G, assumes RH and N >= 2, and sums over the zeros rho = 1/2 + i gamma; here O(N log^3 N)
       is read as one constant K for all N >= 2 and the zero sum runs over the nontrivial zeros
-      counted with multiplicity, which under RH are the paper's zeros. The proof follows the
-      paper: the unconditional identity of Goldston and Suriajaya, Nagoya Math. J. 2023, arXiv
-      2110.14250, Theorem 1, and a mean square bound under RH for the exponential sum over primes
-      near 0, both proved in the lab code. The publication venue was confirmed on the AMS page of
-      the article. The authors have not been contacted about this formalization.
+      counted with multiplicity, which under RH are the paper's zeros. The 2012 paper derives
+      Theorem 1 from its exponentially weighted Theorem 2. The Lean proof takes a different route:
+      it starts from the later unconditional identity of Goldston and Suriajaya, recorded as its own
+      source below, and adds a mean square bound under RH for the exponential sum over primes near
+      0; both are proved in the lab code, and Theorem 2 of the 2012 paper is not formalized. The
+      publication venue was confirmed on the AMS page of the article. The authors have not been
+      contacted about this formalization.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "On an average Goldbach representation formula of Fujii"
+    authors:
+      - "D. A. Goldston"
+      - "A. I. Suriajaya"
+    id: "arXiv:2110.14250"
+    type: "article"
+    location: "Nagoya Math. J. 250, 2023, pages 511 to 532, doi 10.1017/nmj.2022.44, Theorem 1"
+    relationship: "adapts"
+    note: >-
+      Role in this entry: the Lean proof of Theorem 1 of Languasco and Zaccagnini starts from this
+      paper's unconditional identity for the sum of G up to N, Theorem 1, equations 11 and 12, which
+      is proved in the lab code and shared with the registered goldstonsuriajaya2021 entry of this
+      repository. Under RH a mean square bound for the exponential sum over primes near 0 then
+      bounds its error term by K N log^3 N. This route replaces the 2012 paper's own derivation
+      through its exponentially weighted Theorem 2, which is not formalized here.
     license: "unknown"
     author_endorsement: "not-contacted"
   - title: "An additive problem of prime numbers. II"
