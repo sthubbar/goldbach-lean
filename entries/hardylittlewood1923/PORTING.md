@@ -8,7 +8,8 @@ Anthropic, wrote them between 2026-10-16 and 2026-10-27, except as follows. Bina
 open; nothing here claims it.
 
 Version 1 of the entry had the first 123 modules. Version 2 adds 20 modules for Theorem A, listed
-in the section on version 2 below; the 123 modules of version 1 are unchanged, byte for byte.
+in the section on version 2 below; the 123 modules of version 1 are unchanged, byte for byte,
+except the module doc comment of `VanDerCorput1939/Statements`, reworded later as noted below.
 
 73 of the 123 files were already in other entries of this repository. Each was compared with a
 fresh conversion of the current lab file, and the only differences are the port fixes, comment
@@ -58,6 +59,9 @@ None of them has an unfinished proof in the lab, so no declaration was removed f
 * Four doc comments, in `VanDerCorput1939/Statements`, `ChenExplicit/Statements`,
   `HeathBrown1985/Statements` and `HeathBrown1985/Lemma2`, were reworded so that no file outside
   the Challenge names an unfinished proof; no code changed.
+* The module doc comment of `VanDerCorput1939/Statements` was later corrected to say that the
+  asymptotic it states is proved in `Vinogradov1Proof`, and to drop a mention of a file that is not
+  in this entry; no code changed.
 * The Challenge omits the line `open LeanLab.VanDerCorput1939 (I)` of `TheoremB34.lean`,
   `TheoremC.lean` and `TheoremD.lean`, since that namespace does not exist in the Challenge and no
   restated definition uses `I`. Every other `open` line and the local instance
@@ -69,7 +73,9 @@ None of them has an unfinished proof in the lab, so no declaration was removed f
 Theorems B to F of Hardy and Littlewood, `HardyLittlewood1923/`, with no hypothesis: the
 recursion `ν_{r+1}(n) = Σ_p log p ν_r(n - p)`, the Euler product identities for the singular
 series, prime sums in progressions with polynomial weights, and the averaging argument of Theorem
-F. Below them: Vinogradov's three primes asymptotic, `VanDerCorput1939/Vinogradov1Proof`, from the
+F. Below them: Vinogradov's three primes asymptotic, `VanDerCorput1939/Vinogradov1Proof`, in the
+form reported by J. G. van der Corput, Bull. Soc. Math. France 67, 1939, supplement, 87-99, formulas
+1 to 3 on page 90, and proved here from the lab's own
 unconditional circle method of `PNTPort/Vinogradov/`, with Vaughan's identity, the minor arc
 bound and the major arcs from Siegel-Walfisz; the Siegel-Walfisz theorem itself,
 `PNTPort/PsiChi/`, with Siegel's theorem and the zero-free region for Dirichlet L-functions,

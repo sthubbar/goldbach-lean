@@ -15,7 +15,8 @@ AI-written Lean code, Claude, 2026-10-19, CLOUD 20261019T1515Z-cloud27, unit U-5
 `ψ(n) ≥ A n - 5 log n + 2 log 30 - 1` with `A = log 2 / 2 + log 3 / 3 + log 5 / 5 - log 30 / 30`,
 `A = 0.92129...`; `A_gt` gives `A > 0.9212`.
 
-Mathlib's `Chebyshev.psi_ge` and `Chebyshev.pi_ge` have the constant `log 2 = 0.6931`.
+Mathlib's `Chebyshev.psi_ge`, `ψ(n) ≥ n log 2 - log (n + 1)`, has the leading coefficient
+`log 2 = 0.69314...` in place of `A`.
 
 Proof, Chebyshev 1852. Put `C(n) = log n! - log ⌊n/2⌋! - log ⌊n/3⌋! - log ⌊n/5⌋! + log ⌊n/30⌋!`.
 By Legendre, `C(n) = Σ_{p ≤ n} log p Σ_{i ≥ 1} S(⌊n/p^i⌋)` with
@@ -23,7 +24,7 @@ By Legendre, `C(n) = Σ_{p ≤ n} log p Σ_{i ≥ 1} S(⌊n/p^i⌋)` with
 Mathlib's two-sided bound `x log x - x - log x + 1 ≤ log ⌊x⌋! ≤ x log x - x + log x + 1` then gives
 `C(n) ≥ A n - 5 log n + 2 log 30 - 1`.
 
-KNOWN mathematics, Chebyshev 1852. No cited input. Goldbach is open.
+Known mathematics, Chebyshev 1852. No cited input. Goldbach is open.
 -/
 
 @[expose] public section

@@ -52,6 +52,12 @@ For the root NOTICE, the ported files of this entry are under
   Goldbach gap, Ramaré-Saouter, DERZ, Tao and Kadiri-Lumley files.
 * Comments that mentioned the placeholder keyword were reworded in
   `Dudek2014/AbstractC3HSW.lean`. No statement or proof was changed.
+* The library comments on `HSWN` in `ChirreHagen2025/Lemma26HSW.lean` and on `HSWN70` in
+  `Dudek2014/SigmaHSW.lean` say that the 7/8 is moved into the error. That wording is
+  imprecise: `Mt` keeps the 7/8 and `Rt` adds it as well, so both hypotheses are relaxed
+  consequences of the cited Corollary 1.2, each upper bound larger by 7/2 than the direct one.
+  The comments are left as they are so that the files stay byte for byte the shared copies; the
+  Challenge file and formalization.yaml give the exact description.
 
 ## Kernel computations
 

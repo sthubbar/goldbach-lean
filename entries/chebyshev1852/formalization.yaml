@@ -2,7 +2,7 @@
 version: "v0.4"
 
 project:
-  name: "Chebyshev's explicit bounds for the prime counting function ψ"
+  name: "Chebyshev's explicit bounds for the function ψ"
   description: >-
     A Lean 4 proof, with no unproved steps and no hypotheses, of explicit two-sided bounds for
     Chebyshev's function psi from P. L. Chebyshev, Mémoire sur les nombres premiers, 1852, with
@@ -10,9 +10,11 @@ project:
     natural number n at least 30, psi of n is at least A n - 5 log n + 2 log 30 - 1; for every
     natural number n, psi of n is at most 6A/5 n + 2 log^2 n + 160. The proof uses Chebyshev's
     combination of log n!, log of the factorials of n/2, n/3 and n/5, and log of the factorial
-    of n/30, as in the paper, with error terms weaker than Chebyshev's. Mathlib has Chebyshev type
-    bounds only with the constants log 2 and log 4. The Lean code was written by an AI agent and
-    is offered for human audit. Goldbach's conjecture is open and is not claimed.
+    of n/30, as in the paper, with error terms weaker than Chebyshev's. The leading coefficients
+    improve on those of Mathlib's bounds for psi: A = 0.92129... against log 2 = 0.69314... in
+    the lower bound psi_ge, and 6A/5 = 1.10555... against log 4 = 1.38629... in the upper bound
+    psi_le. The Lean code was written by an AI agent and is offered for human audit. Goldbach's
+    conjecture is open and is not claimed.
   authors:
     - "Steve Hubbard"
   license: "Apache-2.0"
@@ -42,11 +44,19 @@ sources:
 
 related_formalizations:
   - id: "https://github.com/leanprover-community/mathlib4/blob/v4.35.0-rc3/Mathlib/NumberTheory/Chebyshev.lean"
-    relationship: "weaker Chebyshev type bounds in Mathlib"
+    relationship: "other"
     note: >-
-      Mathlib has Chebyshev type bounds only with the constants log 2 and log 4: psi_ge and
-      pi_ge, psi of n at least n log 2 - log of n + 1; theta_le_log4_mul_x, theta of x at most
-      x log 4; psi_le, psi of x at most x log 4 + 2 sqrt x log x; and psi_le_const_mul_self.
+      Mathlib's lower bound psi_ge states that psi(n) is at least n log 2 - log(n + 1) for every
+      natural n; its leading coefficient log 2 = 0.69314... compares with A = 0.92129... here.
+      Mathlib's upper bound psi_le states that psi(x) is at most x log 4 + 2 sqrt(x) log x for
+      real x at least 1; its leading coefficient log 4 = 1.38629... compares with
+      6A/5 = 1.10555... here. The comparison is of leading coefficients only; the error terms
+      differ, and for small n Mathlib's bounds can be sharper. Mathlib's psi_le_const_mul_self
+      states that psi(x) is at most (log 4 + 4) x for real x at least 0, with no error term and a
+      larger coefficient than psi_le. Mathlib also has theta_le_log4_mul_x, theta(x) at most
+      x log 4 for real x at least 0. Separately, pi_ge bounds the prime counting function pi, not
+      psi: pi(n) is at least (n log 2 - log(n + 1)) / log n for every natural n. This entry states
+      no bound for pi.
       A search of Mathlib for chebyshev, psi and theta bounds found no bound with Chebyshev's
       1852 constant A. This entry uses Mathlib's psi and its bounds for log of the factorial.
 

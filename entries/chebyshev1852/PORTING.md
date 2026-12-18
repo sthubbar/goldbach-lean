@@ -21,5 +21,6 @@ depend only on propext, Classical.choice and Quot.sound. No code is ported from 
   removed from the copy: from `Psi30.lean`, `psi_ge_09212`, `pi_ge_chebyshev30` and an `example`
   checking it at 30; from `Psi30Upper.lean`, `A_upper`, `psi_le_11062` and `theta_le_11062`. The
   module doc comments were edited to stop naming them; the upper file now gives the value
-  6A/5 = 1.10555... in place of the removed bound 1.1062.
+  6A/5 = 1.10555... in place of the removed bound 1.1062. The comparisons with Mathlib in both
+  module doc comments were later reworded to cite `Chebyshev.psi_ge` and `Chebyshev.psi_le`.
 * No proof was changed.

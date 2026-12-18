@@ -82,6 +82,42 @@ sources:
     note: "Vinogradov's unconditional treatment of the minor arcs, which replaces Hypothesis R in the proofs here."
     license: "unknown"
     author_endorsement: "not-contacted"
+  - title: "Sur la démonstration de l'hypothèse de Goldbach pour les nombres impairs, donnée par M. Vinogradow"
+    authors:
+      - "J. G. van der Corput"
+    id: "doi:10.24033/bsmf.1306"
+    type: "article"
+    location: "Bulletin de la Société Mathématique de France 67 (1939), supplement, 87-99"
+    relationship: "independently-proves"
+    note: >-
+      Van der Corput's account, from a lecture of 8 July 1937, of Vinogradov's proof of the three
+      primes theorem. The precise ternary asymptotic used to derive Theorem D is taken from
+      formulas 1 to 3 on page 90: for odd N, the number of ordered triples of primes with sum N is
+      (1 + epsilon) N^2 K P(N) / (2 log^3 N), with epsilon tending to 0, K the product over all
+      primes p of 1 + 1/(p-1)^3 and P(N) the product over the primes p dividing N of
+      1 - 1/(p^2 - 3p + 3). Van der Corput credits this result to Vinogradov. The Lean development
+      does not assume it: LeanLab.VanDerCorput1939.vinogradov1 proves the asymptotic as reported
+      there, with no hypothesis, by the development's own circle method argument in
+      LeanLab/PNTPort/Vinogradov, with major arcs from the Siegel-Walfisz theorem, also proved
+      here, and minor arcs from Vaughan's identity. The overall strategy of major and minor arcs is
+      the one the lecture describes, but the lecture's own estimates on pages 91 to 99 are not
+      formalized. Theorem D then follows in theoremD, since K is twice C_3 and at most three
+      ordered triples use the prime 2. The author has died and was not contacted.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "PALOMAR-2026-10-21-000005"
+    relationship: "other"
+    note: >-
+      An earlier entry of this repository that shares most of the Lean library. The Heath-Brown 1985 entry proves Vinogradov's three primes theorem, that
+      every sufficiently large odd number is a sum of three primes, by Heath-Brown's route through
+      Siegel-Walfisz and the binary Goldbach mean square. This entry proves more for three primes:
+      the Hardy-Littlewood asymptotic with the constant C_3 for odd primes, Theorem D, by a
+      separate circle method argument in LeanLab/PNTPort/Vinogradov and
+      LeanLab/VanDerCorput1939, and builds Theorems B, C, E and F on it. Both entries share the
+      Siegel-Walfisz theorem and the ported StrongPNT files; the three primes theorem itself
+      also follows from theoremD_ternary here.
   - title: "PrimeNumberTheoremAnd"
     authors:
       - "the PrimeNumberTheoremAnd project contributors"
@@ -89,7 +125,7 @@ sources:
     id: "https://github.com/AlexKontorovich/PrimeNumberTheoremAnd"
     type: "formalization"
     location: "commit c39a751132c88b6e8080b74c74023fd95b3d8be0"
-    relationship: "other"
+    relationship: "adapts"
     note: >-
       Sixteen files under LeanLab/PNTPort/StrongPNT, the zero-free region for zeta and the prime
       number theorem with classical error term, by the PrimeNumberTheoremAnd contributors, and
@@ -100,21 +136,6 @@ sources:
       by import.
     license: "Apache-2.0"
     author_endorsement: "not-contacted"
-
-related_formalizations:
-  - id: "PALOMAR-2026-10-21-000005"
-    relationship: "earlier entry of this repository sharing most of the Lean library"
-    note: >-
-      The Heath-Brown 1985 entry of this repository proves Vinogradov's three primes theorem, that
-      every sufficiently large odd number is a sum of three primes, by Heath-Brown's route through
-      Siegel-Walfisz and the binary Goldbach mean square. This entry proves more for three primes:
-      the Hardy-Littlewood asymptotic with the constant C_3 for odd primes, Theorem D, by a
-      separate circle method argument in LeanLab/PNTPort/Vinogradov and
-      LeanLab/VanDerCorput1939, and builds Theorems B, C, E and F on it. Both entries share the
-      Siegel-Walfisz theorem and the ported StrongPNT files; the three primes theorem itself
-      also follows from theoremD_ternary here.
-  - id: "https://github.com/AlexKontorovich/PrimeNumberTheoremAnd"
-    relationship: "source of the ported StrongPNT and Selberg sieve files"
 
 status:
   scope: >-
@@ -311,4 +332,4 @@ alignment:
       module: "ChallengeHardyLittlewood1923"
       status: "proved"
 
-acknowledgements: "Mathlib and the Lean FRO; the PrimeNumberTheoremAnd contributors and Arend Mellendijk; G. H. Hardy and J. E. Littlewood for the paper."
+acknowledgements: "Mathlib and the Lean FRO; the PrimeNumberTheoremAnd contributors and Arend Mellendijk; G. H. Hardy and J. E. Littlewood for the paper; J. G. van der Corput for the 1939 account of the ternary asymptotic."

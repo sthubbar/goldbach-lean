@@ -8,7 +8,7 @@ public import Mathlib
 G. H. Hardy and J. E. Littlewood, *Some problems of 'Partitio Numerorum'; III: On the expression
 of a number as a sum of primes*, Acta Math. 44 (1923) 1-70. Hardy and Littlewood proved their
 Theorems under Hypothesis R, a form of the generalized Riemann hypothesis for Dirichlet
-L-functions. Theorems B to F below are stated, and proved in the solution, with NO hypothesis:
+L-functions. Theorems B to F below are stated, and proved in the solution, with no hypothesis:
 the unconditional input is Vinogradov's estimate for exponential sums over primes and the
 Siegel-Walfisz theorem. Theorem A of the paper, (3.113), is stated on the paper's own Hypothesis R
 at level `Θ`, `NoZerosRight Θ`: `ν_r(n) = n^{r-1} 𝔖_r(n)/(r-1)! + O(n^{r-1+Θ-3/4} (log n)^B)`

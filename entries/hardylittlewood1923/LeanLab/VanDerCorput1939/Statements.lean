@@ -7,14 +7,15 @@ public import LeanLab.Common.Goldbach
 P0067 J. G. van der Corput, Sur la démonstration de l'hypothèse de Goldbach pour les nombres
 impairs, donnée par M. Vinogradow, Bull. Soc. Math. France 67 1939, supplément, 87-99,
 a lecture of 8 July 1937. Read from the numdam scan, pages 87 to 94, run 20261016T2204Z-20593.
-STATED: Vinogradov's asymptotic (1) to (3) for I(N), the number of ways to write odd N as a sum
-of three primes, as van der Corput reports it.
-PROVED, no gaps: the Euler factor identity (1 + 1/(p-1)³)(1 - 1/(p² - 3p + 3)) = 1 - 1/(p-1)²,
-prime by prime; the global identity of K P(N) with the singular series is NOT formalized;
-K ≥ 1; that (1) gives every large odd N as a sum of three primes; and, in Totient.lean, the
-lecture's φ(q) ≥ (1/2) q^{3/4}.
-Not stated: the major and minor arc estimates of pages 91 to 99, whose constants c_m, γ_i
-are not explicit.
+Stated here: Vinogradov's asymptotic (1) to (3) for I(N), the number of ways to write odd N as a
+sum of three primes, as van der Corput reports it on page 90. It is proved with no hypothesis as
+`vinogradov1` in Vinogradov1Proof.lean, by the lab's own circle method argument.
+Proved here, no gaps: the Euler factor identity
+(1 + 1/(p-1)³)(1 - 1/(p² - 3p + 3)) = 1 - 1/(p-1)², prime by prime; K ≥ 1; and that (1) gives
+every large odd N as a sum of three primes. The link of K P(N) with the singular series is in
+Global.lean and SingLimit.lean.
+Not formalized: the lecture's own major and minor arc estimates of pages 91 to 99, whose
+constants c_m, γ_i are not explicit.
 AI-written Lean code, Claude. Checked only by the Lean kernel.
 Ternary Goldbach is a theorem, Helfgott 2013.
 -/

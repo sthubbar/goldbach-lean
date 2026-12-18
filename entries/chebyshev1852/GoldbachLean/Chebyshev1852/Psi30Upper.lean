@@ -9,14 +9,15 @@ AI-written Lean code, Claude, 2026-10-19, CLOUD 20261019T1515Z-cloud27, unit U-5
 
 `psi_le_chebyshev30`: for every natural `n`, `ψ(n) ≤ (6/5) A n + 2 log² n + 160`, with Chebyshev's
 `A = 0.92129...` of `Psi30.lean`, so `(6/5) A = 1.10555...`.
-Mathlib's `Chebyshev.theta_le_log4_mul_x` has `log 4 = 1.386`.
+Mathlib's `Chebyshev.psi_le`, `ψ(x) ≤ x log 4 + 2 √x log x` for real `x ≥ 1`, has the leading
+coefficient `log 4 = 1.38629...` in place of `(6/5) A`.
 
 Proof, Chebyshev 1852. The weight `S(k) = k - ⌊k/2⌋ - ⌊k/3⌋ - ⌊k/5⌋ + ⌊k/30⌋` is `≥ 0` always and
 `= 1` for `1 ≤ k ≤ 5`, so the combination `C(n)` of `Psi30.lean` is at least `ψ(n) - ψ(⌊n/6⌋)`.
 Mathlib's two-sided bound for `log ⌊x⌋!` gives `C(n) ≤ A n + 5 log n - 2 log 30 - 1` for `n ≥ 30`.
 Strong induction on `n` with `n ↦ ⌊n/6⌋` sums the geometric series `A n (1 + 1/6 + 1/36 + ...)`.
 
-KNOWN mathematics, Chebyshev 1852. No cited input. Goldbach is open.
+Known mathematics, Chebyshev 1852. No cited input. Goldbach is open.
 -/
 
 @[expose] public section

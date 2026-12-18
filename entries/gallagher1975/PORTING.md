@@ -22,7 +22,9 @@ differences are the module header and comment rewordings: 53 files from
 
 22 more files were copied from other entries in the state those entries publish, with the port
 fixes, removals and comment rewordings listed in the PORTING.md of the entry they come from,
-which apply here unchanged: 8 from `entries/hardylittlewood1923/LeanLab`, files of
+which apply here unchanged, except the later rewording of the module doc comment of
+VanDerCorput1939/Statements in the Hardy-Littlewood 1923 entry: 8 from
+`entries/hardylittlewood1923/LeanLab`, files of
 `HardyLittlewood1923/` and `VanDerCorput1939/Statements`; 4 from
 `entries/goldstonsuriajaya2021/LeanLab`, the StrongPNT files `MediumPNT`, `MellinCalculus`, with
 `Smeas` in place of the lab's `Smeas.nullMeasurableSet`, `ResidueCalcOnRectangles` and
