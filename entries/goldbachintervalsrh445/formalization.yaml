@@ -15,11 +15,13 @@ project:
     sum over gamma' of 4/(4 + (gamma - gamma')^2) at most log |gamma|, a consequence of the
     Hadamard product, under RH; Ordinates14, every ordinate at least 14 in absolute value;
     BPTN, the zero count of Brent, Platt and Trudgian, J. Number Theory 238, 2022, Lemma 1, for
-    T at least 10^13; HSWN70 and HSWHead14, the zero count of Hasanalizade, Shen and Wong,
-    arXiv 2107.06506, Corollary 1.2, for T at least 70 and T at least 14; and
+    T at least 10^13; HSWN70 and HSWHead14, upper bounds on counts of zeros for T at
+    least 70 and T at least 14, relaxed consequences of Corollary 1.2 of Hasanalizade, Shen and
+    Wong, arXiv 2107.06506, each larger by 7/2 than the bound that the corollary gives
+    directly; and
     EvenGoldbachUpTo 4*10^18, the verification of the even Goldbach conjecture to 4*10^18 by
-    Oliveira e Silva, Herzog and Pardi, Math. Comp. 83, 2014. These are the Lean Lab's
-    transcriptions, not Mathlib results. Everything else in the argument is proved: Theorem 2
+    Oliveira e Silva, Herzog and Pardi, Math. Comp. 83, 2014. The Lean Lab wrote
+    these Lean statements; they are not Mathlib results. Everything else in the argument is proved: Theorem 2
     of Chirre and Hagen with the diagonal constant lowered to 1.0068, the passage from psi to
     theta, and their Section 5. Binary Goldbach is open and is not claimed. An AI agent,
     Claude, wrote the Lean code, with the ported PrimeNumberTheoremAnd files credited to their
@@ -65,36 +67,49 @@ sources:
       have not been contacted about this formalization.
     license: "unknown"
     author_endorsement: "not-contacted"
-  - title: "PrimeNumberTheoremAnd"
+  - title: "Counting zeros of the Riemann zeta function"
     authors:
-      - "the PrimeNumberTheoremAnd project contributors"
-    id: "https://github.com/AlexKontorovich/PrimeNumberTheoremAnd"
-    type: "formalization"
-    location: "commit c39a751132c88b6e8080b74c74023fd95b3d8be0, files under LeanLab/PNTPort/StrongPNT/"
-    relationship: "other"
+      - "Elchin Hasanalizade"
+      - "Quanli Shen"
+      - "Peng-Jie Wong"
+    id: "arXiv:2107.06506"
+    type: "article"
+    location: "arXiv 2107.06506, Corollary 1.2"
+    relationship: "background"
     note: >-
-      Sixteen files under LeanLab/PNTPort/StrongPNT, Mellin and residue calculus, bounds for
-      zeta, the conjugation symmetry of zeta'/zeta, the zero-free region and the strong prime
-      number theorem, are ported from this Apache-2.0 project, written by its contributors, with
-      small fixes for Mathlib v4.35.0-rc3, listed in PORTING.md; each file carries a notice.
-      They are the same files as in the Goldston-Suriajaya 2021 entry of this repository.
-    license: "Apache-2.0"
+      Cited input. The explicit hypotheses HSWN70 gZ, for T at least 70, and HSWHead14 gZ, for T
+      at least 14, are upper bounds on counts of zeros that follow from Corollary 1.2, the bound
+      for N(T), and are each weaker by 7/2 than what it gives directly; the fidelity section has
+      the derivation. Neither the corollary nor the hypotheses are proved here. The authors have
+      not been contacted about this formalization.
+    license: "unknown"
     author_endorsement: "not-contacted"
 
 related_formalizations:
   - title: "Lean Lab preprints, Paper A: Goldbach numbers in intervals of length 4.45 log^2 x"
     id: "https://github.com/sthubbar/lean-lab-preprints"
     location: "commit 74c2d1ab2c2716ff50d5ace219ce45eab05adb51, Paper A, the import closure of LeanLab.Routes.U1508Compose445"
-    relationship: >-
+    relationship: "adapts"
+    note: >-
       The earlier public Lean development of the same theorem, by the same author and AI agents.
       The 137 modules under LeanLab here come from it, changed only as PORTING.md lists; 45 of
       them are also in other entries of this repository, named there.
   - title: "PrimeNumberTheoremAnd"
+    authors:
+      - "the PrimeNumberTheoremAnd project contributors"
     id: "https://github.com/AlexKontorovich/PrimeNumberTheoremAnd"
-    location: "commit c39a751132c88b6e8080b74c74023fd95b3d8be0"
-    relationship: >-
-      Source of the sixteen ported files under LeanLab/PNTPort/StrongPNT, Apache-2.0, written by
-      its contributors; see the sources above and PORTING.md.
+    type: "formalization"
+    location: "commit c39a751132c88b6e8080b74c74023fd95b3d8be0, files under LeanLab/PNTPort/StrongPNT/"
+    relationship: "adapts"
+    note: >-
+      Sixteen files under LeanLab/PNTPort/StrongPNT, Mellin and residue calculus, bounds for
+      zeta, the conjugation symmetry of zeta'/zeta, the zero-free region and the strong prime
+      number theorem, are ported from this Apache-2.0 project at commit
+      c39a751132c88b6e8080b74c74023fd95b3d8be0, written by its contributors, with small fixes
+      for Mathlib v4.35.0-rc3, listed in PORTING.md; each file carries a notice. They are the
+      same files as in the Goldston-Suriajaya 2021 entry of this repository.
+    license: "Apache-2.0"
+    author_endorsement: "not-contacted"
 
 status:
   scope: >-
@@ -102,8 +117,8 @@ status:
     ExplicitA, HadamardK, Ordinates14, BPTN, HSWN70, HSWHead14 and EvenGoldbachUpTo 4*10^18 as
     explicit hypotheses. Not formalized: the explicit formula, the Hadamard product bound, the
     location of the first zero, the published zero counts of Brent-Platt-Trudgian and of
-    Hasanalizade-Shen-Wong, and the even Goldbach verification to 4*10^18. Binary Goldbach
-    remains open.
+    Hasanalizade-Shen-Wong, the derivation of HSWN70 gZ and HSWHead14 gZ from the latter, and
+    the even Goldbach verification to 4*10^18. Binary Goldbach remains open.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -150,10 +165,21 @@ fidelity:
     |gamma| at least 14. BPTN gZ, assumed under RH: Brent-Platt-Trudgian Lemma 1,
     N(T) = (T/2pi) log(T/(2pi e)) + 7/8 + Q(T), |Q(T)| at most 0.137 log T + 0.443 log log T +
     1.588 + 0.2/T, read as counts of ordinates of both signs over any finite set, for T at least
-    10^13. HSWN70 gZ and HSWHead14 gZ: Hasanalizade-Shen-Wong Corollary 1.2,
-    |N(T) - (T/2pi) log(T/(2pi e))| at most 0.1038 log T + 0.2573 log log T + 9.3675, with the
-    7/8 moved into the error, so 10.2425, as the same two-sided counts for T at least 70 and as
-    the upper count for T at least 14. EvenGoldbachUpTo 4*10^18: every even n with
+    10^13. HSWN70 gZ and HSWHead14 gZ, not assumed under RH, are not the displayed inequality
+    of Hasanalizade-Shen-Wong Corollary 1.2 but relaxed consequences of it. The corollary says
+    |N(T) - A(T)| <= E(T) for T at least e, with A(T) = (T/(2 pi)) log(T/(2 pi e)) and
+    E(T) = 0.1038 log T + 0.2573 log log T + 9.3675. The Lean definitions for these two
+    hypotheses are M(T) = A(T) + 7/8 and R(T) = E(T) + 7/8, with constant 10.2425, so 7/8 is
+    kept in the main term and is also added to the error. Both hypotheses assume only upper
+    bounds, for every finite set of indices of zeros. HSWN70 gZ has two, for 70 <= T <= t: at
+    most 2 (M(T) + R(T)) of them have |gamma| <= T, and at most
+    2 ((M(t) + R(t)) - (M(T) - R(T))) have T < |gamma| <= t. HSWHead14 gZ has only the first,
+    for every T at least 14. All follow from the corollary. No nontrivial zero is real and the
+    zeros are symmetric under conjugation with equal multiplicity, so the full counts are
+    2 N(T) and 2 (N(t) - N(T)). The corollary bounds these by 2 (A(T) + E(T)) and by
+    2 ((A(t) + E(t)) - (A(T) - E(T))). Since M + R = A + E + 7/4 and M - R = A - E, each of the
+    three assumed bounds is the direct one plus 7/2. This derivation is on paper, not in Lean.
+    EvenGoldbachUpTo 4*10^18: every even n with
     4 <= n <= 4*10^18 is a sum of two primes. A Goldbach number is a natural number that is the
     sum of two odd primes, as in Chirre and Hagen. The interval is open on both sides,
     x < n < x + 4.45 (log x)^2, for real x at least 3. The Lean code was written by AI. Binary
@@ -175,10 +201,10 @@ review:
     universally quantified, and ExplicitA fails for a bad Z, for instance Z n empty, but it
     holds for the height truncations Z n = {|gamma| <= n} for every delta > 0 by
     Montgomery-Vaughan 12.1 at y and (1+delta)y. HadamardK holds for the full sum with
-    multiplicity, with margin 1.19 (preprint Lemma 2.2). BPTN for T >= 10^13 also follows from
-    Trudgian's 2014 bound. HSWN70 and HSWHead14 follow from Hasanalizade-Shen-Wong Corollary
-    1.2 for T >= e, with the 7/8 moved into the error. Both-sign counts equal 2 N(T), so they
-    are correct. EvenGoldbachUpTo 4*10^18 is the Oliveira e Silva-Herzog-Pardi range. The
+    multiplicity, with margin 1.19 (preprint Lemma 2.2). HSWN70 and HSWHead14 are relaxed consequences of
+    Hasanalizade-Shen-Wong Corollary 1.2, which is stated for T >= e: counts over both signs
+    equal 2 N(T), and each assumed upper bound exceeds the one the corollary gives by 7/2. So,
+    given the corollary, both hypotheses hold for the actual zeros. EvenGoldbachUpTo 4*10^18 is the Oliveira e Silva-Herzog-Pardi range. The
     conclusion is nontrivial: it requires a sum of two odd primes in the open interval
     (x, x + 4.45 log^2 x) for every real x >= 3. No human expert and no author of Chirre and
     Hagen's paper has reviewed the entry.

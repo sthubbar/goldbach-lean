@@ -3,7 +3,7 @@ module
 public import Mathlib
 
 /-!
-# CONDITIONAL: Goldbach numbers in intervals of length 4.45 log² x under RH
+# Goldbach numbers in intervals of length 4.45 log² x under RH
 
 S. Hubbard, *Goldbach numbers in intervals of length 4.45 log² x under the Riemann Hypothesis*,
 preprint, aiXiv.online 2610.02672, aiXiv.science aixiv.261025.000001, Hexagon 2610.00542. It
@@ -14,9 +14,9 @@ The target theorem, `LeanLab.Routes.U1508.goldbach_445_hsw_gZ`: assume the Riema
 Mathlib's `RiemannHypothesis`, the paper's own hypothesis. Then for every real `x ≥ 3` there is a
 Goldbach number `n`, a sum of two odd primes, with `x < n < x + 4.45 (log x)²`.
 
-CONDITIONAL. Besides RH, the theorem takes these cited inputs as explicit hypotheses, never as
+Besides RH, the theorem takes these cited inputs as explicit hypotheses, never as
 axioms. They are statements about `gZ`, the ordinates of the nontrivial zeros of ζ counted with
-multiplicity, and are transcriptions by the Lean Lab, not Mathlib results:
+multiplicity, written in Lean by the Lean Lab, and are not Mathlib results:
 * `SmoothT2.ExplicitA gZ Z δ`, under RH, for every `0 < δ ≤ 10⁻¹³`: the truncated explicit
   formula of Montgomery and Vaughan, *Multiplicative Number Theory I*, (12.1), applied at `y` and
   `(1+δ)y`, along a sequence of finite sets `Z n` of zeros;
@@ -25,8 +25,10 @@ multiplicity, and are transcriptions by the Lean Lab, not Mathlib results:
 * `SmoothT2.Ordinates14 gZ`: every ordinate has `|γ| ≥ 14`, the first zero being at 14.1347…;
 * `Lemma26B.BPTN gZ`, under RH: the zero count of Brent, Platt and Trudgian, J. Number Theory
   238 (2022), Lemma 1, for `T ≥ 10¹³`;
-* `Dudek2014.SigmaH.HSWN70 gZ` and `PNTPort.ExplicitPsi1.FirstDiff.HSWHead14 gZ`: the zero count
-  of Hasanalizade, Shen and Wong, arXiv 2107.06506, Corollary 1.2, for `T ≥ 70` and `T ≥ 14`;
+* `Dudek2014.SigmaH.HSWN70 gZ` and `PNTPort.ExplicitPsi1.FirstDiff.HSWHead14 gZ`: upper
+  bounds on counts of zeros, two for `70 ≤ T ≤ t` and one for `T ≥ 14`. They are relaxed
+  consequences of Hasanalizade, Shen and Wong, arXiv 2107.06506, Corollary 1.2; the docstring of
+  `HSWN70` has the derivation;
 * `EvenGoldbachUpTo (4 * 10 ^ 18)`: every even `n` with `4 ≤ n ≤ 4·10¹⁸` is a sum of two primes,
   the computation of Oliveira e Silva, Herzog and Pardi, Math. Comp. 83 (2014).
 
@@ -187,11 +189,13 @@ open MeasureTheory Set Filter Topology Real
 
 variable {ι : Type*}
 
-/-- The main term `M(T) = (T/2π) log(T/(2πe)) + 7/8`. -/
+/-- The main term `M(T) = A(T) + 7/8`, where `A(T) = (T/2π) log(T/(2πe))` is the main term
+displayed in Hasanalizade-Shen-Wong Corollary 1.2, which has no `7/8`. -/
 noncomputable def Mt (T : ℝ) : ℝ := T / (2 * π) * log (T / (2 * π * exp 1)) + 7 / 8
 
-/-- The Hasanalizade-Shen-Wong error `0.1038 log T + 0.2573 log log T + 9.3675` with the `7/8`
-of `M(T)` added, `R(T) = 0.1038 log T + 0.2573 log log T + 10.2425`. -/
+/-- The error `R(T) = E(T) + 7/8 = 0.1038 log T + 0.2573 log log T + 10.2425`, where
+`E(T) = 0.1038 log T + 0.2573 log log T + 9.3675` is the error displayed in
+Hasanalizade-Shen-Wong Corollary 1.2. The `7/8` is added here and is also kept in `M(T)`. -/
 noncomputable def Rt (T : ℝ) : ℝ := 0.1038 * log T + 0.2573 * log (log T) + 10.2425
 
 end LeanLab.ChirreHagen2025.Lemma26H
@@ -202,10 +206,18 @@ open LeanLab.ChirreHagen2025.Lemma26H (Mt Rt)
 
 variable {ι : Type*}
 
-/-- Cited, Hasanalizade-Shen-Wong arXiv 2107.06506 Corollary 1.2,
-`|N(T) - (T/2π) log(T/(2πe))| ≤ 0.1038 log T + 0.2573 log log T + 9.3675`, in its `N(T)` form
-with the `7/8` moved into the error, as counts over any finite set of the ordinates, both signs,
-for `70 ≤ T ≤ t`. -/
+/-- Two upper bounds on counts over any finite set `s` of indices, both signs of `γ`, for
+`70 ≤ T ≤ t`: at most `2(M(T) + R(T))` with `|γ| ≤ T`, and at most
+`2((M(t) + R(t)) - (M(T) - R(T)))` with `T < |γ| ≤ t`.
+
+For the zeta zero ordinates `gZ` this is a relaxed consequence of a cited result,
+Hasanalizade-Shen-Wong arXiv 2107.06506 Corollary 1.2, `|N(T) - A(T)| ≤ E(T)` for `T ≥ e`, with
+`A(T) = (T/2π) log(T/(2πe))` and `E(T) = 0.1038 log T + 0.2573 log log T + 9.3675`. No
+nontrivial zero is real, and the zeros are symmetric under conjugation with equal multiplicity,
+so the full counts are `2 N(T)` and `2(N(t) - N(T))`. The corollary bounds them by
+`2(A(T) + E(T))` and `2((A(t) + E(t)) - (A(T) - E(T)))`. Since `M = A + 7/8` and `R = E + 7/8`,
+`M + R = A + E + 7/4` and `M - R = A - E`, so each bound assumed here is the direct one plus
+`7/2`. This derivation is not formalized. -/
 def HSWN70 (γ : ι → ℝ) : Prop :=
   (∀ T : ℝ, 70 ≤ T → ∀ s : Finset ι,
     ((s.filter (fun i => |γ i| ≤ T)).card : ℝ) ≤ 2 * (Mt T + Rt T)) ∧
@@ -220,8 +232,11 @@ open LeanLab.ChirreHagen2025.Lemma26H (Mt Rt)
 
 variable {ι : Type*}
 
-/-- Cited, the upper bound of Hasanalizade-Shen-Wong Corollary 1.2 for `T ≥ 14`, `7/8` in the
-error as in `SigmaH.HSWN70`, as counts over any finite set of the ordinates, both signs. -/
+/-- One upper bound on counts over any finite set `s` of indices, both signs of `γ`, for every
+`T ≥ 14`: at most `2(M(T) + R(T))` with `|γ| ≤ T`. This is the first bound of `SigmaH.HSWN70` on
+a longer range. For `gZ` it is a relaxed consequence of Hasanalizade-Shen-Wong Corollary 1.2,
+which gives `2 N(T) ≤ 2(A(T) + E(T))`; since `M + R = A + E + 7/4`, the bound assumed here is the
+direct one plus `7/2`. This derivation is not formalized. -/
 def HSWHead14 (γ : ι → ℝ) : Prop :=
   ∀ T : ℝ, 14 ≤ T → ∀ s : Finset ι, ((s.filter (fun i => |γ i| ≤ T)).card : ℝ) ≤ 2 * (Mt T + Rt T)
 
@@ -236,11 +251,12 @@ open LeanLab.PNTPort.ExplicitPsi1.FirstDiff (HSWHead14)
 open LeanLab.PNTPort.ExplicitPsi1.Trivial (gZ ZIdx)
 open LeanLab.Dudek2014.SigmaH (HSWN70)
 
-/-- CONDITIONAL. Under RH, for every real `x ≥ 3` there is a Goldbach number `n`, a sum of two
+/-- Under RH, for every real `x ≥ 3` there is a Goldbach number `n`, a sum of two
 odd primes, with `x < n < x + 4.45 (log x)²`, given the cited inputs as hypotheses: the explicit
 formula `ExplicitA` for every `0 < δ ≤ 10⁻¹³` and `HadamardK`, both under RH; `Ordinates14`;
 the Brent-Platt-Trudgian count `BPTN` under RH; the even Goldbach check up to `4·10¹⁸`; and the
-Hasanalizade-Shen-Wong counts `HSWN70` and `HSWHead14`; all for the ordinates `gZ` of the
+zero count bounds `HSWN70` and `HSWHead14`, relaxed consequences of Hasanalizade-Shen-Wong
+Corollary 1.2; all for the ordinates `gZ` of the
 nontrivial zeros of ζ with multiplicity, `Z` any sequence of finite sets of them. -/
 theorem goldbach_445_hsw_gZ {Z : ℕ → Finset ZIdx}
     (hE : RiemannHypothesis → ∀ δ, 0 < δ → δ ≤ 1 / 10 ^ 13 → SmoothT2.ExplicitA gZ Z δ)

@@ -49,6 +49,15 @@ between 2026-10-16 and 2026-10-25, except as follows.
   `ChirreHagen2025/Statements.lean`, `RamareSaouter2003/Statements.lean`,
   `KadiriLumley2014/Statements.lean`, `Dudek2014/Statements.lean`, `GoldbachGaps/DudekRH.lean`,
   `Tao2012/SmallRange.lean` and `Tao2012/Statements.lean`. No statement or proof was changed.
+* The library comments on `HSWN` in `ChirreHagen2025/Lemma26HSW.lean` and on `HSWN70` in
+  `Dudek2014/SigmaHSW.lean` say that the 7/8 is moved into the error, and the comment on
+  `HSWHead14` in `PNTPort/ExplicitPsi1/FirstDiffHSW.lean` puts it in the error in the same way.
+  That wording is imprecise: `Mt` keeps the 7/8 and `Rt` adds it as well, so all three
+  hypotheses are relaxed consequences of Corollary 1.2 of Hasanalizade, Shen and Wong, each
+  upper bound larger by 7/2 than the direct one. The compared theorem assumes `HSWN70` and
+  `HSWHead14`, not `HSWN`. The comments are left as they are so that the files stay byte for
+  byte the copies in `entries/linnik1951` and, for the first two, `entries/dudek2014`; the
+  Challenge file and formalization.yaml give the exact description.
 
 ## Kernel computations
 
