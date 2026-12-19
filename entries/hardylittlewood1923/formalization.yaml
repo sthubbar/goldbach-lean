@@ -4,10 +4,13 @@ version: "v0.4"
 project:
   name: "Some problems of 'Partitio Numerorum'; III: On the expression of a number as a sum of primes"
   description: >-
-    A sorry-free Lean 4 proof, with no hypothesis, of Theorems B, C, D, E and F of G. H. Hardy
-    and J. E. Littlewood, Some problems of Partitio Numerorum III, Acta Math. 44, 1923. Hardy and
-    Littlewood proved these theorems on their Hypothesis R, a form of the generalized Riemann
-    hypothesis for Dirichlet L-functions; here they are proved unconditionally, from Vinogradov's
+    A sorry-free Lean 4 formalization of Theorems B, C, D, E and F of G. H. Hardy and J. E. Littlewood,
+    Some problems of Partitio Numerorum III, Acta Math. 44, 1923. Theorems B, C, D and E are proved
+    with no hypothesis. Theorem F requires no Hypothesis R and determines the constant under its own
+    two stated premises, the even parity estimate 4.21 and the odd parity estimate 4.22, which it
+    assumes as explicit hypotheses and does not prove. Hardy and Littlewood proved Theorems B to E
+    on their Hypothesis R, a form of the generalized Riemann hypothesis for Dirichlet L-functions;
+    here those four are proved unconditionally, from Vinogradov's
     estimate for exponential sums over primes and the Siegel-Walfisz theorem, so the argument is
     not Hardy and Littlewood's own for Theorems B, D and E. Formalized: Theorem B, the asymptotic
     for the weighted count nu_r of n as an ordered sum of r primes, for every r at least 3 and n of
@@ -15,9 +18,10 @@ project:
     dividing n, and nu_r of n is o of n^{r-1} for unlike parity; Theorem C, N_r of n is asymptotic
     to nu_r of n over log^r n; Theorem D, the ternary asymptotic with the constant C_3 and every
     large odd number a sum of three odd primes; Theorem E, the asymptotic for four odd primes,
-    every large even number a sum of four odd primes, one of which may be assigned; and Theorem F,
-    that an asymptotic of Conjecture A's shape for binary Goldbach can only carry the constant
-    2 C_2, together with a check that the printed formula 4.23 has a misprint. Version 2 adds
+    every large even number a sum of four odd primes, one of which may be assigned; and Theorem F, which assumes 4.21 and 4.22 and shows that an asymptotic of Conjecture A's shape for
+    binary Goldbach can then only carry the constant 2 C_2, together with a check that the printed
+    formula 4.23 has a misprint. Theorem F does not prove 4.21 or 4.22, so the binary Goldbach
+    asymptotic is not established. Version 2 adds
     Theorem A, eq 3.113: for every r at least 3 and every Theta with 47/64 at most Theta below
     3/4, on the paper's own Hypothesis R at level Theta, that no Dirichlet L-function has a zero
     with real part above Theta, nu_r of n equals the singular series S_r of n of 3.114 times
@@ -26,8 +30,8 @@ project:
     only 47/64 at most Theta below 3/4. The entry also proves derived results on Theorem A that
     are not statements of the paper: its hypotheses other than the zero-free one hold together,
     GRH gives the zero-free hypothesis for every Theta at least 1/2, Theorem A at Theta equal to
-    47/64 on GRH, and S_r of n is positive with a summable series in like parity. Ternary
-    Goldbach is Helfgott's theorem; binary Goldbach is open and is not claimed. The Lean code
+    47/64 on GRH, and S_r of n is positive with a summable series in like parity. Ternary Goldbach is Helfgott's theorem; binary Goldbach is open, and neither it nor its asymptotic
+    is proved or claimed here. The Lean code
     was written by an AI agent; the statements were written from the paper's page images by AI
     agents and are offered for human audit.
   authors:
@@ -52,12 +56,12 @@ sources:
     note: >-
       Formalizes the statements of Theorems B, C, D, E and F, pages 29 to 34, the remark that
       one of the four primes in Theorem E may be assigned, and, in version 2, Theorem A for part
-      of the range of Theta. Hardy and Littlewood prove Theorems B,
-      D and E on Hypothesis R; the proofs here use no hypothesis and replace their major and
+      of the range of Theta. Hardy and Littlewood prove Theorems B, D and E on Hypothesis R; the proofs here of Theorems B to E
+      use no hypothesis and replace their major and
       minor arc analysis by Vinogradov's method and Siegel-Walfisz, so for those theorems the
       statements are formalized and the argument is adapted. Theorem C follows the paper's own
-      route on page 30, with the lower bound for N_r of n proved unconditionally, and Theorem F
-      follows the paper's averaging argument with the prime number theorem. Version 1 did not
+      route on page 30, with the lower bound for N_r of n proved unconditionally, and Theorem F follows the paper's averaging argument with the prime number theorem, on the paper's
+      own premises 4.21 and 4.22, which it assumes as explicit hypotheses and does not prove. Version 1 did not
       formalize Theorem A, 3.113 on page 21: on Hypothesis R, for r at least 3, nu_r of n equals n^{r-1}
       over the factorial of r minus 1, times the singular series S_r of 3.114, the sum over q of
       mu of q over phi of q to the power r times the Ramanujan sum c_q of minus n, plus an error
@@ -143,8 +147,9 @@ status:
     theoremB3 and theoremB4, the cases r equal to 3 and 4 written out; theoremB_unlike, 3.31;
     theoremC, Theorem C 3.51; theoremD and theoremD_ternary, Theorem D 3.61 and its first
     sentence; theoremE, theoremE_four and theoremE_assigned, Theorem E 3.63 and its first
-    sentence with one prime assigned; theoremF, Theorem F 4.23 under its own hypotheses 4.21
-    and 4.22; printed_423_false, the misprint in the printed 4.23. Formalized in version 2, on
+    sentence with one prime assigned; printed_423_false, the misprint in the printed 4.23. Formalized with no Hypothesis R but under its
+    own two stated premises, 4.21 and 4.22, each an explicit hypothesis of the theorem: theoremF,
+    Theorem F 4.23, which determines the constant as 2 C_2 and does not prove 4.21 or 4.22. Formalized in version 2, on
     the paper's Hypothesis R at level Theta: printedA_form_all_U1503_closed, Theorem A 3.113 for
     every r at least 3 and 47/64 at most Theta below 3/4. Derived results of the entry, not
     statements of the paper: hyps_satisfiable, noZerosRight_of_GRH, printedA_form_all_of_GRH,
@@ -191,8 +196,10 @@ fidelity:
     constants C_r, C_3 and C_4 are infinite products over primes with the factor at 2 set to 1,
     so they are the paper's products over odd primes. The main term of Theorem B is
     2 C_r over the factorial of r minus 1, times n^{r-1}, times the product over odd primes
-    dividing n, exactly as printed. Theorem F takes 4.21 and 4.22 as hypotheses, as the paper
-    does; it does not claim that they hold. The paper prints 4.23 as A equal to 2 C_2 equal to
+    dividing n, exactly as printed. Theorem F is stated with premises, as in the paper. The theorem assumes the following, each stated
+    as an explicit hypothesis; no axioms are added beyond Lean's standard three: 4.21, the
+    asymptotic for even n with the constant A, and 4.22, the o bound for odd n. It does not claim
+    that they hold, it requires no Hypothesis R, and the binary Goldbach asymptotic is not proved. The paper prints 4.23 as A equal to 2 C_2 equal to
     the product defining C_2; the second equality is a misprint, and printed_423_false records
     that 2 C_2 differs from C_2. Theorem A, version 2, differs from the print as follows. First,
     the Lean statement covers only Theta with 47/64 at most Theta below 3/4, while the print
@@ -298,7 +305,7 @@ alignment:
       lean: "LeanLab.HardyLittlewood1923.theoremE_assigned"
       module: "ChallengeHardyLittlewood1923"
       status: "proved"
-    - source: "Hardy-Littlewood 1923, Theorem F, 4.23"
+    - source: "Hardy-Littlewood 1923, Theorem F, 4.23, on the premises 4.21 and 4.22"
       lean: "LeanLab.HardyLittlewood1923.theoremF"
       module: "ChallengeHardyLittlewood1923"
       status: "proved"

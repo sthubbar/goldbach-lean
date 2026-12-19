@@ -8,7 +8,9 @@ AI-written Lean code, Claude, 2026-10-19, CLOUD 20261019T1515Z-cloud27, unit U-5
 # Chebyshev's explicit upper bound with the weight 1, -1/2, -1/3, -1/5, +1/30
 
 `psi_le_chebyshev30`: for every natural `n`, `ψ(n) ≤ (6/5) A n + 2 log² n + 160`, with Chebyshev's
-`A = 0.92129...` of `Psi30.lean`, so `(6/5) A = 1.10555...`.
+`A = 0.92129...` of `Psi30.lean`, so `(6/5) A = 1.10555...`. The statement includes `n = 0`, where
+the ordinary natural logarithm is undefined; Mathlib sets `Real.log 0 = 0`, so the inequality at
+`n = 0` is `ψ 0 = 0 ≤ 160`, and for `n ≥ 1` the ordinary natural logarithm is used.
 Mathlib's `Chebyshev.psi_le`, `ψ(x) ≤ x log 4 + 2 √x log x` for real `x ≥ 1`, has the leading
 coefficient `log 4 = 1.38629...` in place of `(6/5) A`.
 
@@ -152,7 +154,9 @@ theorem psi_sub_psi_div6_le (n : ℕ) (hn : 30 ≤ n) :
 
 lemma A_pos : 0 < A := lt_trans (by norm_num) A_gt
 
-/-- **Chebyshev 1852, explicit upper bound.** `ψ(n) ≤ (6/5) A n + 2 log² n + 160` for every `n`. -/
+/-- **Chebyshev 1852, explicit upper bound.** `ψ(n) ≤ (6/5) A n + 2 log² n + 160` for every
+`n`. At `n = 0` the term `Real.log n` is Mathlib's `Real.log 0 = 0`, so the inequality there is
+`ψ 0 = 0 ≤ 160`; for `n ≥ 1` it is the ordinary natural logarithm. -/
 theorem psi_le_chebyshev30 (n : ℕ) :
     ψ n ≤ 6 / 5 * A * n + 2 * Real.log n ^ 2 + 160 := by
   induction n using Nat.strong_induction_on with

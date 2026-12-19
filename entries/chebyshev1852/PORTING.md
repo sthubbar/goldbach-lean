@@ -23,4 +23,7 @@ depend only on propext, Classical.choice and Quot.sound. No code is ported from 
   module doc comments were edited to stop naming them; the upper file now gives the value
   6A/5 = 1.10555... in place of the removed bound 1.1062. The comparisons with Mathlib in both
   module doc comments were later reworded to cite `Chebyshev.psi_ge` and `Chebyshev.psi_le`.
-* No proof was changed.
+* No proof was changed. A later edit touched comments only: the source relationship in
+  `formalization.yaml` is `adapts`, and the doc comments of `psi_le_chebyshev30` now state that
+  at `n = 0` the term `Real.log n` is Mathlib's `Real.log 0 = 0`, so the inequality there is
+  `ψ 0 = 0 ≤ 160`.

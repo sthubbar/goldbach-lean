@@ -3,18 +3,20 @@ module
 public import Mathlib
 
 /-!
-# Sums of primes, Hardy and Littlewood 1923, Theorems B to F unconditionally, and Theorem A
+# Sums of primes, Hardy and Littlewood 1923, Theorems B to E without Hypothesis R, Theorem F on its own premises, and Theorem A
 
-G. H. Hardy and J. E. Littlewood, *Some problems of 'Partitio Numerorum'; III: On the expression
-of a number as a sum of primes*, Acta Math. 44 (1923) 1-70. Hardy and Littlewood proved their
-Theorems under Hypothesis R, a form of the generalized Riemann hypothesis for Dirichlet
-L-functions. Theorems B to F below are stated, and proved in the solution, with no hypothesis:
-the unconditional input is Vinogradov's estimate for exponential sums over primes and the
-Siegel-Walfisz theorem. Theorem A of the paper, (3.113), is stated on the paper's own Hypothesis R
-at level `Θ`, `NoZerosRight Θ`: `ν_r(n) = n^{r-1} 𝔖_r(n)/(r-1)! + O(n^{r-1+Θ-3/4} (log n)^B)`
-with the singular series `𝔖_r` of (3.114), for every `r ≥ 3`, but only for `47/64 ≤ Θ < 3/4`,
-while the paper allows every `Θ < 3/4`; the asymptotic tail clause of (3.113) is not part of it.
-Theorem B is the consequence of Theorem A with `𝔖_r` summed as a product, Lemma 12.
+G. H. Hardy and J. E. Littlewood, *Some problems of 'Partitio Numerorum'; III: On the expression of
+a number as a sum of primes*, Acta Math. 44 (1923) 1-70. Hardy and Littlewood proved their Theorems
+A to E under Hypothesis R, a form of the generalized Riemann hypothesis for Dirichlet L-functions.
+Theorems B to E below are stated, and proved in the solution, with no hypothesis: the unconditional
+input is Vinogradov's estimate for exponential sums over primes and the Siegel-Walfisz theorem.
+Theorem F requires no Hypothesis R and determines the constant under its own two stated premises,
+(4.21) and (4.22), which it assumes as explicit hypotheses and does not prove; the binary Goldbach
+asymptotic is not proved. Theorem A of the paper, (3.113), is stated on the paper's own Hypothesis R
+at level `Θ`, `NoZerosRight Θ`: `ν_r(n) = n^{r-1} 𝔖_r(n)/(r-1)! + O(n^{r-1+Θ-3/4} (log n)^B)` with
+the singular series `𝔖_r` of (3.114), for every `r ≥ 3`, but only for `47/64 ≤ Θ < 3/4`, while the
+paper allows every `Θ < 3/4`; the asymptotic tail clause of (3.113) is not part of it. Theorem B is
+the consequence of Theorem A with `𝔖_r` summed as a product, Lemma 12.
 
 Notation, page 6 of the paper. `Nr r n` is `N_r(n)`, the number of ordered `r`-tuples of primes
 with sum `n`, (1.45); `nur r n` is `ν_r(n) = Σ log ϖ₁ ⋯ log ϖ_r` over the same tuples, (1.46).
@@ -36,6 +38,11 @@ The compared theorems are:
 * `theoremF`, (4.21) to (4.23): if `N₂(n) ∼ A n/(log n)² Br 2 n` for even `n` and
   `N₂(n) = o(n/(log n)²)` for odd `n`, then `A = 2 C₂`; `printed_423_false`: the printed (4.23),
   which also equates `2 C₂` with the product `C₂`, contains a misprint, since `2 C₂ ≠ C₂`.
+  `theoremF` is the one theorem of this group with premises. The theorem assumes the following,
+  each stated as an explicit hypothesis; no axioms are added beyond Lean's standard three:
+  `hyp421 A`, the asymptotic (4.21) for even `n`, and `hyp422`, the bound (4.22) for odd `n`.
+  It proves only that the constant must be `2 C₂`; it proves neither premise, so the binary
+  Goldbach asymptotic is not established.
 * `U1503.printedA_form_all_U1503_closed`, (3.113): Theorem A as above, `singR r n` the printed
   `𝔖_r(n)`. Derived results of the entry, not statements of the paper: `U1574.hyps_satisfiable`,
   the hypotheses other than `NoZerosRight Θ` hold together; `U1574.noZerosRight_of_GRH`, GRH gives
@@ -44,9 +51,9 @@ The compared theorems are:
   parity.
 
 Every `∼` is written in the `ε` form: for every `ε > 0`, eventually `|X - Y| ≤ ε Y`. Ternary
-Goldbach is Helfgott's theorem; binary Goldbach is open, and nothing here claims it. Lean names
-keep the namespaces of the lab where the proofs were written. An AI agent, Claude by Anthropic,
-wrote the Lean code.
+Goldbach is Helfgott's theorem; binary Goldbach is open, and neither it nor its asymptotic is proved
+or claimed here. Lean names keep the namespaces of the lab where the proofs were written. An AI
+agent, Claude by Anthropic, wrote the Lean code.
 -/
 
 @[expose] public section
@@ -243,15 +250,18 @@ open Real Finset Filter
 /-- The main term of (4.21), `n/(log n)² ∏_{p ∣ n, p odd} (p-1)/(p-2)`. -/
 noncomputable def M2 (n : ℕ) : ℝ := (n : ℝ) / Real.log n ^ 2 * Br 2 n
 
-/-- (4.21) with the constant `A`, in the `ε` form of `∼`. -/
+/-- (4.21) with the constant `A`, in the `ε` form of `∼`; a premise of `theoremF`, not proved. -/
 def hyp421 (A : ℝ) : Prop :=
   ∀ ε : ℝ, 0 < ε → ∃ n₀ : ℕ, ∀ n : ℕ, Even n → n₀ ≤ n → |(Nr 2 n : ℝ) - A * M2 n| ≤ ε * M2 n
 
-/-- (4.22), `N₂(n) = o(n/(log n)²)` for odd `n`. -/
+/-- (4.22), `N₂(n) = o(n/(log n)²)` for odd `n`; a premise of `theoremF`, not proved. -/
 def hyp422 : Prop :=
   ∀ ε : ℝ, 0 < ε → ∃ n₀ : ℕ, ∀ n : ℕ, ¬ Even n → n₀ ≤ n → (Nr 2 n : ℝ) ≤ ε * ((n : ℝ) / Real.log n ^ 2)
 
-/-- **Hardy-Littlewood 1923, Theorem F**: (4.21) and (4.22) force `A = 2 C₂`, (4.23). -/
+/-- **Hardy-Littlewood 1923, Theorem F**: (4.21) and (4.22) force `A = 2 C₂`, (4.23).
+The theorem assumes the following, each stated as an explicit hypothesis; no axioms are added
+beyond Lean's standard three: `h1`, the asymptotic (4.21) for even `n`, and `h2`, the bound (4.22)
+for odd `n`. It requires no Hypothesis R and does not prove the binary Goldbach asymptotic. -/
 theorem theoremF (A : ℝ) (h1 : hyp421 A) (h2 : hyp422) : A = 2 * Cr 2 := by
   sorry
 

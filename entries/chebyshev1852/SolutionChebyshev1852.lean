@@ -12,6 +12,8 @@ Legendre's formula the combination `C(n)` of `log n!`, `log ⌊n/2⌋!`, `log �
 so `C(n) ≤ ψ(n)`, and Mathlib's two-sided bound for `log ⌊x⌋!` bounds `C(n)` from below.
 `GoldbachLean/Chebyshev1852/Psi30Upper.lean` proves the upper bound `psi_le_chebyshev30`: the
 weight is nonnegative and equals `1` on `1 ≤ k ≤ 5`, so `ψ(n) - ψ(⌊n/6⌋) ≤ C(n)`, and strong
-induction on `n` sums the geometric series. AI wrote the Lean code, Claude, Anthropic; it was
-checked by the Lean kernel.
+induction on `n` sums the geometric series. The statement includes `n = 0`, where the ordinary
+natural logarithm is undefined; Mathlib sets `Real.log 0 = 0`, so the inequality at `n = 0` is
+`ψ 0 = 0 ≤ 160`, and for `n ≥ 1` the ordinary natural logarithm is used. AI wrote the Lean code,
+Claude, Anthropic; it was checked by the Lean kernel.
 -/

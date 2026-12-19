@@ -8,7 +8,8 @@ project:
     Chebyshev's function psi from P. L. Chebyshev, Mémoire sur les nombres premiers, 1852, with
     Chebyshev's constant A = log 2/2 + log 3/3 + log 5/5 - log 30/30 = 0.92129.... For every
     natural number n at least 30, psi of n is at least A n - 5 log n + 2 log 30 - 1; for every
-    natural number n, psi of n is at most 6A/5 n + 2 log^2 n + 160. The proof uses Chebyshev's
+    natural number n, psi of n is at most 6A/5 n + 2 log^2 n + 160, where at n = 0 the Lean term log 0 is Mathlib's
+    Real.log 0 = 0 and the inequality there is 0 at most 160. The proof uses Chebyshev's
     combination of log n!, log of the factorials of n/2, n/3 and n/5, and log of the factorial
     of n/30, as in the paper, with error terms weaker than Chebyshev's. The leading coefficients
     improve on those of Mathlib's bounds for psi: A = 0.92129... against log 2 = 0.69314... in
@@ -32,13 +33,14 @@ sources:
     id: "http://www.numdam.org/item/JMPA_1852_1_17__366_0/"
     type: "article"
     location: "Journal de mathématiques pures et appliquées, 1re série, 17, 1852, pages 366-390"
-    relationship: "formalizes"
+    relationship: "adapts"
     note: >-
-      Formalizes the explicit lower and upper bounds for psi obtained from Chebyshev's
+      Adapts the explicit lower and upper bounds for psi obtained from Chebyshev's
       combination of the logarithms of the factorials of x, x/2, x/3, x/5 and x/30, with signs
       plus, minus, minus, minus, plus, and Chebyshev's constant A. The argument is a natural number and the error terms are the
-      explicit ones reached by the Lean proof, weaker than those printed; see fidelity. The
-      author cannot be contacted.
+      explicit ones reached by the Lean proof, weaker than those printed, so the entry adapts the
+      printed inequalities and does not reproduce them; see fidelity. The author cannot be
+      contacted.
     license: "public-domain"
     author_endorsement: "not-contacted"
 
@@ -55,8 +57,9 @@ related_formalizations:
       states that psi(x) is at most (log 4 + 4) x for real x at least 0, with no error term and a
       larger coefficient than psi_le. Mathlib also has theta_le_log4_mul_x, theta(x) at most
       x log 4 for real x at least 0. Separately, pi_ge bounds the prime counting function pi, not
-      psi: pi(n) is at least (n log 2 - log(n + 1)) / log n for every natural n. This entry states
-      no bound for pi.
+      psi: pi(n) is at least (n log 2 - log(n + 1)) / log n for every natural n. At n = 0 and
+      n = 1 the divisor log n is 0, and Lean's division by zero gives 0, so the stated bound there
+      is 0 at most pi(n). This entry states no bound for pi.
       A search of Mathlib for chebyshev, psi and theta bounds found no bound with Chebyshev's
       1852 constant A. This entry uses Mathlib's psi and its bounds for log of the factorial.
 
@@ -64,7 +67,10 @@ status:
   scope: >-
     Formalized, with no hypothesis: psi_ge_chebyshev30, for every natural n at least 30,
     A n - 5 log n + 2 log 30 - 1 is at most psi of n; and psi_le_chebyshev30, for every natural n,
-    psi of n is at most 6A/5 n + 2 log^2 n + 160. Not formalized: the paper's sharper error
+    psi of n is at most 6A/5 n + 2 log^2 n + 160. The upper bound includes n = 0, where the
+    ordinary natural logarithm is undefined; Mathlib sets Real.log 0 = 0, so the Lean inequality
+    at n = 0 reads psi of 0 = 0 at most 160, and for n at least 1 the formula uses the ordinary
+    natural logarithm. Not formalized: the paper's sharper error
     terms, its bounds for real x, its consequences for the prime counting function and
     Bertrand's postulate in the paper's form, and its other results.
   sorry_count: 0
@@ -96,7 +102,9 @@ fidelity:
   divergences: >-
     The argument of psi is a natural number n, coerced to the reals, not an arbitrary real x.
     The lower bound is stated for n at least 30 with error term -5 log n + 2 log 30 - 1, and
-    the upper bound for every n with error term 2 log^2 n + 160; Chebyshev's printed bounds,
+    the upper bound for every n with error term 2 log^2 n + 160. At n = 0 the upper bound
+    uses Mathlib's Real.log 0 = 0, so it reads psi of 0 = 0 at most 160, and for n at least 1 it
+    is the ordinary natural logarithm. Chebyshev's printed bounds,
     for real x greater than 1, are A x - 5/2 log x - 1 below and
     6/5 A x + 5/(4 log 6) log^2 x + 5/4 log x + 1 above, so his error terms are smaller and
     the Lean statements are strictly weaker. The upper constant 6A/5 is Chebyshev's. psi is Mathlib's Chebyshev.psi,
@@ -122,6 +130,6 @@ alignment:
       lean: "GoldbachLean.Chebyshev1852.Explicit.psi_le_chebyshev30"
       module: "ChallengeChebyshev1852"
       status: "adapted"
-      note: "Every natural n, error term 2 log^2 n + 160."
+      note: "Every natural n, error term 2 log^2 n + 160. At n = 0 the term log n is Mathlib's Real.log 0 = 0, so the inequality there is 0 at most 160; for n at least 1 it is the ordinary natural logarithm."
 
 acknowledgements: "Mathlib and the Lean FRO; P. L. Chebyshev for the mathematics."
