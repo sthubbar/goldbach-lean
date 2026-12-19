@@ -4,8 +4,8 @@ version: "v0.4"
 project:
   name: "Halupczok's ternary Goldbach mean value theorem with primes in progressions and short intervals, repaired"
   description: >-
-    Conditional on six inputs, all taken as explicit hypotheses of the theorems and never as
-    axioms. Five are printed displays: display 6 on p. 531 of A. Perelli, J. Pintz and S. Salerno,
+    Conditional on six inputs. The theorems assume the following, each stated as an explicit
+    hypothesis; no axioms are added beyond Lean's standard three. Five are printed displays: display 6 on p. 531 of A. Perelli, J. Pintz and S. Salerno,
     Bombieri's theorem in short intervals, 1984, as PPS1984Display6; and display 6 on p. 45, displays
     16 to 18 on p. 47 and display 22 on p. 48 of A. Perelli and J. Pintz, On the exceptional
     set for Goldbach's problem in short intervals, 1993, as ShortSW, the short interval
@@ -13,15 +13,16 @@ project:
     the zero density estimate, and ExplicitFormulaHyp, the truncated explicit formula. The sixth,
     PPS1984Display5, is a hypothesis formulated by this project, motivated by the use of Huxley
     and Iwaniec 1975 at display 5 of the 1984 paper: a bound for sums over primitive characters
-    of conductor at most x^(1/100). It is printed in neither paper, and this entry does not
-    derive it from them. Both 1984 hypotheses are read with one constant for all interval
+    of conductor at most x^(1/100). It is printed in neither paper, this entry does not
+    derive it from them, and it is an essential hypothesis of both version 2 theorems. Both 1984 hypotheses are read with one constant for all interval
     lengths. Under these six hypotheses, a complete proof of a repaired form of Theorem 1.2 of K. Halupczok,
     Goldbach's problem with primes in arithmetic progressions and in short intervals, J. Theor.
     Nombres Bordeaux 25, 2013, 331 to 351: summed over moduli q <= Q, the weighted count of
     p1 + p2 + p3 = n with p1 = a mod q and p1, p2 in short intervals differs from its singular
     series main term T(n, q, a) Y1 Y2 by << Y1 Y2 L^-A. As printed, the theorem sums over all
-    q <= Q with the printed T, which does not vanish when a and q have a common factor, while
-    the prime sum then is empty, so the printed statement fails, for example at a = 3, q = 3.
+    q <= Q with the printed T, which can be nonzero when a and q have a common factor, while
+    the prime sum is then empty, so the printed statement fails, for example at a = q = 3 with
+    n odd and prime to 3.
     The repair takes the main term to be 0 for such q, or equivalently restricts to q coprime
     to a. Version 2 replaces the two coarser cited results of version 1, the Remark on p. 530
     of the 1984 paper and an unnumbered Goldbach analogue of Theorem 3 of the 1993 paper, by the six inputs, proving in the entry the steps of those two papers that lead from the
@@ -196,11 +197,16 @@ automation:
 fidelity:
   divergences: >-
     The defect: Theorem 1.2 as printed sums over all q <= Q with no condition that a and q are
-    coprime, its right side is << Y1 Y2 L^-A with no factor Q, and the printed T(n, q, a) is
-    not 0 when a and q have a common prime factor d. For such q <= X1 a prime p1 = a mod q must
+    coprime, its right side is << Y1 Y2 L^-A with no factor Q, and the printed T(n, q, a)
+    can be nonzero when a and q have a common prime factor d. For such q <= X1 a prime p1 = a mod q must
     equal d, which is below X1, so the prime sum is empty, while the term T(n, q, a) Y1 Y2
-    remains; at a = 3, q = 3 it is about 0.767 Y1 Y2, larger than the claimed bound, so the
-    printed statement is false. The proof says it assumes q and a coprime without loss of
+    can remain. It does not always remain: for odd n and a = q = 2 the local factor at p = 2
+    is 1 - 1/(p-1)^2 = 0, so the printed main term already vanishes. Take a = q = 3 and odd n
+    prime to 3. The local factors are 3/4 at p = 3, 2 at p = 2 and between 1 - 1/(p-1)^2 and
+    1 + 1/(p-1)^3 at each p >= 5, with phi(3) = 2, so T(n, 3, 3) lies between 0.66 and 0.767
+    for every such n. The term for q = 3, present once Q >= 3, is then at least 0.66 Y1 Y2, a
+    positive lower bound uniform in those n, which exceeds the claimed bound << Y1 Y2 L^-A
+    once L is large, so the printed statement is false. The proof says it assumes q and a coprime without loss of
     generality. The repair: theorem2Zeroed_from_printed_inputs and theorem2Zeroed_U1510 keep the sum over all q <= Q and replaces T by
     T0, equal to T when gcd(a, q) = 1 and to 0 otherwise, as the paper's binary singular series
     S(r, q, a) in display 1 already is, and adds the hypothesis Q <= X1, which follows from

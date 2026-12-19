@@ -125,8 +125,9 @@ theorem minor_energy_of_printed_inputs (hZ : ZeroFreeHyp) (hD : DensityHyp)
           Real.log N ^ (-A) := by rw [hpow, hH, Split398aMinor.Hs]; ring
 
 /-- Halupczok journal page 333 Theorem 1.2, the lab Theorem2 conclusion.
-CONDITIONAL ON the small and large conductor estimates in PPS1984 page 531
-displays 5 and 6, the short interval character estimate in PP1993 page 45
+Conditional on the project-formulated small conductor hypothesis PPS1984Display5,
+motivated by PPS1984 page 531 display 5, the large conductor estimate in PPS1984
+page 531 display 6, the short interval character estimate in PP1993 page 45
 display 6, the zero free and density estimates in page 47 displays 16 through
 18 and the explicit formula in page 48 display 22. -/
 theorem theorem2_from_printed_inputs
@@ -138,8 +139,8 @@ theorem theorem2_from_printed_inputs
       (minor_energy_of_printed_inputs hZ hD hEF)))
 
 /-- Halupczok journal page 333 Theorem 1.2 in the repaired form summed over all `q ≤ Q`,
-with the main term `T0`, which is 0 when `a` and `q` are not coprime. CONDITIONAL ON the same
-six printed inputs as `theorem2_from_printed_inputs`. -/
+with the main term `T0`, which is 0 when `a` and `q` are not coprime. Conditional on the same
+six hypotheses as `theorem2_from_printed_inputs`. -/
 theorem theorem2Zeroed_from_printed_inputs
     (hHI : Resplit398c.PPS1984Display5) (hPD : Resplit398c.PPS1984Display6)
     (h6 : Split398aMajor.ShortSW) (hZ : ZeroFreeHyp) (hD : DensityHyp)

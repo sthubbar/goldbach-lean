@@ -3,7 +3,7 @@ module
 public import Mathlib
 
 /-!
-# Halupczok 2012, Theorem 1.2 repaired, CONDITIONAL on six cited inputs
+# Halupczok 2012, Theorem 1.2 repaired, conditional on six hypotheses
 
 K. Halupczok, *Goldbach's problem with primes in arithmetic progressions and in short
 intervals*, J. Théor. Nombres Bordeaux 25, 2013, no. 2, pages 331 to 351, doi 10.5802/jtnb.839,
@@ -13,9 +13,14 @@ theorem for the ternary Goldbach problem with `p₁` in an arithmetic progressio
 sum `ternSum` differs from its expected main term `T(n, q, a) Y₁ Y₂` by `≪ Y₁ Y₂ L^{-A}`.
 
 The defect. As printed, the sum runs over all `q ≤ Q`, with no condition `(a, q) = 1`, and the
-printed `T(n, q, a)` does not vanish when `(a, q) > 1`. For such `q ≤ X₁` the prime sum is
-empty, so for `a = 3` the single term `q = 3` is about `0.767 Y₁ Y₂`, larger than the claimed
-bound. The printed statement is false as written.
+printed `T(n, q, a)` can be nonzero when `(a, q) > 1`. For such `q ≤ X₁` the prime sum is empty,
+while the term `T(n, q, a) Y₁ Y₂` can remain. It does not always remain: for odd `n` and
+`a = q = 2` the local factor at `p = 2` is `1 - 1/(p-1)² = 0`, so the printed main term already
+vanishes. Take `a = q = 3` and odd `n` coprime to `3`. The local factors are `3/4` at `p = 3`,
+`2` at `p = 2`, and between `1 - 1/(p-1)²` and `1 + 1/(p-1)³` at each `p ≥ 5`, while `φ(3) = 2`,
+so `0.66 ≤ T(n, 3, 3) ≤ 0.767` for every such `n`. The term `q = 3`, present once `Q ≥ 3`, is then
+at least `0.66 Y₁ Y₂`, a positive lower bound uniform in those `n`, which exceeds the claimed
+`≪ Y₁ Y₂ L^{-A}` for large `L`. The printed statement is false as written.
 
 The repair, two equivalent forms: the sum over ALL `q ≤ Q`, as printed, with the main term
 `T0`, which is `T` when `(a, q) = 1` and `0` otherwise, as the paper's binary singular series
@@ -23,16 +28,20 @@ The repair, two equivalent forms: the sum over ALL `q ≤ Q`, as printed, with t
 on `Q` implies for large `X₁`; and the sum restricted to `q ≤ Q` with `(a, q) = 1`, with the
 printed `T`.
 
-CONDITIONAL, version 2. `theorem2Zeroed_from_printed_inputs` and `theorem2_from_printed_inputs`
-prove the two forms from six cited inputs, five printed displays of other authors and one input
-those authors take from Huxley and Iwaniec 1975, all explicit hypotheses and never axioms:
+Conditional, version 2. `theorem2Zeroed_from_printed_inputs` and `theorem2_from_printed_inputs`
+prove the two forms from six hypotheses. The theorem assumes the following, each stated as an
+explicit hypothesis; no axioms are added beyond Lean's standard three. Five are displays printed
+by other authors. The sixth, `PPS1984Display5`, is a project-formulated hypothesis motivated by
+the Huxley and Iwaniec input that display 5 invokes, and it is an essential hypothesis of both
+version 2 theorems:
 * `Resplit398c.PPS1984Display6`: display 6 on p. 531 of A. Perelli, J. Pintz and S. Salerno,
   *Bombieri's theorem in short intervals*, Ann. Scuola Norm. Sup. Pisa Cl. Sci. 4, 11, 1984,
   529 to 539, read with one constant for all `y`;
-* `Resplit398c.PPS1984Display5`: the small conductor bound that the same page takes from
-  Huxley and Iwaniec 1975 at its display 5, which prints only `Q ≫ x^δ`; the Lean form, for
-  primitive characters and conductors up to `x^{1/100}`, is the lab's statement of that input
-  and is not printed in either paper;
+* `Resplit398c.PPS1984Display5`: a project-formulated hypothesis, printed in neither paper.
+  Display 5 on the same page states only `Q ≫ x^δ` and says that the results of Huxley and
+  Iwaniec 1975 allow it. The Lean form is a bound for sums over primitive characters of
+  conductor up to `x^{1/100}`, with one constant uniform in `y`. It is motivated by that work,
+  and this entry does not derive it from the cited results;
 * `Split398aMajor.ShortSW`: display 6 on p. 45 of A. Perelli and J. Pintz, *On the exceptional
   set for Goldbach's problem in short intervals*, J. London Math. Soc. 2, 47, 1993, 41 to 49;
 * `Split398aMinor.ZeroFreeHyp`: displays 16 and 17 on p. 47 of the same paper;
@@ -275,10 +284,12 @@ noncomputable def primSum (Q' : ℝ) (h z : (q : ℕ) → DirichletCharacter ℂ
     ∑ χ ∈ (univ : Finset (DirichletCharacter ℂ q)).filter (fun χ => χ.IsPrimitive),
       ‖charE (z q χ) (h q χ) χ‖
 
-/-- CITED HYPOTHESIS, not proved here: the small conductor input of Perelli, Pintz and Salerno
-1984, p. 531. Their display 5 prints only `Q ≫ x^δ` for a sufficiently small fixed `δ` depending on `θ`,
-saying that the results of Huxley and Iwaniec 1975 allow this; the bound below is the lab's
-statement of that input, not a printed display. For `A, c, ε > 0`
+/-- Project-formulated hypothesis, not proved here and not printed in any source. It is motivated
+by the small conductor input of Perelli, Pintz and Salerno 1984, p. 531. Their display 5 prints
+only `Q ≫ x^δ` for a sufficiently small fixed `δ` depending on `θ`, saying that the results of
+Huxley and Iwaniec 1975 allow this. The bound below, for primitive characters, is the lab's
+formulation, and its derivation from those results is not documented in this entry. For
+`A, c, ε > 0`
 there are `C` and `x0` with `primSum Q' h z ≤ C y Q' (log x)^{-A-c}` whenever `x ≥ x0`,
 `x^{3/5+ε} ≤ y ≤ x` and `1 ≤ Q' ≤ x^{1/100}`, with one constant for all such `y`. -/
 def PPS1984Display5 : Prop :=
@@ -380,17 +391,17 @@ end LeanLab.Halupczok2012.Split398aMinor
 
 namespace LeanLab.Halupczok2012.Task804Route
 
-/-- **Halupczok 2012, Theorem 1.2 in its coprime reading, CONDITIONAL on six cited inputs**,
-all explicit hypotheses: Perelli, Pintz and Salerno 1984, p. 531, display 6 and the Huxley and
-Iwaniec input invoked at display 5; Perelli and Pintz 1993, p. 45, display 6, p. 47, displays 16
-to 18, and p. 48, display 22. -/
+/-- **Halupczok 2012, Theorem 1.2 in its coprime reading, conditional on six hypotheses**, all
+explicit: Perelli, Pintz and Salerno 1984, p. 531, display 6, and the project-formulated
+`PPS1984Display5`, motivated by the Huxley and Iwaniec input invoked at display 5; Perelli and
+Pintz 1993, p. 45, display 6, p. 47, displays 16 to 18, and p. 48, display 22. -/
 theorem theorem2_from_printed_inputs
     (hHI : Resplit398c.PPS1984Display5) (hPD : Resplit398c.PPS1984Display6)
     (h6 : Split398aMajor.ShortSW) (hZ : Split398aMinor.ZeroFreeHyp)
     (hD : Split398aMinor.DensityHyp) (hEF : Split398aMinor.ExplicitFormulaHyp) : Theorem2 := by
   sorry
 
-/-- **Halupczok 2012, Theorem 1.2 repaired, CONDITIONAL on the same six cited inputs**: the sum
+/-- **Halupczok 2012, Theorem 1.2 repaired, conditional on the same six hypotheses**: the sum
 over all `q ≤ Q` with the main term `T0`. -/
 theorem theorem2Zeroed_from_printed_inputs
     (hHI : Resplit398c.PPS1984Display5) (hPD : Resplit398c.PPS1984Display6)

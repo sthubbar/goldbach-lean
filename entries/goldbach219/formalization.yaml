@@ -9,15 +9,18 @@ project:
     This lowers the constant 123 of A. Chirre and M. V. Hagen, On Goldbach numbers in short
     intervals, arXiv 2512.23534, and 4.45 of the Lean Lab's earlier registered entry, by their
     method with the weight exp(-(3/2)|v|) in place of exp(-2|v|) and the pairing at the centre
-    x/2. RH enters through one named hypothesis, ZetaZeroFamily gamma Z, taken as an argument,
-    never as an axiom: it states Mathlib's RiemannHypothesis; that gamma lists the ordinates of
+    x/2. RH enters through one named hypothesis, ZetaZeroFamily gamma Z, taken as an argument.
+    The theorem assumes the following, each stated as an explicit hypothesis; no axioms are
+    added beyond Lean's standard three. ZetaZeroFamily states Mathlib's RiemannHypothesis; that gamma lists the ordinates of
     the nontrivial zeros of the Riemann zeta function with multiplicity, both signs, the number
     of indices i with gamma i = t being the analytic order of zeta at 1/2 + it; that Z n is the
     symmetric truncation |gamma| <= T n with T n tending to infinity; and four cited
     consequences for this family: ExplicitA, the truncated explicit formula of Montgomery and
     Vaughan, Multiplicative Number Theory I, display 12.1; HadamardKa (3/2), a bound from the
     Hadamard product; BPTN, the zero count of Brent, Platt and Trudgian, J. Number Theory 238,
-    2022, Lemma 1; and Ordinates14, every ordinate at least 14 in absolute value. Two further
+    2022, Lemma 1; and Ordinates14, every ordinate at least 14 in absolute value, an input
+    assumed by the formalization and attributed to J.-P. Gram, Note sur les zeros de la
+    fonction zeta(s) de Riemann, Acta Math. 27, 1903, doi 10.1007/BF02421310. Two further
     named hypotheses: |theta(u) - u| <= u/10^6 for u >= 10^16, from Schoenfeld, Math. Comp. 30,
     1976, Theorem 10; and EvenGoldbachUpTo 4*10^18, the computation of Oliveira e Silva, Herzog
     and Pardi, Math. Comp. 83, 2014. Everything else is proved, including the diagonal bound
@@ -75,6 +78,26 @@ sources:
     note: "The named hypothesis hEv, EvenGoldbachUpTo 4*10^18; the proof uses it only up to 2*10^18 + 3889."
     license: "unknown"
     author_endorsement: "not-contacted"
+  - title: "Note sur les zeros de la fonction zeta(s) de Riemann"
+    authors:
+      - "J.-P. Gram"
+    id: "doi:10.1007/BF02421310"
+    type: "article"
+    location: "Acta Math. 27 (1903), 289-304"
+    relationship: "cites"
+    note: >-
+      The source given for the input Ordinates14, part of the named hypothesis ZetaZeroFamily:
+      every nontrivial zero of the Riemann zeta function has ordinate of absolute value at least
+      14, the first being about 14.1347. Title, author, year, journal, pages and DOI were
+      checked against the Zenodo and Scilit records of the paper. The text of the paper was not read by this entry.
+      The survey of Moree, Petrykiewicz and Sedunova, A computational history of prime numbers
+      and Riemann zeros, arXiv 1810.05244, reports that Gram gave approximate values of 15
+      nontrivial zeros and a proof that the Riemann hypothesis is true up to height 50, and its
+      table of the first fifteen zeros begins with 14.1347; that account is the evidence here
+      that no nontrivial zero has ordinate below 14, taken at second hand. The entry assumes the
+      bound and does not prove it.
+    license: "unknown"
+    author_endorsement: "not-contacted"
 
 related_formalizations:
   - title: "Goldbach numbers in intervals of length 4.45 log² x under the Riemann hypothesis"
@@ -129,7 +152,8 @@ automation:
 fidelity:
   divergences: >-
     The result is conditional, and RH enters only through the named hypothesis ZetaZeroFamily
-    gamma Z, an argument of the theorem, never an axiom. Its first conjunct is Mathlib's
+    gamma Z, an argument of the theorem. The theorem assumes the following, each stated as an
+    explicit hypothesis; no axioms are added beyond Lean's standard three. Its first conjunct is Mathlib's
     RiemannHypothesis. Its second says that for every real t the set of indices i with
     gamma i = t has extended cardinality equal to analyticOrderAt riemannZeta (1/2 + it), so
     gamma lists the zeros on the critical line with multiplicity, both signs; under RH these are
@@ -144,7 +168,11 @@ fidelity:
     for every finite set s and index i the sum over j in s of 3/(9/4 + (gamma i - gamma j)^2)
     is at most log |gamma i|; BPTN gamma, Brent-Platt-Trudgian Lemma 1 in its final published
     form with constants 0.137, 0.443, 1.588, read as counts of ordinates of both signs over any
-    finite set, for T >= 10^13; Ordinates14 gamma, every |gamma i| >= 14. The index type is
+    finite set, for T >= 10^13; Ordinates14 gamma, every |gamma i| >= 14, an input assumed by
+    the formalization, whose source is J.-P. Gram, Acta Math. 27, 1903, listed in sources; the
+    survey by Moree, Petrykiewicz and Sedunova, arXiv 1810.05244, reports that Gram gave
+    approximate values of 15 zeros and a proof of the Riemann hypothesis to height 50, and tabulates
+    the first zero as 14.1347; the text of Gram was not read. The index type is
     arbitrary, not the zeros of zeta themselves; the second conjunct ties it to them. The
     hypothesis hT is |theta(u) - u| <= u/10^6 for u >= 10^16, much weaker than Schoenfeld's
     Theorem 10 under RH; Chebyshev's theta is Mathlib's. The hypothesis hEv is

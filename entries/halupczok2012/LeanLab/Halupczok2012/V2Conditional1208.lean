@@ -6,12 +6,13 @@ public import LeanLab.Halupczok2012.U1510Final
 public import Mathlib.Analysis.Real.Sqrt
 
 /-!
-# Halupczok 2012 Theorem 1.2, v2 route, conditional on printed results only
+# Halupczok 2012 Theorem 1.2, v2 route, conditional on six hypotheses
 
 In the lab this module also states `theorem2_v2`, a wiring with eleven named inputs. The
 entry keeps only the parts that `Task804Route.theorem2_from_printed_inputs` in `Route804`
-uses; that theorem needs six printed inputs, PPS1984 page 531 displays 5 and 6, PP1993
-page 45 display 6, page 47 displays 16 to 18 and page 48 display 22.
+uses; that theorem needs six hypotheses, the project-formulated PPS1984Display5, motivated by
+display 5 of PPS1984 page 531, then PPS1984 page 531 display 6, PP1993 page 45 display 6,
+page 47 displays 16 to 18 and page 48 display 22.
 
 Two route changes, both proved here:
 * The minor arc energy is wired only for ε below 1/3, see the module doc of

@@ -8,7 +8,7 @@ it.
 Version 2 adds the route of `LeanLab.Halupczok2012.Route804` at lab commit
 ea05ddf4e2eb990d5e38267f82e6c86a3b5e5e1d. Its import closure in the lab is unchanged since
 commit 804160f7d6, on which the lab's design decision for this route was made. Version 1 had 16
-modules, the import closure of `LeanLab.Halupczok2012.U1510Final`; all 16 are kept unchanged,
+modules, the import closure of `LeanLab.Halupczok2012.U1510Final`; all 16 are kept with no change to any declaration,
 so the four compared theorems of version 1 still hold. The entry now has 103 modules and about
 38000 lines.
 
@@ -17,8 +17,8 @@ so the four compared theorems of version 1 still hold. The entry now has 103 mod
 * The 16 files of version 1, `Halupczok2012/Statements`, `NonCoprime`, `U1439Combin`,
   `U1439Thm2Reduction`, `U1452MainTermMV`, `U1457SingSeries`, `U1460SingSeriesProof`,
   `U1460Reduction`, `U1462Analytic`, `U1462Pointwise`, `U1462Tails`, `U1493Theorem5Min`,
-  `U1495PPS`, `U1496PP`, `U1510Final` and `PrimePowerWindow/Count`, are byte for byte as in
-  version 1. Their changes from the lab are listed in the version 1 section below.
+  `U1495PPS`, `U1496PP`, `U1510Final` and `PrimePowerWindow/Count`, are as in
+  version 1, except for the comment-only revision of `NonCoprime` noted below. Their changes from the lab are listed in the version 1 section below.
 * Files already ported to v4.35.0-rc3 for other entries of this repository were copied
   unchanged from those entries, so that each port is the same in every entry:
   - from `entries/alsetrishao2024`: `PNTSieve/AuxResults`, `Basic`, `BrunTitchmarsh`,
@@ -88,7 +88,10 @@ so the four compared theorems of version 1 still hold. The entry now has 103 mod
 * `Halupczok2012/Resplit398c`: two new `Prop` definitions, `PPS1984Display5` and
   `PPS1984Display6`, whose bodies are the statements of the lab leaves
   `huxley_iwaniec_small_conductor` and `primitive_dyadic` word for word, so the compared
-  theorems can name them.
+  theorems can name them. `PPS1984Display6` is display 6 as printed. `PPS1984Display5` is a
+  project-formulated hypothesis motivated by display 5, which prints only a lower bound on `Q`
+  and cites Huxley and Iwaniec; it is printed in neither paper and its derivation from the cited
+  results is not documented.
 * `Halupczok2012/Route804`: in `Task804Route.theorem2_from_printed_inputs` the hypotheses `hHI`
   and `hPD`, written in the lab as `type_of%` of those two leaves, are written as
   `Resplit398c.PPS1984Display5` and `Resplit398c.PPS1984Display6`, which are the same
@@ -119,7 +122,8 @@ so the four compared theorems of version 1 still hold. The entry now has 103 mod
 
 ## Lab-written mathematics added in version 2
 
-`Route804` proves Theorem 1.2 from six printed displays. On the Perelli, Pintz and Salerno side,
+`Route804` proves Theorem 1.2 from five printed displays and one project-formulated hypothesis,
+`PPS1984Display5`. On the Perelli, Pintz and Salerno side,
 `Display4Proof398c`, `Induced398c`, `CharExpansion398c` and `TotientSum398c` prove display 4 of
 p. 531, the reduction of the sum over moduli to primitive characters, and `V2Conditional1208`
 combines it with displays 5 and 6 into the uniform Bombieri theorem in short intervals, hence
@@ -154,7 +158,9 @@ equation reflection of zeros, all proved in the lab.
   `LeanLab.Common.Goldbach` was removed and the module doc comment rewritten.
 * `Halupczok2012/NonCoprime.lean` is the lab file `AuthorReply`, renamed, with its module doc
   comment and one docstring rewritten to state the defect and the repair from the published
-  text alone; the converted version 2 files import it under the new name.
+  text alone; the converted version 2 files import it under the new name. A later revision of
+  that module doc comment, with no change to any declaration, says that the printed main term
+  can be nonzero on a noncoprime class and illustrates the discrepancy with `a = q = 3`.
 * `Halupczok2012/U1510Final.lean`: the module doc comment and one docstring were rewritten.
 * `Halupczok2012/U1439Thm2Reduction.lean`: three doc comments were updated.
 * Comments that cite a numbered display write it as display 2 rather than with the number in

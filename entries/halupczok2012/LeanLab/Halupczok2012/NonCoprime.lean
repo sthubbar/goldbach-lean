@@ -10,10 +10,12 @@ theorem, Helfgott 2013.
 
 The defect. As printed, Theorem 1.2 of the paper, JTNB p. 333, sums over all `q ≤ Q` with no
 condition `(a, q) = 1`, its right side is `≪ Y₁ Y₂ L^{-A}` with no factor `Q`, and the printed
-`T(n, q, a)` does not vanish when `(a, q) > 1`; for example `T(n, 3, 3) ≈ 0.767`. For such `q`
-the prime sum is empty once `q ≤ X₁`, so the single term `q = 3` at `a = 3` is about
-`0.767 Y₁ Y₂`, larger than the claimed bound. The proof says it assumes `(q, a) = 1` without
-loss of generality.
+`T(n, q, a)` can be nonzero when `(a, q) > 1`. For such `q` the prime sum is empty once
+`q ≤ X₁`, so a nonzero main term is a discrepancy. For odd `n` and `a = q = 2` the local factor
+at `p = 2` is `0`, so the printed main term already vanishes there. For `a = q = 3` and odd `n`
+coprime to `3` one has `0.66 ≤ T(n, 3, 3) ≤ 0.767`, so the term `q = 3` is at least
+`0.66 Y₁ Y₂`, a positive lower bound uniform in those `n`, larger than the claimed bound for
+large `L`. The proof says it assumes `(q, a) = 1` without loss of generality.
 
 The repair. Take the main term to vanish when `(a, q) > 1`, as the binary singular series
 `S(r, q, a)` of the paper's display 1 does. `T0` is that convention. Then each non-coprime

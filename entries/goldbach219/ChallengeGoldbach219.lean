@@ -93,7 +93,10 @@ def ExplicitA (γ : ι → ℝ) (Z : ℕ → Finset ι) (δ : ℝ) : Prop :=
   ∀ᵐ y ∂volume, 2 ≤ y →
     Tendsto (fun n => P (Z n) (cδ γ δ) γ y) atTop (𝓝 (-((V δ y - Bf δ y : ℝ) : ℂ)))
 
-/-- Every ordinate has `|γ| ≥ 14`. -/
+/-- Every ordinate has `|γ| ≥ 14`. Cited input, assumed through `ZetaZeroFamily` and not proved
+here: no nontrivial zero of ζ has ordinate of absolute value below 14, the first being about
+14.1347. Source: J.-P. Gram, Note sur les zéros de la fonction ζ(s) de Riemann, Acta Math. 27,
+1903, pages 289-304, doi 10.1007/BF02421310. -/
 def Ordinates14 (γ : ι → ℝ) : Prop := ∀ i, 14 ≤ |γ i|
 
 end LeanLab.ChirreHagen2025.SmoothT2

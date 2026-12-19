@@ -4,17 +4,21 @@ public import LeanLab.Halupczok2012.U1510Final
 public import LeanLab.Halupczok2012.Route804
 
 /-!
-# Proof of the Halupczok 2012 entry, version 2, conditional on six printed inputs
+# Proof of the Halupczok 2012 entry, version 2, conditional on six hypotheses
 
 `LeanLab/Halupczok2012/Route804.lean` proves `Task804Route.theorem2Zeroed_from_printed_inputs`
 and `Task804Route.theorem2_from_printed_inputs`, Theorem 1.2 of K. Halupczok, *Goldbach's
 problem with primes in arithmetic progressions and in short intervals*, JTNB 25, 2013, repaired,
-CONDITIONAL on six cited inputs taken as explicit hypotheses and not as axioms: display 6 on
-p. 531 of Perelli, Pintz and Salerno 1984, `Resplit398c.PPS1984Display6`, and the Huxley and
-Iwaniec small conductor input that their display 5 invokes without stating it,
-`Resplit398c.PPS1984Display5`, and displays 6 on p. 45, 16 to 18 on p. 47 and 22 on p. 48 of
-Perelli and Pintz 1993, `Split398aMajor.ShortSW`, `Split398aMinor.ZeroFreeHyp`,
-`Split398aMinor.DensityHyp` and `Split398aMinor.ExplicitFormulaHyp`.
+conditional on six hypotheses. The theorems assume the following, each stated as an explicit
+hypothesis; no axioms are added beyond Lean's standard three. Five are displays printed by other
+authors: display 6 on p. 531 of Perelli, Pintz and Salerno 1984, `Resplit398c.PPS1984Display6`,
+and displays 6 on p. 45, 16 to 18 on p. 47 and 22 on p. 48 of Perelli and Pintz 1993,
+`Split398aMajor.ShortSW`, `Split398aMinor.ZeroFreeHyp`, `Split398aMinor.DensityHyp` and
+`Split398aMinor.ExplicitFormulaHyp`. The sixth, `Resplit398c.PPS1984Display5`, is a
+project-formulated hypothesis, motivated by the Huxley and Iwaniec small conductor input that
+display 5 of the 1984 paper invokes without stating it. It is printed in neither paper, this
+entry does not derive it from the cited work, and it is an essential hypothesis of both
+theorems.
 
 Route. Displays 5 and 6 give the uniform Bombieri theorem in short intervals through the proved
 reduction to primitive characters, display 4, in `Display4Proof398c` and `V2Conditional1208`,

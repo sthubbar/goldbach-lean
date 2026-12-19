@@ -2747,8 +2747,8 @@ ordinates of the nontrivial zeros of ζ with multiplicity, both signs, the fibre
 exactly the analytic order of ζ at `1/2 + it` many indices; `Z n` is the symmetric truncation
 `|γ| ≤ T n` with `T n → ∞`; and the cited consequences for this family: the explicit formula
 ExplicitA (MV 12.1 via Theorem 12.5), `HadamardKa (3/2)` (Hadamard product), BPTN
-(Brent, Platt and Trudgian, JNT 238 (2022) Lemma 1) and Ordinates14 (the first zero is at
-14.13). -/
+(Brent, Platt and Trudgian, JNT 238 (2022) Lemma 1) and Ordinates14, no ordinate below 14, the first zero being about 14.1347, source J.-P. Gram,
+Acta Math. 27, 1903, pages 289-304, doi 10.1007/BF02421310. -/
 def ZetaZeroFamily (γ : ι → ℝ) (Z : ℕ → Finset ι) : Prop :=
   RiemannHypothesis ∧
   (∀ t : ℝ, {i : ι | γ i = t}.encard =

@@ -42,9 +42,11 @@ noncomputable def primSum (Q' : ℝ) (h z : (q : ℕ) → DirichletCharacter ℂ
     ∑ χ ∈ (univ : Finset (DirichletCharacter ℂ q)).filter (fun χ => χ.IsPrimitive),
       ‖charE (z q χ) (h q χ) χ‖
 
-/-- PPS1984 page 531 display 5, the small conductors `1 ≤ Q' ≤ x^(1/100)`, as a hypothesis:
-the paper cites Huxley and Iwaniec 1975 for it. It is the statement of the lab leaf
-`huxley_iwaniec_small_conductor`, uniform in `y` over `x^(3/5+ε) ≤ y ≤ x`. -/
+/-- A project-formulated hypothesis for the small conductors `1 ≤ Q' ≤ x^(1/100)`, motivated by
+display 5 on page 531 of PPS1984, which prints only `Q ≫ x^δ` and cites Huxley and Iwaniec 1975.
+The bound below is printed in neither paper, and its derivation from the cited work is not
+documented here. It is the statement of the lab leaf `huxley_iwaniec_small_conductor`, for
+primitive characters and uniform in `y` over `x^(3/5+ε) ≤ y ≤ x`. -/
 def PPS1984Display5 : Prop :=
   ∀ A c ε : ℝ, 0 < A → 0 < c → 0 < ε → ∃ C x0 : ℝ, ∀ x y Q' : ℝ,
     x0 ≤ x → x ^ (3 / 5 + ε) ≤ y → y ≤ x → 1 ≤ Q' → Q' ≤ x ^ (1 / 100 : ℝ) →
