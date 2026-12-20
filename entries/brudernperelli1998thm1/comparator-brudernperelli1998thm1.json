@@ -1,0 +1,18 @@
+{
+  "challenge_module": "ChallengeBrudernPerelli1998Thm1",
+  "solution_module": "SolutionBrudernPerelli1998Thm1",
+  "theorem_names": [
+    "LeanLab.ExceptionalSet.UpJ200.Decomp559b.theorem1_wire1217"
+  ],
+  "definition_names": [
+    "LeanLab.ExceptionalSet.BrudernPerelli1998.F",
+    "LeanLab.ExceptionalSet.BrudernPerelli1998.Solvable",
+    "LeanLab.ExceptionalSet.BrudernPerelli1998.Eγ",
+    "LeanLab.ExceptionalSet.BrudernPerelli1998.Theorem1"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

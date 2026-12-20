@@ -1,0 +1,15 @@
+module
+
+public import LeanLab.ExceptionalSet.SPLIT_leaf_empty_product_relative_window
+public import LeanLab.ExceptionalSet.SPLIT_knapowski_sections3to6_1129
+
+@[expose] public section
+
+namespace LeanLab.ExceptionalSet.UpJ200.Decomp559b
+
+theorem relative_window_proved840 : leaf_empty_product_relative_window_statement :=
+  leaf_empty_product_relative_window_of_knapowski_contour_far
+    KnapowskiSec36Split1129.leaf_knapowski_display41_42_1129
+    KnapowskiSec36Split1129.leaf_knapowski_display51_far_1129
+
+end LeanLab.ExceptionalSet.UpJ200.Decomp559b
