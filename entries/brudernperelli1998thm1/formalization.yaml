@@ -108,7 +108,7 @@ sources:
       notice.
     license: "Apache-2.0"
     author_endorsement: "not-contacted"
-  - title: "Prove2Me submission ExponentialSums.vdC_second_derivative, with two differencing lemmas from openai/math"
+  - title: "Prove2Me submission ExponentialSums.vdC_second_derivative, with one lemma from openai/math"
     authors:
       - "Jason Hickey"
       - "Shuze Chen"
@@ -117,9 +117,10 @@ sources:
     location: "theorem ExponentialSums.vdC_second_derivative, id 1038fb61-45dc-46e6-9a1c-862d2aa8430c, and openai/math commit 1581d4c; ported as LeanLab/BakerHarmanPintz1997/PortedVanDerCorput.lean"
     relationship: "other"
     note: >-
-      Van der Corput's second derivative test and the Kusmin-Landau inequality, written by Jason
-      Hickey with Claude, and the interval differencing part by Shuze Chen, Apache-2.0, ported
-      with namespace isolation; the file keeps its notices.
+      The Kusmin-Landau inequality with its supporting lemmas, written by Jason Hickey with
+      Claude, and one conjugation lemma from the differencing code by Shuze Chen, Apache-2.0,
+      ported with namespace isolation. The rest of both sources, the second derivative test
+      included, is not used here and was cut; the file keeps its notices.
     license: "Apache-2.0"
     author_endorsement: "not-contacted"
   - title: "zeta-23-lean"
@@ -145,6 +146,30 @@ related_formalizations:
     note: >-
       Dirichlet characters, L-functions, Gauss sums, Fourier analysis, measure theory and complex
       analysis are Mathlib's, at v4.35.0-rc3.
+  - id: "https://github.com/AlexKontorovich/PrimeNumberTheoremAnd"
+    relationship: "source of the ported StrongPNT files, at commit c39a751132c88b6e8080b74c74023fd95b3d8be0"
+    note: >-
+      Eight files under LeanLab/PNTPort/StrongPNT are ported from this Apache-2.0 project, with
+      small fixes for Mathlib v4.35.0-rc3, and cut to the declarations used here.
+  - id: "https://beta.prove2.me"
+    relationship: "source of ported code, theorem ExponentialSums.vdC_second_derivative, id 1038fb61-45dc-46e6-9a1c-862d2aa8430c"
+    note: >-
+      LeanLab/BakerHarmanPintz1997/PortedVanDerCorput.lean takes the Kusmin-Landau inequality and
+      its supporting lemmas from this Apache-2.0 submission by Jason Hickey, written with Claude,
+      with namespace isolation. The second derivative test itself is not used here and was cut.
+  - id: "https://github.com/openai/math"
+    relationship: "source of ported code, at commit 1581d4c"
+    note: >-
+      One conjugation lemma, eK_neg, in LeanLab/BakerHarmanPintz1997/PortedVanDerCorput.lean comes
+      from the code on interval and iterated differencing by Shuze Chen, Apache-2.0, Prove2Me ids
+      f93b116c-d513-45a7-ae9f-60700d5ca9b2 and ef67576d-aead-472c-a25e-9f75a982bbc8. The rest of
+      that code is not used here and was cut.
+  - id: "https://github.com/anthropics/zeta-23-lean"
+    relationship: "source of adapted code, at commit 16a5ce41304fcdaea4e0be7c132e1c361dc26da5"
+    note: >-
+      The matrix proof skeleton of LeanLab/Linnik/HilbertCosecant.lean is adapted from the files
+      Quadratic, EigenIdentity, Eigen and Duality under zeta23/Zeta23/MV of this Apache-2.0
+      project.
 
 status:
   scope: >-
