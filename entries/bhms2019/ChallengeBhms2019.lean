@@ -21,6 +21,11 @@ no hypothesis beyond the average asymptotic. The sum runs over integers `N ≥ 1
 `x ≥ 1` and `N = ⌊x⌋` the two forms differ by at most `x`. The paper's statements for moduli
 `q > 1` and its other theorems are not formalized. Binary Goldbach is open; nothing here claims
 it. Lean names keep the namespaces of the lab where the proofs were written.
+
+A Lean proof of the Riemann hypothesis, released by L. Alpöge on 2026-11-20 and endorsed by the
+Lean FRO and Mathlib Initiative, implies the conclusion here without the average asymptotic.
+This entry does not use it; it formalizes the 2019 implication from the average asymptotic to
+the zero strip.
 -/
 
 @[expose] public section

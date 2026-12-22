@@ -49,12 +49,12 @@ sources:
       this entry, and the other authors have not been contacted.
     license: "CC-BY-4.0"
     author_endorsement: "other"
-  - title: "General proof of Fermat's theorem for all prime exponents that are regular"
+  - title: "Allgemeiner Beweis des Fermatschen Satzes, daß die Gleichung x^λ + y^λ = z^λ durch ganze Zahlen unlösbar ist, für alle diejenigen Potenz-Exponenten λ, welche ungerade Primzahlen sind und in den Zählern der ersten ½(λ−3) Bernoullischen Zahlen als Factoren nicht vorkommen"
     authors:
       - "E. E. Kummer"
-    id: "Journal fuer die reine und angewandte Mathematik 40 (1850)"
+    id: "doi:10.1515/crll.1850.40.130"
     type: "article"
-    location: "Allgemeiner Beweis des Fermatschen Satzes, cited as Kum50a in the 2025 article"
+    location: "Journal für die reine und angewandte Mathematik 40 (1850) 130-138"
     relationship: "background"
     note: "Original source of the theorem."
     license: "unknown"
@@ -104,7 +104,8 @@ review:
     - "none"
   notes: >-
     The statement file was compared with the upstream definitions and theorem by the packaging
-    agent, with no separate audit. Comparator and the Lean kernel accept the solution. The 2025
-    article was peer reviewed by its journal; that review was not of this entry.
+    agent. A separate AI audit on 2026-12-22 compared the statement and sources with upstream.
+    Comparator and the Lean kernel accept the solution. The 2025 article was peer reviewed by its
+    journal; that review was not of this entry.
 
 acknowledgements: "The flt-regular authors and contributors; Mathlib and the Lean FRO."
