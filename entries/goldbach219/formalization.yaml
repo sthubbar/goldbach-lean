@@ -25,7 +25,8 @@ project:
     1976, Theorem 10; and EvenGoldbachUpTo 4*10^18, the computation of Oliveira e Silva, Herzog
     and Pardi, Math. Comp. 83, 2014. Everything else is proved, including the diagonal bound
     with constant 1.0068 from BPTN and Ordinates14. Binary Goldbach is open and is not claimed.
-    An AI agent, Claude, wrote the Lean code.
+    An AI agent, Claude, wrote the Lean code, apart from
+    five sieve files ported from code by Arend Mellendijk.
   authors:
     - "Steve Hubbard"
   license: "Apache-2.0"
@@ -97,6 +98,20 @@ sources:
       that no nontrivial zero has ordinate below 14, taken at second hand. The entry assumes the
       bound and does not prove it.
     license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "PrimeNumberTheoremAnd"
+    authors:
+      - "Arend Mellendijk"
+      - "the PrimeNumberTheoremAnd project contributors"
+    id: "https://github.com/AlexKontorovich/PrimeNumberTheoremAnd"
+    type: "formalization"
+    location: "commit c39a751132c88b6e8080b74c74023fd95b3d8be0"
+    relationship: "other"
+    note: >-
+      The five files under LeanLab/PNTSieve, the Selberg sieve and the Brun-Titchmarsh theorem by
+      Arend Mellendijk, are ported from this Apache-2.0 project to Mathlib v4.35.0; PORTING.md
+      gives the details. Each file keeps its copyright line and carries a notice of the port.
+    license: "Apache-2.0"
     author_endorsement: "not-contacted"
 
 related_formalizations:
@@ -180,7 +195,7 @@ fidelity:
     Goldbach number in the conclusion is p + q with p, q odd primes. The interval is
     half-open, x < p + q <= x + 2.19 (log x)^2, for real x >= 4. The numeric margins are
     thin: the large-x case needs 2.167 * 1.0099 = 2.18845 < 2.19. Lean names keep the lab's
-    LeanLab namespaces. The Lean code was written by AI. Binary Goldbach is open.
+    LeanLab namespaces. The Lean code was written by AI, apart from the ported sieve files. Binary Goldbach is open.
 
 review:
   status: "self-assessed"
@@ -219,4 +234,4 @@ alignment:
       module: "ChallengeGoldbach219"
       status: "proved"
 
-acknowledgements: "Mathlib and the Lean FRO; A. Chirre and M. V. Hagen for the method."
+acknowledgements: "Mathlib and the Lean FRO; Arend Mellendijk and the PrimeNumberTheoremAnd contributors for the Selberg sieve; A. Chirre and M. V. Hagen for the method."

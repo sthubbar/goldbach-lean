@@ -3,8 +3,17 @@
 `LeanLab/` is the part of Steve Hubbard's Lean Lab that this entry needs: 59 modules, the import
 closure of `LeanLab.Routes.U1556SweepB`, taken from the lab's Lean v4.35.0 tree, sthubbar/lean-lab
 main, with the 2026-12-11 change that bundles the zero inputs into `ZetaZeroFamily`. AI agents,
-Claude by Anthropic among them, wrote them between 2026-10-16 and 2026-12-11. There is no ported
-third-party code.
+Claude by Anthropic among them, wrote them between 2026-10-16 and 2026-12-11, except as follows.
+
+## Ported code
+
+* `LeanLab/PNTSieve/AuxResults.lean`, `Basic.lean`, `BrunTitchmarsh.lean`, `Selberg.lean` and
+  `SelbergBounds.lean`, from PrimeNumberTheoremAnd commit
+  c39a751132c88b6e8080b74c74023fd95b3d8be0, Apache-2.0, written by Arend Mellendijk: the Selberg
+  sieve, its bounds and the Brun-Titchmarsh theorem. Each file keeps its copyright line and
+  carries a notice of the port. AI agents ported them to Mathlib v4.35.0. They are the same files
+  as in `entries/alsetrishao2024`, whose PORTING.md and that of the Romanov 1934 entry list the
+  changes. Earlier versions of this file wrongly said there was no ported third-party code.
 
 ## Changes made for this repository
 
