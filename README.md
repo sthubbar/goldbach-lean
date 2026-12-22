@@ -71,6 +71,7 @@ Each entry is its own Lake project, the `project_path` of its Palomar submission
 | `entries/akeno2026` | `ChallengeAkeno2026.lean` | `comparator-akeno2026.json` | Akeno 2026, Theorem 2.1, equation (2): the sum over d ∼ D and b mod d of the squared von Mangoldt exponential sum at α + b/d, for α within 1/q² of a reduced fraction a/q, is at most a constant times X^(2+ε)(D/q + qD/X + D²X^(−1/3)); unconditional. |
 | `entries/dtrs1998` | `ChallengeDtRS1998.lean` | `comparator-dtrs1998.json` | Deshouillers, te Riele and Saouter 1998, Theorem 2: every even number in [10^(5i), 10^(5i)+10^8], i = 3..20, is a sum of two primes, proved; and in [10^(10i), 10^(10i)+10^9], i = 20..30, from the Table 2 prime lists as the named hypothesis DtRSTable2Hyp |
 | `entries/derz1997` | `ChallengeDERZ1997.lean` | `comparator-derz1997.json` | Deshouillers, Effinger, te Riele and Zinoviev 1997: under GRH every odd n ≥ 7 is a sum of three primes, assuming Zinoviev's theorem above 10^20, Schoenfeld's θ bound and even Goldbach to 10^13; the paper's intermediate lemma from Schoenfeld (6.1). |
+| `entries/ramare1995` | `ChallengeRamare1995.lean` | `comparator-ramare1995.json` | Ramaré 1995: every even N is a sum of at most 6 primes, assuming Theorem 2 of the paper, even Goldbach to 2·10^10 and Ramaré-Saouter 2003 Theorem 3; Theorem 9.1 unconditional. |
 
 Note on `entries/bordignonstarichkova2024grh`, PALOMAR-2026-10-28-000016 version 2: see its `NOTE-sieve-input.md` on the level of the sieve input.
 

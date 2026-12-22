@@ -1,0 +1,118 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+project:
+  name: "On Šnirel'man's constant"
+  description: >-
+    Lean 4 proof of Theorem 1 and the Corollary of O. Ramaré, On Šnirel'man's constant, 1995:
+    every even integer is a sum of at most 6 primes and every integer above 1 a sum of at most 7.
+    Three published results are explicit hypotheses, never axioms: Theorem 2 of the same paper
+    (at least X/5 even integers in ]X, 2X] are sums of two primes for X at least exp 67), binary
+    Goldbach up to 2·10^10 (Granville, van de Lune, te Riele 1989), and Theorem 3 of Ramaré and
+    Saouter 2003 (short intervals containing primes). Theorem 9.1 of the paper, an additive
+    theorem of Deshouillers, is proved with no hypothesis. AI wrote the Lean code.
+  authors: ["Steve Hubbard"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Steve Hubbard"]
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11P32", "11B13"]
+sources:
+  - title: "On Šnirel'man's constant"
+    authors: ["Olivier Ramaré"]
+    id: "http://www.numdam.org/item?id=ASNSP_1995_4_22_4_645_0"
+    type: "article"
+    location: "Ann. Scuola Norm. Sup. Pisa Cl. Sci. (4) 22, 1995, 645-706, Theorem 1, Corollary, Theorem 9.1"
+    relationship: "formalizes"
+    note: >-
+      Theorem 1 and the Corollary are formalized conditionally; Theorem 2, the analytic core, is
+      assumed. The author has not been contacted.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Short effective intervals containing primes"
+    authors: ["Olivier Ramaré", "Yannick Saouter"]
+    id: "J. Number Theory 98 (2003) 10-33"
+    type: "article"
+    location: "Theorem 3"
+    relationship: "other"
+    note: "Assumed as a hypothesis, not formalized here."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Checking the Goldbach conjecture on a vector computer"
+    authors: ["A. Granville", "J. van de Lune", "H. J. J. te Riele"]
+    id: "Number Theory and Applications, ed. R. A. Mollin, Kluwer, 1989, 423-433"
+    type: "article"
+    location: "the verification up to 2·10^10"
+    relationship: "other"
+    note: "Computation assumed as a hypothesis, not redone."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+related_formalizations:
+  - id: "https://github.com/LeanPool/lean-pool/blob/main/LeanPool/TernaryGoldbachCompletion.lean"
+    relationship: "formalization of a stronger unconditional result"
+    note: >-
+      Elliot Glazer's completion of the ternary Goldbach theorem implies that every even integer
+      is a sum of at most 4 primes, which is stronger than Theorem 1. No code is taken from it.
+      This entry formalizes the 1995 argument.
+  - id: "https://github.com/gersh/ternary-goldbach-lean"
+    relationship: "independent formalization of the ternary Goldbach theorem"
+    note: "No code is taken from it."
+  - id: "https://github.com/sthubbar/goldbach-lean/tree/main/entries/schnirelmann1933"
+    relationship: "registered entry of this repository on the same question"
+    note: "Its covering theorem uses the lab file for Theorem 9.1, which was not a compared theorem there."
+  - id: "https://github.com/leanprover-community/mathlib4/tree/v4.35.0-rc3"
+    relationship: "library used"
+    note: "Primality, including the Lucas test used for the certificates, is Mathlib's."
+status:
+  scope: >-
+    Theorem 1 and the Corollary conditional on three published results; Theorem 9.1
+    unconditional. Theorem 2 is not proved. Binary Goldbach is open and is not claimed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.5, claude-opus-5-5, Anthropic", "Claude Sonnet 5.6, claude-sonnet-5-6, Anthropic"]
+      framework: "Claude Cowork, Claude Agent SDK"
+      tool_setup: "Autonomous agents (Claude Opus 5.5) wrote the Lean code and ran lake build; a Claude Sonnet 5.6 agent packaged the entry and ran the Lean kernel and the Comparator. No native_decide."
+      cost:
+        wall_time: "agent runs from 2026-10-16, total not recorded"
+        spend_usd: "subscription-based"
+        hardware: "API-only, cloud sandbox and a desktop workstation"
+      prompting_notes: "Standing research brief to formalize published Goldbach papers and record every cited input."
+  spend_usd: "subscription-based"
+  notes: "Steve Hubbard directed the project; AI agents wrote the code. No human expert has reviewed it."
+fidelity:
+  divergences: >-
+    Conditional. (1) Theorem 2 is assumed for the count of even N only. The paper prints the
+    count of all N in ]X, 2X], which includes odd N = p + 2, so the hypothesis here is stronger
+    than the printed display; Section 9 of the paper uses even N. (2) The short interval input
+    is Theorem 3 of Ramaré and Saouter 2003, the published form, read at natural numbers, not
+    the reference cited in 1995. (3) The proof of Theorem 1 does not split at 10^30 as the
+    paper's introduction describes. (4) Theorem 9.1 adds 1 <= H; without it the statement is
+    false. Since Helfgott's 2013 ternary theorem a stronger bound of 4 primes for even integers
+    is known.
+review:
+  status: "self-assessed"
+  reviewers: ["Claude Sonnet 5.6, Anthropic, an AI statement auditor, not a human"]
+  notes: >-
+    An AI agent that did not write the statements or the proofs compared the Challenge
+    definitions and theorem statements, and this file, with the 1995 paper (Theorems 1, 2 and
+    9.1, the Corollary and the proof of Theorem 1 in section 9) and with Theorem 3 of Ramaré and
+    Saouter 2003. The same agent packaged the files. No human expert reviewed it.
+alignment:
+  namespace: "LeanLab"
+  statements:
+    - source: "Ramaré 1995, Theorem 1, conditional"
+      lean: "LeanLab.Ramare1995.Theorem1.theorem1_of"
+      module: "ChallengeRamare1995"
+      status: "proved"
+    - source: "Ramaré 1995, Corollary, conditional"
+      lean: "LeanLab.Ramare1995.Theorem1.corollary_of"
+      module: "ChallengeRamare1995"
+      status: "proved"
+    - source: "Ramaré 1995, Theorem 9.1"
+      lean: "LeanLab.Ramare1995.Theorem91.theorem91"
+      module: "ChallengeRamare1995"
+      status: "proved"
+acknowledgements: "Mathlib and the Lean FRO; O. Ramaré for the paper."

@@ -1,0 +1,21 @@
+{
+  "challenge_module": "ChallengeRamare1995",
+  "solution_module": "SolutionRamare1995",
+  "theorem_names": [
+    "LeanLab.Ramare1995.Theorem1.theorem1_of",
+    "LeanLab.Ramare1995.Theorem1.corollary_of",
+    "LeanLab.Ramare1995.Theorem91.theorem91"
+  ],
+  "definition_names": [
+    "LeanLab.IsGoldbachSum",
+    "LeanLab.EvenGoldbachUpTo",
+    "LeanLab.SchnirelmannConstant.AtMostPrimes",
+    "LeanLab.Tao2012.Δ",
+    "LeanLab.Tao2012.RSShortIntervals",
+    "LeanLab.Ramare1995.Section9.Theorem2",
+    "LeanLab.Ramare1995.Section9.cnt",
+    "LeanLab.Ramare1995.Section9.SumOfAtMost",
+    "LeanLab.Ramare1995.Section9.Theorem91"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
