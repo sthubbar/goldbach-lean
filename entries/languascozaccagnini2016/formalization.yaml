@@ -1,0 +1,153 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Cesàro average in short intervals for Goldbach numbers"
+  description: >-
+    A Lean 4 proof of Theorems 1 and 2 of A. Languasco and A. Zaccagnini, Cesàro average in
+    short intervals for Goldbach numbers, Proc. Amer. Math. Soc. 145, 2017, 4175 to 4186. With
+    R(n) the sum over h + k = n of Lambda(h) Lambda(k), integers N >= 2 and 1 <= H <= N,
+    Theorem 1 states that the sum of R(n) (1 - |n - N|/H) over N - H <= n <= N + H equals
+    H N - (2/H) S + O(N log^2(2N/H) + H log^2 N log(2H)), where S is the sum over the
+    nontrivial zeros rho of ((N+H)^(rho+2) - 2 N^(rho+2) + (N-H)^(rho+2)) divided by
+    rho (rho+1) (rho+2). Theorem 2 bounds the sum of e^(-n/N) (R(n) - (2 psi(n) - n))
+    (1 - |n - N|/H) over N - H <= n <= N + y by O(N log^2 N log(2H)) uniformly for y in
+    [-H, H), and by O(N log^2(2N/H)) at y = H. The theorems assume the following, stated as an
+    explicit hypothesis; no axioms are added beyond Lean's standard three: the Riemann
+    hypothesis, Mathlib's RiemannHypothesis. The absolute convergence of the sum over zeros is
+    proved unconditionally. Binary Goldbach is open and is not claimed; these are averages.
+    AI agents wrote the Lean code.
+  authors:
+    - "Steve Hubbard"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Steve Hubbard"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11P32", "11M26", "11P55"]
+
+sources:
+  - title: "Cesàro average in short intervals for Goldbach numbers"
+    authors:
+      - "A. Languasco"
+      - "A. Zaccagnini"
+    id: "arXiv:1606.00869"
+    type: "article"
+    location: "Proc. Amer. Math. Soc. 145, 2017, pages 4175 to 4186, doi 10.1090/proc/13645, Theorems 1 and 2"
+    relationship: "formalizes"
+    note: >-
+      Statements read in arXiv 1606.00869v2, page 2: Theorem 1, and Theorem 2 equations 2 and
+      3. The authors have not been contacted about this formalization.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "PrimeNumberTheoremAnd"
+    authors:
+      - "the PrimeNumberTheoremAnd project contributors"
+    id: "https://github.com/AlexKontorovich/PrimeNumberTheoremAnd"
+    type: "formalization"
+    location: "commit c39a751132c88b6e8080b74c74023fd95b3d8be0"
+    relationship: "other"
+    note: >-
+      Sixteen files under LeanLab/PNTPort/StrongPNT, Mellin and residue calculus, bounds for
+      zeta, the zero-free region and the strong prime number theorem, are ported from this
+      Apache-2.0 project with small fixes for Mathlib v4.35.0-rc3, listed in PORTING.md.
+    license: "Apache-2.0"
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "https://github.com/sthubbar/goldbach-lean/tree/main/entries/languascozaccagnini2012"
+    relationship: "shared library, different paper"
+    note: >-
+      The Languasco-Zaccagnini 2012 entry of this repository proves the long interval formula of
+      a different paper, arXiv 1011.3198. Much of the library under LeanLab is shared with it;
+      it does not state the theorems of this entry.
+  - id: "PALOMAR-2026-11-23-000024"
+    relationship: "same authors, different paper"
+    note: >-
+      The Languasco-Pintz-Zaccagnini 2007 entry concerns sums of two primes and k powers of two.
+  - id: "https://github.com/AlexKontorovich/PrimeNumberTheoremAnd"
+    relationship: "source of the ported StrongPNT files"
+
+status:
+  scope: >-
+    Formalized: Theorem 1, theorem1P_proved; Theorem 2 equation 2, theorem2a_proved; Theorem 2
+    equation 3, theorem2bP_proved; each with the Riemann hypothesis as an explicit hypothesis;
+    and, unconditionally, the absolute convergence of the sum over zeros,
+    lz_cesaro_zeroSum_summable. Not compared here: the unconditional bound for the sum over
+    zeros stated in the paper's introduction and Section 5, and the paper's lemmas as separate
+    statements. A web search on 2026-12-22 found no earlier Lean formalization of these theorems.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Claude Opus 5.5 (claude-opus-5-5), Anthropic"
+        - "Claude Sonnet 5.6 (claude-sonnet-5-6), Anthropic"
+      framework: "Claude Cowork, Claude Agent SDK"
+      tool_setup: >-
+        Autonomous agents running Claude Opus 5.5 wrote the lab library between 2026-10-17 and
+        2026-10-20, running lake build and reading the paper. An agent running Claude Sonnet
+        5.6 packaged the entry on 2026-12-22 and wrote the Challenge file and the lemma on the
+        absolute convergence of the sum over zeros. Lean 4 v4.35.0-rc3, Mathlib v4.35.0-rc3.
+      cost:
+        wall_time: "agent runs over several days, not measured"
+        spend_usd: "subscription-based"
+        hardware: "API-only, cloud sandbox and a desktop workstation"
+      prompting_notes: >-
+        The agents ran under a standing research brief to formalize published Goldbach-related
+        papers and the analytic inputs they cite.
+  spend_usd: "subscription-based"
+  notes: >-
+    Steve Hubbard directed the project and decided what to publish; AI agents wrote the Lean
+    code and the statements, apart from the ported files listed under sources. No human expert
+    has reviewed the mathematics.
+
+fidelity:
+  divergences: >-
+    The Riemann hypothesis is an explicit hypothesis of theorem1P_proved, theorem2a_proved and
+    theorem2bP_proved. Each O term and each Vinogradov symbol is read as one constant K valid
+    for all integers N >= 2 and 1 <= H <= N. In equation 2 the maximum over y in [-H, H) is read
+    as a bound uniform in real y in that interval, with one K. The sum over zeros is an
+    unordered tsum over the distinct zeros in the open critical strip, each weighted by its
+    multiplicity analyticOrderNatAt; under the Riemann hypothesis these are the paper's zeros
+    1/2 + i gamma. lz_cesaro_zeroSum_summable proves the family summable for all integers
+    H <= N, so the tsum is not the junk value 0. The left side of Theorem 1 and the zero sum are
+    compared as complex numbers with a norm. The library also keeps, as unused definitions, an
+    earlier misreading of the first error term as N log(2N^2/H); the compared statements use
+    the printed square of log(2N/H).
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "AI packaging agent: Claude Sonnet 5.6 (claude-sonnet-5-6), Anthropic; not a human reviewer"
+  notes: >-
+    Self-assessed. The packaging agent built the entry, printed the axioms of every compared
+    theorem, ran the Comparator, and compared the statements with page 2 of arXiv 1606.00869v2.
+    No separate statement audit, no human expert and no author of the paper has reviewed the
+    entry.
+
+alignment:
+  namespace: "LeanLab.LZCesaroShort"
+  statements:
+    - source: "Languasco and Zaccagnini, Theorem 1, conditional on RH"
+      lean: "LeanLab.LZCesaroShort.theorem1P_proved"
+      module: "ChallengeLanguascoZaccagnini2016"
+      status: "proved"
+    - source: "Languasco and Zaccagnini, Theorem 2 equation 2, conditional on RH"
+      lean: "LeanLab.LZCesaroShort.theorem2a_proved"
+      module: "ChallengeLanguascoZaccagnini2016"
+      status: "proved"
+    - source: "Languasco and Zaccagnini, Theorem 2 equation 3, conditional on RH"
+      lean: "LeanLab.LZCesaroShort.theorem2bP_proved"
+      module: "ChallengeLanguascoZaccagnini2016"
+      status: "proved"
+    - source: "Languasco and Zaccagnini, the zero sum of Theorem 1 is absolutely convergent"
+      lean: "LeanLab.LZCesaroShort.lz_cesaro_zeroSum_summable"
+      module: "ChallengeLanguascoZaccagnini2016"
+      status: "proved"
+
+acknowledgements: "Mathlib and the Lean FRO; the PrimeNumberTheoremAnd contributors; A. Languasco and A. Zaccagnini for the paper."

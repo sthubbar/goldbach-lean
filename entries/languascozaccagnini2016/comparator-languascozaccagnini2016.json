@@ -1,0 +1,27 @@
+{
+  "challenge_module": "ChallengeLanguascoZaccagnini2016",
+  "solution_module": "SolutionLanguascoZaccagnini2016",
+  "theorem_names": [
+    "LeanLab.LZCesaroShort.theorem1P_proved",
+    "LeanLab.LZCesaroShort.theorem2a_proved",
+    "LeanLab.LZCesaroShort.theorem2bP_proved",
+    "LeanLab.LZCesaroShort.lz_cesaro_zeroSum_summable"
+  ],
+  "definition_names": [
+    "LeanLab.LZCesaroShort.R",
+    "LeanLab.LZCesaroShort.w",
+    "LeanLab.LZCesaroShort.cesaro",
+    "LeanLab.LZCesaroShort.NontrivialZero",
+    "LeanLab.LZCesaroShort.zeroSum",
+    "LeanLab.LZCesaroShort.ZH",
+    "LeanLab.LZCesaroShort.wsum",
+    "LeanLab.LZCesaroShort.Theorem1P",
+    "LeanLab.LZCesaroShort.Theorem2a",
+    "LeanLab.LZCesaroShort.Theorem2bP"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

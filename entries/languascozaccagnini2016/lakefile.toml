@@ -1,0 +1,19 @@
+name = "GoldbachLeanLanguascoZaccagnini2016"
+version = "0.1.0"
+defaultTargets = ["ChallengeLanguascoZaccagnini2016", "SolutionLanguascoZaccagnini2016"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.35.0-rc3"
+
+[[lean_lib]]
+name = "LeanLab"
+
+[[lean_lib]]
+name = "ChallengeLanguascoZaccagnini2016"
+roots = ["ChallengeLanguascoZaccagnini2016"]
+
+[[lean_lib]]
+name = "SolutionLanguascoZaccagnini2016"
+roots = ["SolutionLanguascoZaccagnini2016"]
