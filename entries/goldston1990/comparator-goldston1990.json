@@ -1,0 +1,18 @@
+{
+  "challenge_module": "ChallengeGoldston1990",
+  "solution_module": "SolutionGoldston1990",
+  "theorem_names": [
+    "LeanLab.GoldbachGaps.Goldston1990.theorem6_proved"
+  ],
+  "definition_names": [
+    "LeanLab.GoldbachGaps.Goldston1990.Jg",
+    "LeanLab.GoldbachGaps.Goldston1990.Rg",
+    "LeanLab.GoldbachGaps.Goldston1990.fejer",
+    "LeanLab.GoldbachGaps.Goldston1990.Theorem6"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
