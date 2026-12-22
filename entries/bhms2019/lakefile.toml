@@ -1,0 +1,19 @@
+name = "GoldbachLeanBhms2019"
+version = "0.1.0"
+defaultTargets = ["ChallengeBhms2019", "SolutionBhms2019"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.35.0-rc3"
+
+[[lean_lib]]
+name = "LeanLab"
+
+[[lean_lib]]
+name = "ChallengeBhms2019"
+roots = ["ChallengeBhms2019"]
+
+[[lean_lib]]
+name = "SolutionBhms2019"
+roots = ["SolutionBhms2019"]

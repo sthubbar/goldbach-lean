@@ -1,0 +1,138 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Zeros of the Riemann zeta function from the average number of Goldbach representations, after Bhowmik, Halupczok, Matsumoto and Suzuki"
+  description: >-
+    Theorem 1, part (2), of G. Bhowmik, K. Halupczok, K. Matsumoto and Y. Suzuki, Goldbach
+    representations in arithmetic progressions and zeros of Dirichlet L-functions, Mathematika
+    65 (2019), for modulus one. With G(n) the sum over m1 + m2 = n of Lambda(m1) Lambda(m2),
+    let 1/2 <= theta < 1 and suppose that the sum of G(n) over n <= N is
+    N^2/2 + O(N^{1+theta+eps}) for every eps > 0. Then every zero of the Riemann zeta function
+    with positive real part has real part between 1 - theta and theta. For modulus one the
+    paper's distinct zero conjecture and character condition hold trivially, so the only
+    hypothesis is the average asymptotic. Binary Goldbach is not claimed. Lean code written by
+    an AI agent; the statement was checked against the paper by an AI reviewer and is offered
+    for human audit.
+  authors:
+    - "Steve Hubbard"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Steve Hubbard"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11P32", "11M26", "11N05"]
+
+sources:
+  - title: "Goldbach representations in arithmetic progressions and zeros of Dirichlet L-functions"
+    authors:
+      - "G. Bhowmik"
+      - "K. Halupczok"
+      - "K. Matsumoto"
+      - "Y. Suzuki"
+    id: "arXiv:1704.06103"
+    type: "article"
+    location: "Mathematika 65 (2019) 57-97, Theorem 1, part (2)"
+    relationship: "formalizes"
+    note: >-
+      Formalizes Theorem 1, part (2), in the case q = 1 only, with d written theta. The paper
+      states B <= d for the supremum B of the real parts of the nontrivial zeros; the bound
+      1 - theta <= Re s added here is its mirror image under the functional equation. Moduli
+      q > 1 and part (1) are not formalized. The statement was read in the arXiv version.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Average Goldbach and the Quasi-Riemann Hypothesis"
+    authors:
+      - "G. Bhowmik"
+      - "I. Z. Ruzsa"
+    id: "arXiv:1711.06442"
+    type: "article"
+    location: "arXiv preprint, 2017"
+    relationship: "background"
+    note: >-
+      Theorem 2.1 there draws a weaker zero-free half plane, Re s < 1 - delta/6, from an error
+      O(x^{2-delta}), and its Remark 1 records that the sharp exponent follows with the methods
+      of the earlier papers. Not formalized separately here.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "PrimeNumberTheoremAnd"
+    authors:
+      - "the PrimeNumberTheoremAnd project contributors"
+    id: "https://github.com/AlexKontorovich/PrimeNumberTheoremAnd"
+    type: "formalization"
+    location: "commit c39a751132c88b6e8080b74c74023fd95b3d8be0"
+    relationship: "other"
+    note: >-
+      Sixteen files under LeanLab/PNTPort/StrongPNT, Mellin and residue calculus, bounds for
+      zeta and the smoothed Chebyshev function, are ported from this Apache-2.0 project with
+      small fixes for Mathlib v4.35.0-rc3, listed in PORTING.md; each file carries a notice.
+    license: "Apache-2.0"
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "https://github.com/AlexKontorovich/PrimeNumberTheoremAnd"
+    relationship: "source of the ported StrongPNT files"
+    note: >-
+      The registered entry entries/granville2007 of this repository, PALOMAR-2026-10-21-000011,
+      covers the equivalence at theta = 1/2 with the Riemann hypothesis, after Granville 2007;
+      the present statement is for every theta from 1/2 up to 1 and is not contained in it. No
+      other Lean formalization of this theorem was found in a web search and in the Palomar
+      registry recent listing, 2026-12-22.
+
+status:
+  scope: >-
+    Formalized: Theorem 1, part (2), for modulus one, zeros_in_strip_of_avgTheta, with no
+    hypothesis beyond the average asymptotic. Not formalized: moduli q > 1, part (1) and the
+    other theorems of the paper; binary Goldbach remains open.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.5 (claude-opus-5-5), Anthropic", "Claude Sonnet 5.6 (claude-sonnet-5-6), Anthropic"]
+      framework: "Claude Cowork, Claude Agent SDK"
+      tool_setup: >-
+        Autonomous agents wrote every lab Lean file, ran lake build, read the background
+        sources, and ran separate AI subagents as statement auditors; Lean 4
+        v4.35.0-rc3, Mathlib v4.35.0-rc3.
+      cost:
+        wall_time: "agent runs over 2026-10-16 to 2026-10-19 and packaging on 2026-12-22, many hours in total"
+        spend_usd: "subscription-based"
+        hardware: "API-only, cloud sandbox and a desktop workstation"
+      prompting_notes: >-
+        The agents ran under a standing research brief to formalize published Goldbach-related
+        papers and the analytic inputs they cite, recording every cited input until proved.
+  spend_usd: "subscription-based"
+  notes: >-
+    Steve Hubbard directed the project and decided what to publish; AI agents wrote all lab Lean
+    code and the statements. No human expert has reviewed the mathematics.
+
+fidelity:
+  divergences: >-
+    The paper's Theorem 1, part (2), is stated for residue classes mod q and a real variable x;
+    this entry takes q = 1 and integers N >= 1, the sum over n in range (N + 1). The two forms
+    differ by at most x, which the error term absorbs. O(N^{1+theta+eps}) is read as: for each
+    eps > 0 some constant K with the bound for every N >= 1. The conclusion is stated for each
+    zero with positive real part, both sides of the strip, instead of the paper's bound on the
+    supremum B.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    The statement was compared with Theorem 1 of the arXiv version by an AI agent. Lean kernel
+    and Comparator checks pass. Not reviewed by a human expert or by the authors.
+
+alignment:
+  namespace: "LeanLab"
+  statements:
+    - source: "Bhowmik, Halupczok, Matsumoto, Suzuki 2019, Theorem 1 (2), q = 1"
+      lean: "LeanLab.GoldbachAverage.Converse.zeros_in_strip_of_avgTheta"
+      module: "ChallengeBhms2019"
+      status: "proved"
+
+acknowledgements: "Mathlib and the Lean FRO; the PrimeNumberTheoremAnd contributors; G. Bhowmik, K. Halupczok, K. Matsumoto, Y. Suzuki and I. Z. Ruzsa for the mathematics."

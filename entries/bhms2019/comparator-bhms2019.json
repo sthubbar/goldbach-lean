@@ -1,0 +1,16 @@
+{
+  "challenge_module": "ChallengeBhms2019",
+  "solution_module": "SolutionBhms2019",
+  "theorem_names": [
+    "LeanLab.GoldbachAverage.Converse.zeros_in_strip_of_avgTheta"
+  ],
+  "definition_names": [
+    "LeanLab.GoldbachAverage.G",
+    "LeanLab.GoldbachAverage.Converse.AvgTheta"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
