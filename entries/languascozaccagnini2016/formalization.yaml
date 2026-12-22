@@ -89,7 +89,7 @@ automation:
         - "Claude Sonnet 5.6 (claude-sonnet-5-6), Anthropic"
       framework: "Claude Cowork, Claude Agent SDK"
       tool_setup: >-
-        Autonomous agents running Claude Opus 5.5 wrote the lab library between 2026-10-17 and
+        Autonomous agents running Claude Opus 5.5 wrote the lab library between 2026-10-16 and
         2026-10-20, running lake build and reading the paper. An agent running Claude Sonnet
         5.6 packaged the entry on 2026-12-22 and wrote the Challenge file and the lemma on the
         absolute convergence of the sum over zeros. Lean 4 v4.35.0-rc3, Mathlib v4.35.0-rc3.

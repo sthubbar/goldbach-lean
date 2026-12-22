@@ -50,7 +50,8 @@ sources:
       The files under LeanLab/PNTPort/StrongPNT other than Bridge.lean, Mellin and residue
       calculus, bounds for zeta, the zero-free region and the strong prime number theorem, are
       ported from this Apache-2.0 project, written by its contributors, with small fixes for
-      Mathlib v4.35.0-rc3 listed in PORTING.md; each file carries a notice.
+      Mathlib v4.35.0-rc3 listed in PORTING.md; each file carries a notice, except
+      Tactic/LinearCombinationPrime.lean, which only re-exports the Mathlib tactic.
     license: "Apache-2.0"
     author_endorsement: "not-contacted"
 

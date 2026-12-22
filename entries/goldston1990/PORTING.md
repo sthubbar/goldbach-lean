@@ -7,7 +7,8 @@ display 6 of Goldston 1990. AI agents, Claude by Anthropic, wrote it, except for
 
 `LeanLab/PNTPort/StrongPNT/`, other than `Bridge.lean`, is from PrimeNumberTheoremAnd commit
 c39a751132c88b6e8080b74c74023fd95b3d8be0, Apache-2.0, written by the PrimeNumberTheoremAnd project
-contributors. Each file carries a notice. These files are byte for byte the copies in
+contributors. Each file carries a notice, except Tactic/LinearCombinationPrime.lean, which only
+re-exports Mathlib.Tactic.LinearCombinationPrime. These files are byte for byte the copies in
 `entries/goldstonsuriajaya2021`, whose PORTING.md lists the changes made to them. `Bridge.lean` is
 lab-written.
 
