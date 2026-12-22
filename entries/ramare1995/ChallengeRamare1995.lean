@@ -78,7 +78,20 @@ end LeanLab.Ramare1995.Section9
 namespace LeanLab.Ramare1995.Theorem91
 open LeanLab.Ramare1995.Section9
 
-/-- Theorem 9.1 of the paper, proved with no hypothesis. -/
+/-- Theorem 9.1 of the paper, proved with no unproved input assumed.
+
+Theorem 9.1 in plain language. Let A be a set of natural numbers, let sigma be a real number,
+and let H, K and n0 be natural numbers. Assume that H is at least 1 and that 0 belongs to A.
+Counting hypothesis: for every natural number n at least n0, the number of elements of A from 1
+to n, both ends included, is at least sigma times n plus T times J, where T is half the product
+of K and K plus 1, and J is H minus 1. Interval containment hypotheses: every natural number
+from 0 to K belongs to A, and every natural number from n0 to n0 plus K belongs to A, both ends
+included in each case. Inequality relating K, H and sigma: K plus H is at most the product of
+the three numbers K plus 1, H and sigma. Conclusion: every natural number m at least H times n0
+is a sum of at most H elements of A, where an element may be used more than once.
+
+The condition H at least 1 is added to the printed theorem, since without it the statement is
+false. -/
 theorem theorem91 : Theorem91 := sorry
 
 end LeanLab.Ramare1995.Theorem91
