@@ -1,0 +1,27 @@
+module
+
+import FltRegular.CaseI.Statement
+import FltRegular.CaseII.AuxLemmas
+import FltRegular.CaseII.InductionStep
+import FltRegular.CaseII.Statement
+import FltRegular.FltRegular
+import FltRegular.MayAssume.Lemmas
+import FltRegular.NumberTheory.Cyclotomic.CaseI
+import FltRegular.NumberTheory.Cyclotomic.CyclRat
+import FltRegular.NumberTheory.Cyclotomic.MoreLemmas
+import FltRegular.NumberTheory.Cyclotomic.Rat
+import FltRegular.NumberTheory.Cyclotomic.UnitLemmas
+import FltRegular.NumberTheory.CyclotomicRing
+import FltRegular.NumberTheory.Hilbert92
+import FltRegular.NumberTheory.Hilbert94
+import FltRegular.NumberTheory.KummersLemma.Field
+import FltRegular.NumberTheory.KummersLemma.KummersLemma
+import FltRegular.NumberTheory.RegularPrimes
+import FltRegular.NumberTheory.SystemOfUnits
+import FltRegular.NumberTheory.Unramified
+
+/-!
+# Fermat's Last Theorem for regular primes
+
+This is the root import module for the `FltRegular` library.
+-/

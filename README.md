@@ -5,7 +5,7 @@ Goldbach conjecture. The conjecture is still open, and nothing here claims to pr
 The project formalizes published results about Goldbach's problem and its relatives,
 checks their proofs and constants, and records the gaps it finds.
 
-The new Lean code here was written by AI agents under Steve Hubbard's direction: mainly Claude
+The proof in `entries/fltregular` is not the project's own: it is an unchanged copy of the flt-regular formalization by Best, Birkbeck, Brasca, Rodriguez Boidi, Van de Velde, Yang and contributors, see NOTICE, and AI wrote only its wrapper. In the other entries, the new Lean code was written by AI agents under Steve Hubbard's direction: mainly Claude
 by Anthropic, with Codex by OpenAI, Gemini by Google and other lab prover agents on some entries;
 each entry's formalization.yaml and PORTING.md say which. Claude also did the port of the files under
 `entries/heathbrown1985/LeanLab/PNTPort/StrongPNT/`, whose code was written by the
@@ -75,6 +75,7 @@ Each entry is its own Lake project, the `project_path` of its Palomar submission
 | `entries/derz1997` | `ChallengeDERZ1997.lean` | `comparator-derz1997.json` | Deshouillers, Effinger, te Riele and Zinoviev 1997: under GRH every odd n ≥ 7 is a sum of three primes, assuming Zinoviev's theorem above 10^20, Schoenfeld's θ bound and even Goldbach to 10^13; the paper's intermediate lemma from Schoenfeld (6.1). |
 | `entries/ramare1995` | `ChallengeRamare1995.lean` | `comparator-ramare1995.json` | Ramaré 1995: every even N is a sum of at most 6 primes, assuming Theorem 2 of the paper, even Goldbach to 2·10^10 and Ramaré-Saouter 2003 Theorem 3; Theorem 9.1 unconditional. |
 | `entries/goldston1990` | `ChallengeGoldston1990.lean` | `comparator-goldston1990.json` | Goldston 1990, Linnik's theorem on Goldbach numbers in short intervals, the Theorem of display 6, with no hypothesis: for 1 ≤ K ≤ N / log³ N and all large N, the sum over abs n ≤ K of (K − abs n) R(N + n) differs from K² N by at most J(N, K) + C K N + ε K² N, where R counts representations as sums of two primes with weights log p log p' and J is the mean square of primes in short intervals; binary Goldbach is open; AI wrote the Lean code |
+| `entries/fltregular` | `ChallengeFltRegular.lean` | `comparator-fltregular.json` | Fermat's Last Theorem for odd regular primes; the proof is an unchanged copy of the flt-regular formalization by Best, Birkbeck, Brasca, Rodriguez Boidi, Van de Velde, Yang and contributors |
 
 Note on `entries/bordignonstarichkova2024grh`, PALOMAR-2026-10-28-000016 version 2: see its `NOTE-sieve-input.md` on the level of the sieve input.
 

@@ -1,0 +1,7 @@
+{
+  "challenge_module": "ChallengeFltRegular",
+  "solution_module": "SolutionFltRegular",
+  "theorem_names": ["flt_regular"],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

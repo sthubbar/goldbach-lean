@@ -1,0 +1,110 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Fermat's Last Theorem for regular primes"
+  description: >-
+    Let p be an odd regular prime, that is, an odd prime not dividing the class number of the
+    cyclotomic field Q(zeta_p). Then a^p + b^p = c^p has no solutions in nonzero natural numbers.
+    Both the case where p does not divide abc and the case where it does are covered; the second
+    uses Kummer's lemma on units. The proof is the flt-regular formalization by Best, Birkbeck,
+    Brasca, Rodriguez Boidi, Van de Velde, Yang and contributors to that repository, at commit
+    9f051cbeef5201c29c04e33b6061585c5521d2aa. Its library files are copied here unchanged. Only the
+    wrapper around them, the statement file, the comparator configuration and this metadata, was
+    prepared by the submitter.
+  authors:
+    - "Alex J. Best"
+    - "Christopher Birkbeck"
+    - "Riccardo Brasca"
+    - "Eric Rodriguez Boidi"
+    - "Ruben Van de Velde"
+    - "Andrew Yang"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Steve Hubbard"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11D41", "11R18", "11R29"]
+
+sources:
+  - title: "A complete formalization of Fermat's Last Theorem for regular primes in Lean"
+    authors:
+      - "Alex J. Best"
+      - "Christopher Birkbeck"
+      - "Riccardo Brasca"
+      - "Eric Rodriguez Boidi"
+      - "Ruben Van de Velde"
+      - "Andrew Yang"
+    id: "doi:10.46298/afm.14586"
+    type: "article"
+    location: "Annals of Formalized Mathematics 1 (2025) 103-132"
+    relationship: "formalizes"
+    note: >-
+      The published account of the copied proof, from the flt-regular repository,
+      https://github.com/leanprover-community/flt-regular, commit
+      9f051cbeef5201c29c04e33b6061585c5521d2aa. The upstream maintainer Riccardo Brasca wrote on
+      2026-12-22 that he is personally not interested in adding it to Palomar, but that the code
+      is Apache licensed so the submitter may do whatever he wants. This is not an endorsement of
+      this entry, and the other authors have not been contacted.
+    license: "CC-BY-4.0"
+    author_endorsement: "other"
+  - title: "General proof of Fermat's theorem for all prime exponents that are regular"
+    authors:
+      - "E. E. Kummer"
+    id: "Journal fuer die reine und angewandte Mathematik 40 (1850)"
+    type: "article"
+    location: "Allgemeiner Beweis des Fermatschen Satzes, cited as Kum50a in the 2025 article"
+    relationship: "background"
+    note: "Original source of the theorem."
+    license: "unknown"
+    author_endorsement: "n/a"
+
+related_formalizations:
+  - id: "https://github.com/leanprover-community/flt-regular"
+    relationship: "adapts"
+    note: >-
+      Commit 9f051cbeef5201c29c04e33b6061585c5521d2aa, Apache-2.0. The file FltRegular.lean and the
+      folder FltRegular are copied byte for byte; the root file unseen.lean and the scripts are not
+      part of the proof and are left out.
+
+status:
+  scope: >-
+    Formalized with no hypothesis beyond those of the theorem: flt_regular, Fermat's Last Theorem
+    for every odd regular prime exponent. The exponent 4, irregular primes and Kummer's criterion
+    by Bernoulli numbers are not part of this entry.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Sonnet 5.6 (claude-sonnet-5-6), Anthropic"]
+      framework: "Claude Agent SDK"
+      tool_setup: >-
+        This describes the wrapper only. An AI agent wrote the statement file, the solution import
+        file, the Lake configuration, the comparator configuration and this metadata, copied the
+        upstream files without change, built the project and ran Comparator. It did not write the
+        upstream proof.
+  notes: >-
+    AI use stated here concerns only the packaging. The mathematics and the Lean proof are the work
+    of the flt-regular authors and contributors.
+
+fidelity:
+  divergences: >-
+    The two definitions of a regular number and a regular prime are restated from upstream. The
+    conclusion is Mathlib's FermatLastTheoremFor p, which speaks of nonzero natural numbers; this is
+    equivalent to the statement for nonzero integers since p is odd. The predicate IsRegularPrime
+    does not itself require p to be prime; the theorem assumes primality separately.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    The statement file was compared with the upstream definitions and theorem by the packaging
+    agent, with no separate audit. Comparator and the Lean kernel accept the solution. The 2025
+    article was peer reviewed by its journal; that review was not of this entry.
+
+acknowledgements: "The flt-regular authors and contributors; Mathlib and the Lean FRO."

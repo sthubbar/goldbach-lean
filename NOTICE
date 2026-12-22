@@ -47,3 +47,9 @@ the script T row of Proposition 13, the Prop13 files, is by Avinash Bhojanapalli
 of that repository, and the first moment refinement of the cover lemma, the CoverFM files, is due
 to He Li, issue 1 of that repository. Each file carries a notice of its origin, and
 entries/goldbachshortc/PORTING.md lists the changes.
+
+The files entries/fltregular/FltRegular.lean and entries/fltregular/FltRegular/ are copied without
+change from leanprover-community/flt-regular, https://github.com/leanprover-community/flt-regular,
+commit 9f051cbeef5201c29c04e33b6061585c5521d2aa, by Alex J. Best, Christopher Birkbeck, Riccardo
+Brasca, Eric Rodriguez Boidi, Ruben Van de Velde, Andrew Yang and the other contributors to that
+repository, licensed under the Apache License, Version 2.0, the licence text in LICENSE.

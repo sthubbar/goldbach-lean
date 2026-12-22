@@ -1,0 +1,27 @@
+name = "fltregular"
+defaultTargets = ["FltRegular", "ChallengeFltRegular", "SolutionFltRegular"]
+
+# The same Lean options as the upstream lakefile.toml of flt-regular.
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+linter.mathlibStandardSet = true
+linter.flexible = true
+linter.style.header = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "5892f772b0d82c631454886bc42c13dd8810dbb5"
+
+[[lean_lib]]
+name = "FltRegular"
+globs = ["FltRegular"]
+
+[[lean_lib]]
+name = "ChallengeFltRegular"
+
+[[lean_lib]]
+name = "SolutionFltRegular"
