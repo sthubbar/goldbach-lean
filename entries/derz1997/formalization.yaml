@@ -1,0 +1,111 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+project:
+  name: "A complete Vinogradov 3-primes theorem under the Riemann hypothesis"
+  description: >-
+    Lean 4 proof of the reduction in Deshouillers, Effinger, te Riele and Zinoviev 1997: under
+    GRH every odd number greater than 5 is a sum of three primes, given three published results
+    as explicit hypotheses, never axioms: Zinoviev's theorem for odd numbers above 10^20 under
+    GRH, Schoenfeld's 1976 bound for theta under GRH, and binary Goldbach up to 10^13. The
+    paper's intermediate lemma, a prime p with 4 <= n - p <= 1.615·10^12 for 6 <= n <= 10^20,
+    is proved from Schoenfeld's equation (6.1). AI wrote the Lean code.
+  authors: ["Steve Hubbard"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Steve Hubbard"]
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11P32", "11M26"]
+sources:
+  - title: "A complete Vinogradov 3-primes theorem under the Riemann hypothesis"
+    authors: ["J.-M. Deshouillers", "G. Effinger", "H. te Riele", "D. Zinoviev"]
+    id: "Electron. Res. Announc. Amer. Math. Soc. 3 (1997) 99-104"
+    type: "article"
+    location: "main Theorem and the Lemma of Section 3"
+    relationship: "formalizes"
+    note: "The assembly and the lemma are formalized. The authors have not been contacted."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "On Vinogradov's constant in Goldbach's ternary problem"
+    authors: ["Dmitrii Zinoviev"]
+    id: "J. Number Theory 65 (1997) 334-358"
+    type: "article"
+    location: "the theorem for odd N above 10^20 under GRH, as quoted in the source paper"
+    relationship: "other"
+    note: "Assumed as a hypothesis, not formalized here."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Sharper bounds for the Chebyshev functions θ(x) and ψ(x). II"
+    authors: ["Lowell Schoenfeld"]
+    id: "Math. Comp. 30 (1976) 337-360"
+    type: "article"
+    location: "equation (6.1) and the log² bound for x >= 599"
+    relationship: "other"
+    note: "Assumed as hypotheses, not formalized here."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+related_formalizations:
+  - id: "https://github.com/LeanPool/lean-pool/blob/main/LeanPool/TernaryGoldbachCompletion.lean"
+    relationship: "prior formalization of the unconditional conclusion"
+    note: >-
+      Elliot Glazer's completion of the ternary Goldbach theorem proves every odd number greater
+      than 5 is a sum of three primes with no hypothesis, which is stronger than the conclusion
+      here. No code is taken from it. This entry formalizes the 1997 conditional argument.
+  - id: "https://github.com/gersh/ternary-goldbach-lean"
+    relationship: "independent formalization of the unconditional conclusion"
+    note: "A Lean 4 formalization of the ternary Goldbach theorem. No code is taken from it."
+  - id: "https://github.com/leanprover-community/mathlib4/tree/v4.35.0-rc3"
+    relationship: "library used"
+    note: "Dirichlet characters, L-functions and the Chebyshev function are Mathlib's."
+status:
+  scope: >-
+    The main theorem conditional on three published results, and the intermediate lemma
+    conditional on Schoenfeld (6.1). The computation and the asymptotic theorem are not
+    formalized. Binary Goldbach is open and is not claimed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.5, claude-opus-5-5, Anthropic", "Claude Sonnet 5.6, claude-sonnet-5-6, Anthropic"]
+      framework: "Claude Cowork, Claude Agent SDK"
+      tool_setup: "Autonomous agents (Claude Opus 5.5) wrote the Lean code and ran lake build; a Claude Sonnet 5.6 agent packaged the entry and ran the Lean kernel and the Comparator. No native_decide."
+      cost:
+        wall_time: "agent runs from 2026-10-16, total not recorded"
+        spend_usd: "subscription-based"
+        hardware: "API-only, cloud sandbox and a desktop workstation"
+      prompting_notes: "Standing research brief to formalize published Goldbach papers and record every cited input."
+  spend_usd: "subscription-based"
+  notes: "Steve Hubbard directed the project; AI agents wrote the code. No human expert has reviewed it."
+fidelity:
+  divergences: >-
+    Conditional on three published results. The main theorem takes Schoenfeld's log² bound,
+    which gives the gap 1.69·10^12 and not the printed 1.615·10^12; this is still below 10^13.
+    The printed constant is proved in the lemma from (6.1). The paper uses (6.1) at n - h
+    without saying why n - h is above the threshold; Bertrand's postulate supplies it. The
+    paper's even range to 10^13 includes its own computation; the later verification to 4·10^18
+    by Oliveira e Silva, Herzog and Pardi implies it. Ternary Goldbach is now unconditional by
+    Helfgott 2013.
+    The lemma takes (6.1), which Schoenfeld proves under the Riemann hypothesis, as its only
+    hypothesis, so GRH does not appear in its Lean statement. The log² bound is assumed from
+    x >= 599, where the source prints x > 599.
+review:
+  status: "self-assessed"
+  reviewers: ["Claude Sonnet 5.6, Anthropic, an AI statement auditor, not a human"]
+  notes: >-
+    An AI agent that did not write the statements or the proofs compared the Challenge
+    definitions and both theorem statements, and this file, with the text of the 1997 paper
+    (main theorem, the Zinoviev theorem, the Section 3 lemma, the computation theorem) and with
+    Theorem 10 of Schoenfeld 1976. The same agent packaged the files. No human expert reviewed it.
+alignment:
+  namespace: "LeanLab"
+  statements:
+    - source: "DERZ 1997, main theorem, conditional"
+      lean: "LeanLab.DERZ1997.derz_main_of_cor1"
+      module: "ChallengeDERZ1997"
+      status: "proved"
+    - source: "DERZ 1997, Section 3 lemma, conditional on Schoenfeld (6.1)"
+      lean: "LeanLab.DERZ1997.derz_lemma_of_schoenfeld61"
+      module: "ChallengeDERZ1997"
+      status: "proved"
+acknowledgements: "Mathlib and the Lean FRO; the authors of the source paper."

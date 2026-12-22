@@ -1,0 +1,18 @@
+{
+  "challenge_module": "ChallengeDERZ1997",
+  "solution_module": "SolutionDERZ1997",
+  "theorem_names": [
+    "LeanLab.DERZ1997.derz_main_of_cor1",
+    "LeanLab.DERZ1997.derz_lemma_of_schoenfeld61"
+  ],
+  "definition_names": [
+    "LeanLab.IsGoldbachSum",
+    "LeanLab.IsTernarySum",
+    "LeanLab.EvenGoldbachUpTo",
+    "LeanLab.TernaryGoldbach",
+    "LeanLab.DERZ1997.GRH",
+    "LeanLab.DERZ1997.Schoenfeld61",
+    "LeanLab.DERZ1997.SchoenfeldCor1"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
