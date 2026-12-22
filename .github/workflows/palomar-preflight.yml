@@ -11,18 +11,22 @@ on:
         description: "Comparator config, relative to the project"
         required: true
         default: "comparator-heathbrown1985.json"
+      authorization_relationship:
+        description: "Submitter relationship to the formalization"
+        required: false
+        default: "I am a responsible author or maintainer"
 
 permissions:
   contents: read
 
 jobs:
   palomar-preflight:
-    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@d4e41c1d5b0d114c4859e6e5831dc6d3ad1d0d44
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@44e9b92236abf993fa0e97c7d01046bd661a8d61
     with:
       repository: ${{ github.repository }}
       commit: ${{ github.sha }}
-      pipeline_commit: d4e41c1d5b0d114c4859e6e5831dc6d3ad1d0d44
-      request_id: preflight002
+      pipeline_commit: 44e9b92236abf993fa0e97c7d01046bd661a8d61
+      request_id: preflight003
       mode: full
       execution_profile: palomar-standard-v1
-      options: '{"project_path":"${{ inputs.project_path }}","comparator_config_path":"${{ inputs.comparator_config_path }}","authorization_relationship":"I am a responsible author or maintainer"}'
+      options: '{"project_path":"${{ inputs.project_path }}","comparator_config_path":"${{ inputs.comparator_config_path }}","authorization_relationship":"${{ inputs.authorization_relationship }}"}'
