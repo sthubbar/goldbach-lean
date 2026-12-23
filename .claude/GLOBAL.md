@@ -4,7 +4,7 @@
 
 ## Load check
 
-Version: GLOBAL-2026-12-22b. If Steve types "global check", reply with exactly one line: "GLOBAL.md loaded, version GLOBAL-2026-12-22b" if you read this file this session, else "GLOBAL.md NOT loaded". Never claim it unread.
+Version: GLOBAL-2026-12-23. If Steve types "global check", reply with exactly one line: "GLOBAL.md loaded, version GLOBAL-2026-12-23" if you read this file this session, else "GLOBAL.md NOT loaded". Never claim it unread.
 
 ## Where the rules live
 
@@ -47,7 +47,7 @@ Work autonomously, Steve live 2026-11-14. Once you see the fix, do it, record th
 
 ## Model choice
 
-**ONE MODEL SOURCE, Steve live 2026-12-07.** Pick every model and effort from Lean Lab `research/model-tiers/PICKS.md`; cite it, never copy its numbers.
+**ONE MODEL SOURCE, Steve live 2026-12-07.** Pick every model and effort from Lean Lab `research/model-tiers/PICKS.md`; cite it, never copy its numbers. Decide the demand of the work, HIGH, MID, LOW or WEAK, take the row of the platform it runs on, then that column. A struck model is out. A Claude scheduled task runs at medium and has its own row; a Claude subagent takes the Claude row, with model and effort both named. An older line naming another model loses to PICKS.md.
 
 ## File naming, dated versions
 
