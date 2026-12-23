@@ -39,14 +39,14 @@ sources:
     id: "doi:10.46298/afm.14586"
     type: "article"
     location: "Annals of Formalized Mathematics 1 (2025) 103-132"
-    relationship: "formalizes"
+    relationship: "adapts"
     note: >-
-      The published account of the copied proof, from the flt-regular repository,
+      The published account of the existing Lean proof reused here, from the flt-regular repository,
       https://github.com/leanprover-community/flt-regular, commit
-      9f051cbeef5201c29c04e33b6061585c5521d2aa. The upstream maintainer Riccardo Brasca wrote on
-      2026-12-22 that he is personally not interested in adding it to Palomar, but that the code
-      is Apache licensed so the submitter may do whatever he wants. This is not an endorsement of
-      this entry, and the other authors have not been contacted.
+      9f051cbeef5201c29c04e33b6061585c5521d2aa. Riccardo Brasca, a maintainer of flt-regular, was
+      asked by email on 2026-12-22 whether we may submit it to Palomar, crediting its authors, and
+      approved. He has not reviewed or endorsed this entry. The other authors have not been
+      contacted.
     license: "CC-BY-4.0"
     author_endorsement: "other"
   - title: "Allgemeiner Beweis des Fermatschen Satzes, daß die Gleichung x^λ + y^λ = z^λ durch ganze Zahlen unlösbar ist, für alle diejenigen Potenz-Exponenten λ, welche ungerade Primzahlen sind und in den Zählern der ersten ½(λ−3) Bernoullischen Zahlen als Factoren nicht vorkommen"
@@ -55,8 +55,10 @@ sources:
     id: "doi:10.1515/crll.1850.40.130"
     type: "article"
     location: "Journal für die reine und angewandte Mathematik 40 (1850) 130-138"
-    relationship: "background"
-    note: "Original source of the theorem."
+    relationship: "formalizes"
+    note: >-
+      The mathematical result being formalized, in its original publication. The Lean proof of it
+      is the existing one described in the 2025 article.
     license: "unknown"
     author_endorsement: "n/a"
 
@@ -101,10 +103,11 @@ fidelity:
 review:
   status: "self-assessed"
   reviewers:
-    - "none"
+    - "Claude Sonnet 5.6 subagent, automated reviewer; scope: statement and sources compared with upstream flt-regular"
   notes: >-
     The statement file was compared with the upstream definitions and theorem by the packaging
-    agent. A separate AI audit on 2026-12-22 compared the statement and sources with upstream.
+    agent. A separate AI audit on 2026-12-22, by a Claude Sonnet 5.6 subagent, compared the
+    statement and sources with upstream. No human expert has reviewed this entry.
     Comparator and the Lean kernel accept the solution. The 2025 article was peer reviewed by its
     journal; that review was not of this entry.
 
