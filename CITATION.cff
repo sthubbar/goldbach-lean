@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+title: "goldbach-lean"
+message: >-
+  If you reuse this code, cite it with the entry, commit and Palomar id given in THEOREMS.md,
+  cite the paper formalized, and keep LICENSE and NOTICE.
+type: software
+authors:
+  - given-names: "Steve"
+    family-names: "Hubbard"
+    orcid: "https://orcid.org/0009-0004-6700-3289"
+repository-code: "https://github.com/sthubbar/goldbach-lean"
+url: "https://github.com/sthubbar/goldbach-lean"
+license: Apache-2.0
+commit: "359208f9f35697b6569cebd725b2141319261c36"
+date-released: "2026-12-24"
+abstract: >-
+  Lean 4 formalizations of published results about Goldbach's problem and its relatives. The
+  binary Goldbach conjecture is open and nothing here proves it. Some entries reuse or copy
+  other authors' code; see NOTICE, and cite entries/fltregular to the flt-regular authors.

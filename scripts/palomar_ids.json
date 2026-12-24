@@ -1,0 +1,247 @@
+{
+ "fetched": "2026-12-24",
+ "index_commit": "359208f9f35697b6569cebd725b2141319261c36",
+ "registrations": [
+  {
+   "comparator_config_path": "entries/akeno2026/comparator-akeno2026.json",
+   "id": "PALOMAR-2026-12-18-000038",
+   "project_path": "entries/akeno2026"
+  },
+  {
+   "comparator_config_path": "entries/alsetrishao2024/comparator-alsetrishao2024.json",
+   "id": "PALOMAR-2026-10-27-000008",
+   "project_path": "entries/alsetrishao2024"
+  },
+  {
+   "comparator_config_path": "entries/bhms2019/comparator-bhms2019.json",
+   "id": "PALOMAR-2026-12-23-000132",
+   "project_path": "entries/bhms2019"
+  },
+  {
+   "comparator_config_path": "entries/bhowmikgrimmelt2026/comparator-bhowmikgrimmelt2026.json",
+   "id": "PALOMAR-2026-11-23-000011",
+   "project_path": "entries/bhowmikgrimmelt2026"
+  },
+  {
+   "comparator_config_path": "entries/bombierivinogradov1965/comparator-bombierivinogradov1965.json",
+   "id": "PALOMAR-2026-10-22-000026",
+   "project_path": "entries/bombierivinogradov1965"
+  },
+  {
+   "comparator_config_path": "entries/bordignonstarichkova2024grh/comparator-bordignonstarichkova2024grh.json",
+   "id": "PALOMAR-2026-10-28-000016",
+   "project_path": "entries/bordignonstarichkova2024grh"
+  },
+  {
+   "comparator_config_path": "entries/brudernperelli1998thm1/comparator-brudernperelli1998thm1.json",
+   "id": "PALOMAR-2026-12-21-000055",
+   "project_path": "entries/brudernperelli1998thm1"
+  },
+  {
+   "comparator_config_path": "entries/brudernperelli1998thm2/comparator-brudernperelli1998thm2.json",
+   "id": "PALOMAR-2026-11-19-000032",
+   "project_path": "entries/brudernperelli1998thm2"
+  },
+  {
+   "comparator_config_path": "entries/brun1919/comparator-brun1919.json",
+   "id": "PALOMAR-2026-10-22-000003",
+   "project_path": "entries/brun1919"
+  },
+  {
+   "comparator_config_path": "entries/chebyshev1852/comparator-chebyshev1852.json",
+   "id": "PALOMAR-2026-11-01-000029",
+   "project_path": "entries/chebyshev1852"
+  },
+  {
+   "comparator_config_path": "entries/dudek2014/comparator-dudek2014.json",
+   "id": "PALOMAR-2026-11-01-000028",
+   "project_path": "entries/dudek2014"
+  },
+  {
+   "comparator_config_path": "entries/dudek2017/comparator-dudek2017.json",
+   "id": "PALOMAR-2026-10-29-000035",
+   "project_path": "entries/dudek2017"
+  },
+  {
+   "comparator_config_path": "entries/estermann1938/comparator-estermann1938.json",
+   "id": "PALOMAR-2026-11-16-000013",
+   "project_path": "entries/estermann1938"
+  },
+  {
+   "comparator_config_path": "entries/fltregular/comparator-fltregular.json",
+   "id": "PALOMAR-2026-12-24-000040",
+   "project_path": "entries/fltregular"
+  },
+  {
+   "comparator_config_path": "entries/gallagher1975/comparator-gallagher1975.json",
+   "id": "PALOMAR-2026-11-15-000003",
+   "project_path": "entries/gallagher1975"
+  },
+  {
+   "comparator_config_path": "entries/goldbach219/comparator-goldbach219.json",
+   "id": "PALOMAR-2026-12-14-000058",
+   "project_path": "entries/goldbach219"
+  },
+  {
+   "comparator_config_path": "entries/goldbachintervalsrh445/comparator-goldbachintervalsrh445.json",
+   "id": "PALOMAR-2026-10-28-000002",
+   "project_path": "entries/goldbachintervalsrh445"
+  },
+  {
+   "comparator_config_path": "entries/goldbachshort1075/comparator-goldbachshort1075.json",
+   "id": "PALOMAR-2026-11-03-000025",
+   "project_path": "entries/goldbachshort1075"
+  },
+  {
+   "comparator_config_path": "entries/goldbachshortc/comparator-goldbachshortc.json",
+   "id": "PALOMAR-2026-12-14-000064",
+   "project_path": "entries/goldbachshortc"
+  },
+  {
+   "comparator_config_path": "entries/goldston1990/comparator-goldston1990.json",
+   "id": "PALOMAR-2026-12-23-000062",
+   "project_path": "entries/goldston1990"
+  },
+  {
+   "comparator_config_path": "entries/goldstonsuriajaya2021/comparator-goldstonsuriajaya2021.json",
+   "id": "PALOMAR-2026-10-22-000032",
+   "project_path": "entries/goldstonsuriajaya2021"
+  },
+  {
+   "comparator_config_path": "entries/goldstonyang2016/comparator-goldstonyang2016.json",
+   "id": "PALOMAR-2026-10-22-000023",
+   "project_path": "entries/goldstonyang2016"
+  },
+  {
+   "comparator_config_path": "entries/granville2007/comparator-granville2007.json",
+   "id": "PALOMAR-2026-10-21-000011",
+   "project_path": "entries/granville2007"
+  },
+  {
+   "comparator_config_path": "entries/halupczok2012/comparator-halupczok2012.json",
+   "id": "PALOMAR-2026-10-28-000026",
+   "project_path": "entries/halupczok2012"
+  },
+  {
+   "comparator_config_path": "entries/hardylittlewood1923/comparator-hardylittlewood1923.json",
+   "id": "PALOMAR-2026-10-22-000022",
+   "project_path": "entries/hardylittlewood1923"
+  },
+  {
+   "comparator_config_path": "entries/heathbrown1985/comparator-heathbrown1985.json",
+   "id": "PALOMAR-2026-10-21-000005",
+   "project_path": "entries/heathbrown1985"
+  },
+  {
+   "comparator_config_path": "entries/helfgott62/comparator-helfgott62.json",
+   "id": "PALOMAR-2026-11-03-000029",
+   "project_path": "entries/helfgott62"
+  },
+  {
+   "comparator_config_path": "entries/helfgottmajor/comparator-helfgottmajor.json",
+   "id": "PALOMAR-2026-12-15-000064",
+   "project_path": "entries/helfgottmajor"
+  },
+  {
+   "comparator_config_path": "entries/helfgottplatt2013/comparator-helfgottplatt2013.json",
+   "id": "PALOMAR-2026-11-16-000012",
+   "project_path": "entries/helfgottplatt2013"
+  },
+  {
+   "comparator_config_path": "entries/kadirilumley2014/comparator-kadirilumley2014.json",
+   "id": "PALOMAR-2026-11-23-000007",
+   "project_path": "entries/kadirilumley2014"
+  },
+  {
+   "comparator_config_path": "entries/kaniecki1995/comparator-kaniecki1995.json",
+   "id": "PALOMAR-2026-11-16-000008",
+   "project_path": "entries/kaniecki1995"
+  },
+  {
+   "comparator_config_path": "entries/kumchevliu2007thm1/comparator-kumchevliu2007thm1.json",
+   "id": "PALOMAR-2026-11-19-000015",
+   "project_path": "entries/kumchevliu2007thm1"
+  },
+  {
+   "comparator_config_path": "entries/languascopintzzaccagnini2007/comparator-languascopintzzaccagnini2007.json",
+   "id": "PALOMAR-2026-11-23-000024",
+   "project_path": "entries/languascopintzzaccagnini2007"
+  },
+  {
+   "comparator_config_path": "entries/languascozaccagnini2012/comparator-languascozaccagnini2012.json",
+   "id": "PALOMAR-2026-10-22-000025",
+   "project_path": "entries/languascozaccagnini2012"
+  },
+  {
+   "comparator_config_path": "entries/languascozaccagnini2016/comparator-languascozaccagnini2016.json",
+   "id": "PALOMAR-2026-12-23-000063",
+   "project_path": "entries/languascozaccagnini2016"
+  },
+  {
+   "comparator_config_path": "entries/linnik1951/comparator-linnik1951.json",
+   "id": "PALOMAR-2026-11-23-000006",
+   "project_path": "entries/linnik1951"
+  },
+  {
+   "comparator_config_path": "entries/mann1942/comparator-mann1942.json",
+   "id": "PALOMAR-2026-10-22-000024",
+   "project_path": "entries/mann1942"
+  },
+  {
+   "comparator_config_path": "entries/pintz2018/comparator-pintz2018.json",
+   "id": "PALOMAR-2026-11-16-000024",
+   "project_path": "entries/pintz2018"
+  },
+  {
+   "comparator_config_path": "entries/pomerance2011/comparator-pomerance2011.json",
+   "id": "PALOMAR-2026-12-16-000010",
+   "project_path": "entries/pomerance2011"
+  },
+  {
+   "comparator_config_path": "entries/ramare1995/comparator-ramare1995.json",
+   "id": "PALOMAR-2026-12-22-000162",
+   "project_path": "entries/ramare1995"
+  },
+  {
+   "comparator_config_path": "entries/renyi1948/comparator-renyi1948.json",
+   "id": "PALOMAR-2026-10-22-000028",
+   "project_path": "entries/renyi1948"
+  },
+  {
+   "comparator_config_path": "entries/romanov1934/comparator-romanov1934.json",
+   "id": "PALOMAR-2026-10-22-000002",
+   "project_path": "entries/romanov1934"
+  },
+  {
+   "comparator_config_path": "entries/saouter1998/comparator-saouter1998.json",
+   "id": "PALOMAR-2026-11-02-000012",
+   "project_path": "entries/saouter1998"
+  },
+  {
+   "comparator_config_path": "entries/schnirelmann1933/comparator-schnirelmann1933.json",
+   "id": "PALOMAR-2026-10-22-000005",
+   "project_path": "entries/schnirelmann1933"
+  },
+  {
+   "comparator_config_path": "entries/song2020/comparator-song2020.json",
+   "id": "PALOMAR-2026-11-23-000004",
+   "project_path": "entries/song2020"
+  },
+  {
+   "comparator_config_path": "entries/togashiuchiyama1964/comparator-togashiuchiyama1964.json",
+   "id": "PALOMAR-2026-12-18-000104",
+   "project_path": "entries/togashiuchiyama1964"
+  },
+  {
+   "comparator_config_path": "entries/tolev2009/comparator-tolev2009.json",
+   "id": "PALOMAR-2026-11-16-000007",
+   "project_path": "entries/tolev2009"
+  },
+  {
+   "comparator_config_path": "entries/wu2008/comparator-wu2008.json",
+   "id": "PALOMAR-2026-10-21-000002",
+   "project_path": "entries/wu2008"
+  }
+ ],
+ "source": "https://data.palomar-registry.org/repositories/sthubbar/goldbach-lean.json"
+}

@@ -1,0 +1,320 @@
+# Hand-written lines for scripts/make_index.py, written from the Challenge*.lean files.
+# @entry, then:  theorem :: plain statement :: hypotheses that are not mere ranges, or - for none
+# ! line: a warning printed in the entry's block.
+
+@wu2008
+wu_admissible :: Wu's parameters `k1 = 100/1327`, `k2 = 100/824` satisfy the lemma's admissibility inequalities. :: -
+lemma22_sum :: Wu's Lemma 2.2: the weighted combination of the sifted counts `Y1` to `Y11` is at most four times the count of `a` in `A` with `Ω a ≤ 2`, plus a non-squarefree error, for a set `A` of integers below `N` coprime to `N`. :: -
+lemma22_wuA :: Lemma 2.2 for the set of `N - p`, with the error bounded by `4 N / (N^k1 - 1)`. :: -
+li_admissible :: Li's parameters `100/1149` and `100/618` are admissible. :: -
+lemma31_repaired :: Li 2024 Lemma 3.1, repaired: the same inequality at Li's parameters. :: -
+
+@heathbrown1985
+siegelWalfisz :: Siegel-Walfisz: `psi x k l` equals `x / φ(k)` up to `K x exp(-c sqrt(log x))`, uniformly for `k ≤ (log x)^A`; constants ineffective. :: -
+heathBrown_theorem1 :: Heath-Brown's Theorem 1: the sum over `2x < m ≤ 3x` of the error in the weighted binary Goldbach count, restricted to `p ≤ x`, is `O(x^2 (log x)^(-C))` for every `C`. :: -
+heathBrown_corollary1 :: The number of even integers up to `x` that are not a sum of two primes is `O(x (log x)^(-C))` for every `C`. :: -
+goldbach_logPowerSaving :: The exceptional set `E(X)` of even numbers that are not sums of two primes is `O(X / (log X)^A)` for every `A`. This is not binary Goldbach. :: -
+vinogradov_three_primes :: Vinogradov: every sufficiently large odd number is a sum of three primes; the threshold is not explicit. :: -
+three_primes_in_ap :: There are infinitely many three-term arithmetic progressions of primes. :: -
+goldbach_densityZero :: `E(X) / X` tends to 0: almost all even numbers are sums of two primes. :: -
+
+@granville2007
+avgRH_of_RH :: Conditional: under RH the sum of `G n` up to `N` is `N^2/2 + O(N^(3/2+ε))`. :: `RiemannHypothesis`
+rh_of_avgRH :: Conditional: if that average estimate holds for every `ε > 0`, then RH holds. :: `AvgRH`, the average estimate
+granville_equiv_proved :: RH is equivalent to that average Goldbach estimate, an equivalent form of Granville's statement. :: -
+
+@bhms2019
+zeros_in_strip_of_avgTheta :: Conditional: if the Goldbach average has error `O(N^(1+θ+ε))`, every zero of zeta with positive real part lies in `1-θ ≤ Re ρ ≤ θ`, for `1/2 ≤ θ < 1`. :: `AvgTheta θ`, the average estimate
+
+@romanov1934
+romanov :: Romanov: a positive proportion of integers have the form `p + 2^k`. :: -
+romanov_pos :: The same with `k ≥ 1`, for all large `x`. :: -
+erdos_odd_not_sum :: Erdős: no number `119477317 + 346729110 t` is of the form `p + 2^k`, and each is odd. :: -
+erdos_density :: The odd numbers not of the form `p + 2^k` have lower density at least `1/(2·346729110)`. :: -
+romanov_erdos :: Both sets, the representable and the odd non-representable numbers, have positive lower density. :: -
+
+@mann1942
+mann_sum :: Mann's theorem for `h+1` sets: the Schnirelmann density of the sumset is at least the minimum of 1 and the sum of the densities. :: -
+mann :: Mann: `σ(A+B) ≥ min(1, σA + σB)` when `A` and `B` contain 0. :: -
+
+@brun1919
+twinUpper :: The number of twin primes below `N` is at most `C N / log^2 N`. :: -
+brun :: Brun: the sum of reciprocals of the twin primes converges. :: -
+brun_constant_converges :: The same convergence in a second formulation of the series. :: -
+brun_gap :: For every even `h ≠ 0`, the sum of `1/p` over primes `p` with `p+h` prime converges. :: -
+gapUpper_uniform :: Uniform in `h`: the count of prime pairs with gap `h` below `N` is at most `C₀ · singProd h · N / log^2 N` with an explicit `C₀`. :: -
+sum_gapCount_le :: The prime pair counts summed over even gaps up to `H` are at most `9 C₀ H N / log^2 N`. :: -
+
+@schnirelmann1933
+S4_schnirelmann_pos :: The set of Goldbach numbers together with 0 and 1 has positive Schnirelmann density. :: -
+schnirelmann_bounded_primes :: Schnirelmann: there is `H` such that every `n ≥ 2` is a sum of at most `H` primes. :: -
+schnirelmann_bounded_primes_H₆ :: Explicit form: every `n ≥ 2` is a sum of at most `H₆ = 30772` primes. :: -
+
+@bombierivinogradov1965
+bombieriVinogradovMax :: Bombieri-Vinogradov for `ψ` with the maximum over `y ≤ x` and over reduced residues, moduli up to `sqrt x / (log x)^B`. :: -
+bombieriVinogradovMax_at_x :: The special case of residue 1 at `y = x`. :: -
+bvTheta :: Bombieri-Vinogradov for `θ`, with the same maxima. :: -
+bvPi :: Bombieri-Vinogradov for the prime count `π`, against a logarithmic sum divided by `φ(q)`. :: -
+bvPiPi :: Bombieri-Vinogradov for `π`, against `π(y) / φ(q)`. :: -
+
+@renyi1948
+renyi8_fixedK_count :: Every large even `N` has at least `e^(-36) N / (2 log^2 N)` primes `p < N` with `N - p` having at most 8 prime factors with multiplicity. :: -
+renyi8_fixedK :: Every large even `N` is `p + m` with `p` prime and `Ω(m) ≤ 8`; threshold not explicit. :: -
+renyi_fixedK :: The weaker statement with `Ω(m) ≤ 13000`. :: -
+renyi_fixedK_count :: A count of at least `1000 e^(-36) N / log^2 N` such representations with `Ω ≤ 13000`. :: -
+twin_renyi_count :: Infinitely often `Ω(p+2) ≤ 13000`, with a lower bound for the count; derived by the lab, not a result of Rényi 1948. :: -
+renyi8_isAtMostAlmostPrime :: The `Ω ≤ 8` theorem stated with `Nat.IsAtMostAlmostPrime`. :: -
+
+@hardylittlewood1923
+theoremB3 :: Weighted count for three primes, odd `n`: `ν₃(n)` is asymptotic to the singular series main term of size `n^2`. :: -
+theoremB4 :: Weighted count for four primes, even `n`: asymptotic of size `n^3`. :: -
+theoremB :: Weighted count for every `r ≥ 3` primes, `n` of the parity of `r`: asymptotic with the singular series. :: -
+theoremB_unlike :: For `n` of the other parity the weighted count is `o(n^(r-1))`. :: -
+theoremC :: `N_r(n) (log n)^r` is asymptotic to `ν_r(n)` for `r ≥ 3`. :: -
+theoremD :: Asymptotic formula for the number of representations of an odd `n` as three odd primes, with `C₃`. :: -
+theoremD_ternary :: Every large odd `n` is a sum of three odd primes. :: -
+theoremE :: Asymptotic formula for four odd primes and even `n`, with `C₄`. :: -
+theoremE_four :: Every large even `n` is a sum of four odd primes. :: -
+theoremE_assigned :: For a fixed odd prime `q`, every large even `n` is `q` plus three odd primes. :: -
+theoremF :: Conditional: if the two-prime count has an asymptotic with constant `A` on even `n` and is `o(n / log^2 n)` on odd `n`, then `A = 2 C₂`. :: `hyp421 A` and `hyp422`, the eq. 4.21 and 4.22 assumptions, neither proved
+printed_423_false :: `2 C₂ ≠ C₂`, the inequality behind the correction of the printed eq. 4.23. :: -
+printedA_form_all_U1503_closed :: Conditional: Theorem A, eq. 3.113 form, the error in the `r`-prime weighted count is `O(n^(r-1+Θ-3/4) log^B n)`. :: `NoZerosRight Θ`: no Dirichlet L-function has a zero with real part above `Θ`, where `47/64 ≤ Θ < 3/4`
+hyps_satisfiable :: Numbers `r` and `Θ` satisfying the range conditions exist; it does not show the zero hypothesis. :: -
+noZerosRight_of_GRH :: Conditional: GRH implies the zero hypothesis for every `Θ ≥ 1/2`. :: `GRH`
+printedA_form_all_of_GRH :: Conditional: the Theorem A form under GRH. :: `GRH`
+singR_pos :: The singular series is positive when `n` has the parity of `r`. :: -
+singR_summable :: The singular series converges. :: -
+
+@goldstonyang2016
+gy_zeroSum_summable :: The sum over zeta zeros in the Cesàro formula converges. :: -
+gy_theorem2_proved :: Conditional: under RH, the Cesàro weighted Goldbach sum is `N^2/6 - 2 Σ_ρ N^(ρ+1)/(ρ(ρ+1)(ρ+2)) + O(N)`. :: `RiemannHypothesis`
+
+@languascozaccagnini2012
+lz_theorem1_proved :: Conditional: under RH the Goldbach sum is `N^2/2 - 2 Z1(N) + O(N log^3 N)`. :: `RiemannHypothesis`
+bsp_upper_proved :: Conditional: the Bhowmik and Schlage-Puchta error `O(N log^5 N)`. :: `RiemannHypothesis`
+fujii_proved :: Conditional: Fujii's error `O((N log N)^(4/3))`. :: `RiemannHypothesis`
+lz_zeroSum_summable :: The zero sum converges. :: -
+
+@languascozaccagnini2016
+lz_cesaro_zeroSum_summable :: The short-interval zero sum converges. :: -
+theorem1P_proved :: Conditional: under RH, the Cesàro average of Goldbach representations over `[N-H, N+H]` is `H N` minus a zero sum, with an explicit error shape. :: `RiemannHypothesis`
+theorem2a_proved :: Conditional: under RH, the bound of Theorem 2 for partial weighted sums with `|y| < H`. :: `RiemannHypothesis`
+theorem2bP_proved :: Conditional: under RH, the sharper bound at `y = H`. :: `RiemannHypothesis`
+
+@goldstonsuriajaya2021
+gs_theorem1_full :: Exact identity for the sum of `G n` up to `N`: main term, zero sum, linear and constant terms, a trivial-zero series and an error integral. :: -
+gs_theorem1_full_real :: The same identity in the reals. :: -
+EGS_indep_r :: The error integral does not depend on the radius `r`. :: -
+EGS_im_eq_zero :: The error integral is real. :: -
+logDeriv_zeta_neg_one_im :: `ζ'/ζ` at `-1` is real. :: -
+Z1_im_eq_zero :: The zero sum is real. :: -
+zeroSum_summable :: The zero sum converges absolutely. :: -
+trivSum_bounds :: The trivial-zero series lies between 0 and `π^2/3`. :: -
+gs_theorem1_of_full :: The form of eq. 13: `N^2/2 - 2 Z1(N) + E(N) + O(N)`. :: -
+gs_theorem1_full_at_two :: The identity evaluated at `N = 2`, a sanity instance. :: -
+
+@dudek2017
+ap12Lower_of_bmor :: Conditional: the cited prime counts in progressions give more than `0.21 x / log x` primes in each reduced class mod 12 for `x ≥ 10^9`. :: `BMORCor16`, Corollary 1.6 of Bennett, Martin, O'Bryant and Rechnitzer as restated in the Challenge file
+dudek_even_split :: Every even `N ≥ 4` is a prime plus a squarefree number. :: -
+dudek_all_ap12 :: Conditional: every `N > 2` is a prime plus a squarefree number. :: `AP12Lower 0.21`
+ap12LowerFrom_013_1e9 :: More than `0.13 x / log x` primes up to `x` in each reduced class mod 12, for `x ≥ 10^9`. :: -
+dudek_2017 :: Dudek's Theorem 1: every integer `N ≥ 3` is a prime plus a squarefree number. :: -
+
+@alsetrishao2024
+alsetriShao_1_2 :: If the relative lower density of a set `A` of primes is at least `η > 1/2` in every reduced class, almost all even numbers are a sum of two elements of `A`. The density condition is part of the statement. :: -
+hyp_satisfiable :: The set of all primes satisfies the density condition, so the theorem is not vacuous. :: -
+theorem1_1 :: For every `ε > 0` there is a set of primes of relative density above `1-ε` that misses a positive proportion of even numbers as sums. :: -
+remark1_3 :: The threshold `1/2` is sharp: sets with every class density above any `c < 1/2` can miss many even numbers. :: -
+
+@goldbachintervalsrh445
+goldbach_445_hsw_gZ :: Conditional: for `x ≥ 3` a sum of two odd primes lies in `(x, x + 4.45 log^2 x)`. :: `RiemannHypothesis`; `ExplicitA`, the explicit formula; `HadamardK`; `Ordinates14`; `BPTN` zero count; `HSWN70` and `HSWHead14` zero counts; even Goldbach up to `4·10^18`
+
+@bordignonstarichkova2024grh
+! The registered theorem takes the sieve input at one fixed sifting level. The paper's proof uses it at every level; whether this affects the threshold is open. See entries/bordignonstarichkova2024grh/NOTE-sieve-input.md.
+lemma9J_holds :: The Lemma 9 lower bound for the number of `p < n` with `n - p` having at most two prime factors, by sieve counts. :: -
+bracket13375_holds :: The numerical bracket inequality needed at the threshold `exp(exp 13.375)`. :: -
+eps1500 :: The numerical bound `epsJ 1500 < 1/8349`. :: -
+chenThreshold13375_of_deep_closed :: Conditional: under GRH and the cited sieve theorems, every even `N ≥ exp(exp 13.375)` is a prime plus a squarefree number with at most two prime factors. :: `Thm5J`, `Thm6J`, `Thm7J`, the paper's Theorems 5 to 7; `LinearSieveT4 (1/8349) 112 114`, its Theorem 4; GRH, inside the conclusion `ChenThreshold13375`
+
+@halupczok2012
+! Two theorems need six printed inputs. The other four need only `PPS1984Remark`, `PP1993Goldbach` or both, and two of those four reach the same conclusions as the first two.
+theorem2Zeroed_from_printed_inputs :: Conditional: the repaired ternary mean value theorem, main term 0 when `gcd(a,q) ≠ 1`. :: `PPS1984Display5`, `PPS1984Display6`, `ShortSW`, `ZeroFreeHyp`, `DensityHyp`, `ExplicitFormulaHyp`
+theorem2_from_printed_inputs :: Conditional: the mean value theorem over moduli coprime to `a`. :: `PPS1984Display5`, `PPS1984Display6`, `ShortSW`, `ZeroFreeHyp`, `DensityHyp`, `ExplicitFormulaHyp`
+theorem2Zeroed_U1510 :: Conditional: the repaired theorem from the two older inputs. :: `PPS1984Remark`, `PP1993Goldbach`
+theorem2_U1510 :: Conditional: the coprime-moduli form from the two older inputs. :: `PPS1984Remark`, `PP1993Goldbach`
+theorem3_of_remark :: Conditional: a Bombieri-Vinogradov theorem for primes in short intervals. :: `PPS1984Remark`
+theorem5_of_PP1993 :: Conditional: a short-interval mean square bound for binary Goldbach. :: `PP1993Goldbach`
+
+@chebyshev1852
+psi_ge_chebyshev30 :: `ψ(n) ≥ A n - 5 log n + 2 log 30 - 1` for `n ≥ 30`, with Chebyshev's constant `A`. :: -
+psi_le_chebyshev30 :: `ψ(n) ≤ (6/5) A n + 2 log^2 n + 160` for every `n`. :: -
+
+@dudek2014
+theorem2_of_RH_hsw :: Conditional: for `x ≥ 2` there is a prime in `(x - (4/π) sqrt x log x, x]`. :: `RiemannHypothesis`; `HSWN70 gZ`, zero count bounds
+theorem1_of_RH_hsw :: Conditional: for some `c > 0` the interval `(x, x + c sqrt x log x]` holds more than `sqrt x` primes. :: `RiemannHypothesis`; `HSWN70 gZ`
+theorem3_of_RH_hsw :: Conditional: for every `ε > 0` and large `x` there is a prime in `(x - (1+ε) sqrt x log x, x]`. :: `RiemannHypothesis`; `HSWN70 gZ`
+
+@saouter1998
+N_form :: The ladder terms `N k` are Proth numbers `2^22 (10k+3) + 1`. :: -
+N_three :: `N 3 = 138412033`. :: -
+printed_three_ne :: The printed constant 1258213 gives a different value at `k = 3`. :: -
+printed_not_form :: The printed formula never gives the Proth shape. :: -
+printed_gap :: The repaired and printed formulas differ by 11324700. :: -
+last_prime_form :: Arithmetic facts about the last rung, just above `10^20`. :: -
+lemma2 :: 5 is a quadratic non-residue for primes ending in 3. :: -
+lemma1 :: The Brillhart, Lehmer and Selfridge primality criterion, Lemma 1. :: -
+theorem2 :: Saouter's Theorem 2, the primality test for `2^22 R + 1` with witness 5. :: -
+last_prime :: `100000000209366024193` is prime. :: -
+first_prime :: `138412033` is prime. :: -
+theorem1 :: Theorem 1: primality test for `2^22 R + 1 < 10^20` given a witness `a` with `a^((N-1)/2) = -1`. :: -
+theorem1_int :: Theorem 1 with an integer witness. :: -
+table1_head :: The first entry of Table 1 is 138412033. :: -
+table1_gaps :: Consecutive Table 1 rungs increase by less than `4·10^11`. :: -
+printed_three_composite :: The value from the printed constant at `k = 3` is composite. :: -
+table1_prime_thm2 :: All 100 rungs of Table 1 are prime. :: -
+ternaryGoldbachUpTo_1e20_of_even :: Conditional: every odd number from 7 to `10^20` is a sum of three primes. :: `EvenGoldbachUpTo (4·10^18)`, a published computation
+ternaryGoldbachUpTo_293_vacuity :: Ternary Goldbach up to 293, unconditionally, a small check. :: -
+
+@goldbachshort1075
+goldbach_of_counts :: Conditional: if fewer integers lack a prime nearby than there are primes in the window, there is a Goldbach number in `[x, x+H]`. :: `hcount`, that counting inequality
+exponent_1075 :: Arithmetic of the exponent `26/1075`. :: -
+windowCount_of_backward :: Conditional: a lower bound for primes in short intervals gives the window count. :: `hin`, the short-interval prime bound
+goldbach_short_1075 :: Conditional: Goldbach numbers in intervals of length `3 x^(26/1075+ε)`. :: `LiRow052` and `LiPrintedExceptionalCount`, theorems of R. Li
+exponent_600 :: Arithmetic of the exponent `13/600`. :: -
+goldbach_short_600 :: Conditional: Goldbach numbers in intervals of length `3 x^(13/600+ε)`. :: `LiRow052` and `LiIIIExceptionalCount`, theorems of R. Li
+
+@helfgott62
+lemma61_paper :: A partial summation inequality: bounds on partial sums of `f` give a bound for `Σ f g`. :: a majorant `F` of the partial sums, `h61`
+prop62 :: Conditional: Proposition 6.2 in a general measure space. :: the paper's premises 6.4 and 6.5, `h64` and `h65`, not proved
+prop62_arcs :: Conditional: Proposition 6.2 on the major arcs of the circle. :: premises 6.4 and 6.5, `h64` and `h65`
+prop62_series_real :: Conditional: Proposition 6.2 for an absolutely summable series and real levels. :: premises 6.4 and 6.5, `h64` and `h65`
+
+@gallagher1975
+theorem1_of_leaves :: Gallagher's Theorem 1 for base 2: a mean square estimate for representations of odd `n` as a prime plus `k` powers of 2. :: -
+theorem2_of_leaves :: Theorem 2: for large even `N` the count of two primes plus `k` powers of 2 is its main term up to a factor `1 + O(log^2 k / k)`. :: -
+
+@tolev2009
+! The two compared theorems have the same statement.
+published_assembly :: Tolev's theorem: a mean value estimate for ternary Goldbach with primes in three progressions, with Halupczok's singular series. :: -
+published_assembly_finished :: The same statement under a second proof name. :: -
+
+@estermann1938
+main :: The number of even `m < n` that are not sums of two primes is `O(n log^(-a) n)` for every `a > 0`. :: -
+
+@kaniecki1995
+not_lemma7_printed :: Lemma 7 as printed, with an open right end, is false. :: -
+lemma7_printed_false_at_6 :: It fails at `x = 6`. :: -
+lemma7_closed :: With the right end included, the lemma holds for every integer `x > 4`. :: -
+lemma7_closed_real :: The repaired lemma for every real `x > 4`. :: -
+
+@helfgottplatt2013
+proth_iff :: Proth's criterion as an equivalence. :: -
+theorem4_1_of_ranges :: Conditional: ternary Goldbach for odd numbers up to about `8.875·10^30`. :: `EvenGoldbachUpTo (4·10^18)`; `hL`, prime ladders `L i` satisfying `RangeOK` for all 492700 ranges
+
+@kumchevliu2007
+inH2_family :: The squares of `30t+6` satisfy the paper's local conditions. :: -
+not_form_family :: For `t ≥ 1` such a square is not a prime plus a prime square. :: -
+conjecture_printed_false :: The conjecture as printed on page 1 is false, since squares are not excluded. :: -
+
+@martin2018
+conj1_2_iv_exceptions :: 2, 6, 14, 38 and 62 are not sums of two primes that are 1 mod 4. :: -
+eighteen_is_sum :: 18 is such a sum. :: -
+conj1_2_iv_printed_false :: Conjecture 1.2 iv as printed, listing 18 for 38, is false. :: -
+
+@sinisalo1993
+ternary_upto_YP_S :: Conditional: every odd number from 7 to 73029999999000 is a sum of three primes. :: `YoungPotler`, the prime gap bound; `EvenGoldbachUpTo (4·10^11)`
+
+@granvillevandelunteriele1989
+gvltr_ratio_upTo2 :: For even `n` from 6 to 323740000 the least Goldbach prime exists and is below `1.603 log^2 n log log n`. :: -
+
+@pintz2018
+! Abstract optimisation and density steps only; no statement here about the Goldbach exceptional set itself.
+theoremK_ordered_integral :: Conditional: Theorem K, a maximiser of the weighted density problem saturates every coordinate before the last active one. :: `hmax`, a maximiser `d` is assumed to exist, within the budget
+saturation_and_residual :: Conditional: saturation, budget tightness and the residual equation for an abstract cost. :: `hmax`, an assumed maximiser; `hdeficit`, some cap is not reached
+excess_bound_of_720 :: Conditional: Theorem J, the excess bound from estimate 7.20. :: `h720`, the analytic estimate, not proved
+
+@oliveiraesilvaherzogpardi2014
+table4_least :: The Table 4 rows with `n ≤ 10^8` are exact records of the least Goldbach prime. :: -
+table4_complete :: No record below `10^8` is missing from the table. :: -
+
+@kumchevliu2007thm1
+written_range_nonempty :: The range of `X` and `H` in the theorem is not empty. :: -
+thm1_written_of_eq33 :: Conditional: Theorem 1 as written, for `H ≤ X^(1-ε)`. :: `Eq33Hyp`, display 33, not proved
+thm1_full_of_written_small_eps :: Conditional: the written form gives the printed range `H ≤ X` when `ε ≤ 5/18`. :: `kumchev_liu_thm1_written`, the written theorem
+
+@brudernperelli1998thm1
+theorem1_wire1217 :: For `1 < γ < 3/2` almost all `exp((log n)^γ)` are within 1 of a sum of two odd primes, with a saving `exp(-c (log N)^(3-2γ))`. :: -
+
+@brudernperelli1998thm2
+theorem2_proved :: An exponential sum bound for the sequence `exp((log n)^γ)`, `1 < γ < 3/2`. :: -
+
+@kadirilumley2014
+row_of_inputs :: Conditional: a row of Table 2 gives a prime in every interval `((1-1/Δ)x, x)` past its threshold. :: `CostaEstimate`; `MVBrunTitchmarsh`; `hE`, the row's numerical inequality including a sum over zeta zeros
+corollary57_of_inputs :: Conditional: every odd `n` with `5 < n < 1886389443·4·10^18` is a sum of three primes. :: `EvenGoldbachUpTo (4·10^18)`; `MVBrunTitchmarsh`; `hDus`, Dusart's `θ` bound; `h0` and `h57`, numerical row inequalities
+kl45_of_inputs :: Conditional: the row 45 short-interval prime result. :: `MVBrunTitchmarsh`; `hDus`; `h45`, a numerical row inequality
+zeroError_hasSum :: The series over zeta zeros in the error term converges. :: -
+row_zeroError_hasSum :: The same for every printed row. :: -
+row59_of_inputs :: Conditional: the row 59 result, a prime in `((1-1/1946282821)x, x)` for `x > e^59`. :: `hDus`; `MVBrunTitchmarsh`; `PlattTrudgianHeight`; `RosserTheorem19`
+
+@song2020
+songWindow_margin_of_lemma3 :: Conditional: almost equal Piatetski-Shapiro three primes with window exponent `(52-45γ)/8 + δ`. :: `Lemma3 (7/8)`, Theorem 3 of Pan and Pan 1988
+asymptotic_margin_of_lemma3 :: Conditional: the asymptotic formula in the same windows. :: `Lemma3 (7/8)`
+songTheorem1_of_lemma3_logTransfer :: Conditional: Theorem 1 at the exact window. :: `Lemma3 (7/8)`; `LogTransferDQ`, the page 9 transfer step, which the lab could not prove
+
+@linnik1951
+linnik1951_decomposed_final_b1122 :: Conditional: under GRH every large even `N` is two primes plus at most `K` powers of 2, with `K` not explicit. :: `GRH`
+linnik1951_theorem_printed1129 :: Conditional: under GRH, the counting formula with exactly `k ≥ 3` powers of 2 and a lower bound for its main term. :: `GRH`
+linnik1951_error_page154_1129 :: Conditional: under GRH, the page 154 error bound. :: `GRH`
+
+@bhowmikgrimmelt2026
+theorem31_ported1122 :: Theorem 3.1: if every Dirichlet L-function zero in the critical strip has real part at most `Θ < 3/4`, then `E(X) ≪ X^(2Θ-1/2+ε)`. The zero hypothesis is part of the statement and is unproved for every `Θ < 1`, so the bound is conditional. :: `ZeroBound Θ`
+
+@languascopintzzaccagnini2007
+cor42_of_three_inputs :: Conditional: Corollary 4.2, the binary major arc estimate outside exceptional moduli. :: `Lemma41Statement481`, `JutilaTheorem18_481`, `IwaniecTheorem2_1123`
+repaired_mainJ131_of_three_inputs :: Conditional: the main theorem on even `N` in `[2X/3, X]`, with coefficient `2 c₀ C(k,N)`. :: `Lemma41Statement481`, `JutilaTheorem18_481`, `IwaniecTheorem2_1123`
+global_primes_of_three_inputs :: Conditional: all but `O(X^(3/5) log^10 X)` even `N ≤ X` are two primes and `k` powers of 2. :: `Lemma41Statement481`, `JutilaTheorem18_481`, `IwaniecTheorem2_1123`
+
+@helfgottmajor
+major_arcs_of_book_zero_count :: Conditional: Theorem 1.1, the major arc estimate for primitive characters of modulus up to 300000 and `x ≥ 10^8`. :: `BookZeroCount`, display 3.95 of Helfgott's book; `HelfgottInput`, Platt's GRH verification, inside the conclusion `Theorem11`
+
+@goldbach219
+goldbach_219_all :: Conditional: for `x ≥ 4` a sum of two odd primes lies in `(x, x + 2.19 log^2 x]`. :: `ZetaZeroFamily`, which includes RH, the explicit formula, a Hadamard bound, the BPTN zero count and the first ordinate; `hT`, `|θ u - u| ≤ u/10^6` for `u ≥ 10^16`; even Goldbach up to `4·10^18`
+
+@goldbachshortc
+goldbach_c_all :: Conditional: for `x ≥ 4` and `9/4 ≤ K ≤ 5/2` a Goldbach number lies in `(x, x + (log x - 2 log log x)^2 + K log x]`. :: `RiemannHypothesis`; `SchoenfeldTheta`; `RHZeros`; even Goldbach up to `4·10^18`; `Chandee`; `SincLogMoments`; `L4`; `L2`; `SchoenfeldPsi`
+goldbach_c_nine_quarters :: Conditional: the case `K = 9/4`. :: `RiemannHypothesis`; `SchoenfeldTheta`; `RHZeros`; even Goldbach up to `4·10^18`; `Chandee`; `SincLogMoments`; `L4`; `L2`; `SchoenfeldPsi`
+
+@pomerance2011
+pomerance_theorem_1_int :: Pomerance's explicit Pólya-Vinogradov inequality for primitive characters, even and odd constants. :: -
+
+@tchudakov1938
+theorem1 :: The number of even `n ≤ x` that are not sums of two odd primes is below `C x / (log x)^M` for every `M > 0`. :: -
+
+@togashiuchiyama1964
+! The first theorem has the form: there is an `ε` in `(0, 1/30)` such that the sieve input at that `ε` implies the conclusion. Such a form can hold without the input ever being used; rely on the second theorem.
+togashiUchiyama_of_lemma4 :: Conditional, weak form: there is some `ε` for which the sieve input implies that large even `N` split as two coprime parts with at most three prime factors each. :: `LowerSieveInput Ttwin ε` at one unspecified `ε`
+togashiUchiyama_theorem :: Conditional: every large even `N` is `n + (N-n)` with `gcd(n,N) = 1`, `Ω(n) ≤ 3` and `Ω(N-n) ≤ 3`. :: `LowerSieveInput Ttwin ε` for every `ε > 0`, the paper's Lemma 4
+
+@akeno2026
+akeno_thm2_1_printed :: Akeno's Theorem 2.1 eq. 2: a mean square bound for smoothed prime exponential sums over `b/d`, `d ~ D`. :: -
+
+@dtrs1998
+first_family :: Every even number in `[10^(5i), 10^(5i)+10^8]`, `i = 3..20`, is a sum of two primes. :: -
+theorem2_of_table2_hyp :: Conditional: both families of Theorem 2, including `[10^(10i), 10^(10i)+10^9]`, `i = 20..30`. :: `DtRSTable2Hyp`, the Table 2 prime lists cover the intervals
+
+@derz1997
+derz_lemma_of_schoenfeld61 :: Conditional: for `6 ≤ n ≤ 10^20` there is a prime `p` with `4 ≤ n - p ≤ 1615·10^9`. :: `Schoenfeld61`
+derz_main_of_cor1 :: Conditional: under GRH every odd `n ≥ 7` is a sum of three primes. :: `GRH`, in the conclusion; `hZ`, Zinoviev above `10^20` under GRH; `hS`, Schoenfeld's `θ` bound under GRH; even Goldbach up to `10^13`
+
+@ramare1995
+theorem91 :: Theorem 9.1, an additive basis lemma for sets with a lower density bound. :: -
+theorem1_of :: Conditional: every even `N` is a sum of at most 6 primes. :: `Theorem2`, the paper's Theorem 2 in an even-only form; even Goldbach up to `2·10^10`; `RSShortIntervals`
+corollary_of :: Conditional: every `n > 1` is a sum of at most 7 primes. :: `Theorem2`; even Goldbach up to `2·10^10`; `RSShortIntervals`
+
+@goldston1990
+theorem6_proved :: Goldston's Theorem: a Fejér weighted Goldbach count near `N` differs from `K^2 N` by at most `J(N,K) + C K N + ε K^2 N`. :: -
+corollary1_proved :: Corollary 1: if `J(N,K) = o(K^2 N)` then the Goldbach representation count on `[N, N+K]` has its expected asymptotic. The condition on `J` is part of the statement and is not proved, so this is conditional. :: the mean square condition on `J`
+corollary2_proved :: Corollary 2: under the same condition and `K ≥ C log^2 N`, at least `c K` integers in `[N, N+K]` are sums of two primes. Conditional. :: the mean square condition on `J`
+
+@fltregular
+flt_regular :: Fermat's Last Theorem for odd regular prime exponents. :: -
