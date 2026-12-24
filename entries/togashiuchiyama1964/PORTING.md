@@ -16,6 +16,11 @@ wrapper `togashiUchiyama_theorem`, which takes Lemma 4 for every `ε > 0`.
   from PrimeNumberTheoremAnd, Apache-2.0; see THIRD_PARTY.md.
 * Claude did the packaging for this repository.
 
+## Ported code from Mathlib
+
+`LeanLab/AlmostPrimeSums/Decomp1544a.lean` holds one theorem, `isLocalHom_castHom_pow_port`, and
+one instance, `isLocalRing_zmod_pow_port`, ported from Mathlib, added there after v4.35.0-rc3.
+
 ## Origin of the files
 
 The lab is the repository sthubbar/lean-lab, commit `120103be91`.

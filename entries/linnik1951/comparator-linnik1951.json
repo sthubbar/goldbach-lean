@@ -2,13 +2,19 @@
   "challenge_module": "ChallengeLinnik1951",
   "solution_module": "SolutionLinnik1951",
   "theorem_names": [
-    "LeanLab.Linnik1951.linnik1951_decomposed_final_b1122"
+    "LeanLab.Linnik1951.linnik1951_decomposed_final_b1122",
+    "LeanLab.Linnik1951.linnik1951_theorem_printed1129",
+    "LeanLab.Linnik1951.linnik1951_error_page154_1129"
   ],
   "definition_names": [
     "LeanLab.DERZ1997.GRH",
     "LeanLab.Linnik.LinnikExact",
     "LeanLab.Linnik.LinnikAtMost",
-    "LeanLab.Linnik.AllLargeEven"
+    "LeanLab.Linnik.AllLargeEven",
+    "LeanLab.Linnik1951.representationCount111",
+    "LeanLab.Linnik1951.singularSeries111",
+    "LeanLab.Linnik1951.mainTerm111",
+    "LeanLab.Linnik1951.scale111"
   ],
   "permitted_axioms": [
     "propext",

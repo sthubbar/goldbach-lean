@@ -2,7 +2,7 @@
 version: "v0.4"
 
 project:
-  name: "Togashi and Uchiyama: large even numbers as sums of two almost primes of order three"
+  name: "Togashi and Uchiyama: large even numbers as sums of two almost primes of order three, conditional on the paper's Lemma 4"
   description: >-
     A Lean 4 proof of the Theorem of A. Togashi and S. Uchiyama, On the representation of
     large even integers as sums of two almost primes. I, J. Fac. Sci. Hokkaido Univ. Ser. I
@@ -87,7 +87,8 @@ related_formalizations:
     relationship: "registered entry of this repository that shares files"
     note: >-
       The PNTSieve files and the ChenExplicit, Common and HeathBrown1985 support files are
-      copied from the helfgottmajor entry unchanged.
+      copied from the helfgottmajor entry unchanged, except HeathBrown1985/DivisorEps.lean and
+      HeathBrown1985/Vaughan.lean, which are converted from the lab.
   - id: "https://github.com/sthubbar/goldbach-lean/tree/main/entries/dudek2017"
     relationship: "registered entry of this repository on sums of a prime and an almost prime"
     note: "Shares AlmostPrimes/DDLemma22.lean, the prime sum step of Dudek and Dunn's Lemma 2.2."

@@ -50,9 +50,18 @@ except the changes listed below.
 * `LeanLab/PNTPort/StrongPNT/`, 17 files, 16 of them from PrimeNumberTheoremAnd commit
   c39a751132c88b6e8080b74c74023fd95b3d8be0, Apache-2.0, written by the PrimeNumberTheoremAnd
   project contributors: the zero-free region for ζ, Mellin calculus, residue calculus on
-  rectangles, bounds for ζ and the strong prime number theorem. Each file carries a notice. Same
+  rectangles, bounds for ζ and the strong prime number theorem. `Auxiliary.lean` keeps its upstream
+  line, Copyright (c) 2024 Michael Stoll, and `Tactic/AdditiveCombination.lean` keeps its upstream
+  line, Copyright (c) 2022 Abby J. Goldberg, authors Abby J. Goldberg, Mario Carneiro and Heather
+  Macbeth. Each file carries a notice. Same
   files and same changes as in the Bombieri-Vinogradov 1965 and Alsetri-Shao 2024 entries; see
   their PORTING.md. `StrongPNT/Bridge.lean` is lab-written.
+* `LeanLab/PNTPort/Perron/Sinc.lean` and `Cauchy.lean`, narrow ports from the same commit,
+  files `LaplaceInversion.lean` and `Mathlib/Topology/MetricSpace/Cauchy.lean`, Apache-2.0.
+  `Perron/Cutoff.lean` is lab-written and copies one lemma from `LaplaceInversion.lean`.
+* `LeanLab/PNTPort/PsiChi/SmoothedDirichlet.lean` adapts `SmoothedChebyshevDirichlet` and its
+  two auxiliary lemmas from the ported `StrongPNT/MediumPNT.lean`, same commit, Apache-2.0,
+  original authors the PrimeNumberTheoremAnd project contributors.
 * Several lab-written files under `PNTPort/DirichletZF/`, `PNTPort/Perron/` and `PNTPort/PsiChi/`
   apply results of those ported files, as their comments say.
 * The Vaughan identity and Siegel-Walfisz machinery come from the lab's own Heath-Brown 1985

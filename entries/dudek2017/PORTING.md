@@ -1,10 +1,11 @@
 # Provenance of the LeanLab files
 
 `LeanLab/` is the part of Steve Hubbard's Lean Lab that the Dudek 2017 entry needs: 149 modules,
-the import closure of `LeanLab.AlmostPrimes.DudekUncond2017`, after the removals below. AI agents,
-Claude by Anthropic, wrote all of them, the version 1 files between 2026-10-16 and 2026-10-23 and
-the five version 2 files on 2026-12-05, lab commit a240398049. No file is ported from another
-project.
+the import closure of `LeanLab.AlmostPrimes.DudekUncond2017`, after the removals below. AI agents wrote
+all of them: Claude by Anthropic, except `AlmostPrimes/AP12Theta.lean`, which Codex by OpenAI
+wrote in lab task 49 on 2026-10-25. Claude wrote the version 1 files between 2026-10-16 and
+2026-10-23 and the other four version 2 files on 2026-12-05, lab commit a240398049. No file is
+ported from another project.
 
 ## Scope
 

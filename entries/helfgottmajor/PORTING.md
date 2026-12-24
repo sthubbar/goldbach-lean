@@ -29,6 +29,8 @@ nothing else. Binary Goldbach remains open; nothing here claims it.
   conjugation symmetry of ζ'/ζ and the strong prime number theorem. Each file carries a notice.
   They are the files of the Bhowmik and Grimmelt 2026 entry, except as noted for
   `Tactic/AdditiveCombination.lean` below. `StrongPNT/Bridge.lean` is lab-written.
+  `StrongPNT/Auxiliary.lean` keeps its upstream line, Copyright (c) 2024 Michael Stoll, author
+  Michael Stoll.
 * `LeanLab/PNTSieve/AuxResults.lean`, `Basic.lean`, `Selberg.lean`, `SelbergBounds.lean` and
   `BrunTitchmarsh.lean`, from the same commit, Apache-2.0, written by Arend Mellendijk: the
   Selberg sieve, its bounds and the Brun-Titchmarsh inequality. Each file keeps its copyright line

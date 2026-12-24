@@ -9,7 +9,11 @@ Anthropic, wrote them between 2026-10-16 and 2026-10-19, except as follows.
 
 * `LeanLab/PNTPort/StrongPNT/`, 16 files, from PrimeNumberTheoremAnd commit
   c39a751132c88b6e8080b74c74023fd95b3d8be0, Apache-2.0: the zero-free region for ζ, Mellin
-  calculus, residue calculus on rectangles and the smoothed Chebyshev function. Each file
+  calculus, residue calculus on rectangles and the smoothed Chebyshev function, written by the
+  PrimeNumberTheoremAnd project contributors. `Auxiliary.lean` keeps its upstream line,
+  Copyright (c) 2024 Michael Stoll, and `Tactic/AdditiveCombination.lean` keeps its upstream line,
+  Copyright (c) 2022 Abby J. Goldberg, authors Abby J. Goldberg, Mario Carneiro and Heather
+  Macbeth. Each file
   carries a notice. These files are identical to the copies in the Heath-Brown 1985 entry of
   this repository, `entries/heathbrown1985/LeanLab/PNTPort/StrongPNT/`, with the same changes:
   every `@[blueprint ...]` attribute, `blueprint_comment` and `import Architect` removed; import

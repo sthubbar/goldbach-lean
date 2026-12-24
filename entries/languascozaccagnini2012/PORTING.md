@@ -20,6 +20,10 @@ Anthropic, wrote them between 2026-10-16 and 2026-10-21, except as follows.
      `fun_prop` call.
   4. StrongPNT `BorelCaratheodoryDeriv`: the two half-differences rewritten before `field_simp`.
   5. MediumPNT: `convert this using 3; apply uIoc_of_le` became `rw [Set.uIoc_of_le ...]`.
+* In `StrongPNT/`, `Auxiliary.lean` keeps its upstream line, Copyright (c) 2024 Michael
+  Stoll, author Michael Stoll. `Tactic/AdditiveCombination.lean` keeps its upstream line,
+  Copyright (c) 2022 Abby J. Goldberg, authors Abby J. Goldberg, Mario Carneiro and Heather
+  Macbeth.
 * `StrongPNT/Bridge.lean` is lab-written, the same file as in the Heath-Brown 1985 entry.
 * Everything else, including `PNTPort/ZetaZeros/`, `ExplicitPsi1/`, `Selberg/`, `Gallagher/`,
   `LargeSieve/` and `Vinogradov/`, is lab-written. No PrimeNumberTheoremAnd Selberg sieve file is

@@ -83,7 +83,10 @@ related_formalizations:
       number theorem, are ported from this Apache-2.0 project at commit
       c39a751132c88b6e8080b74c74023fd95b3d8be0, written by the PrimeNumberTheoremAnd project
       contributors, with small fixes for Mathlib v4.35.0-rc3, listed in PORTING.md; each file
-      carries a notice. They are the same files as in the Goldston-Suriajaya 2021 entry of this
+      but Tactic/LinearCombinationPrime.lean, a one line re-export of Mathlib, carries a notice.
+      Auxiliary.lean keeps the line Copyright (c) 2024 Michael Stoll, and
+      Tactic/AdditiveCombination.lean the line Copyright (c) 2022 Abby J. Goldberg, authors
+      Abby J. Goldberg, Mario Carneiro and Heather Macbeth. They are the same files as in the Goldston-Suriajaya 2021 entry of this
       repository. The contributors have not been contacted about this formalization.
     license: "Apache-2.0"
     author_endorsement: "not-contacted"

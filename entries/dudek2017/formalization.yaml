@@ -82,13 +82,19 @@ automation:
         Autonomous agents wrote every lab Lean file, ran lake build and kernel checks, and read
         the paper; Lean 4 v4.35.0-rc3, Mathlib v4.35.0-rc3.
       cost:
-        wall_time: "agent runs over 2026-10-18 to 2026-10-29 and 2026-12-05, many hours in total"
+        wall_time: "agent runs over 2026-10-16 to 2026-10-29 and 2026-12-05, many hours in total"
         spend_usd: "subscription-based"
         hardware: "API-only, cloud sandbox and a desktop workstation"
       prompting_notes: >-
         The agents ran under a standing research brief to formalize published Goldbach-related
         papers and the analytic inputs they cite, recording every cited input as an explicit
         hypothesis until proved.
+    - method: "agent"
+      models: ["Codex, OpenAI"]
+      framework: "Codex"
+      tool_setup: >-
+        A Codex prover agent of the Lean Lab wrote LeanLab/AlmostPrimes/AP12Theta.lean in lab
+        task 49.
   spend_usd: "subscription-based"
   notes: >-
     Steve Hubbard directed the project and decided what to publish; AI agents wrote all lab Lean
@@ -123,7 +129,7 @@ review:
     - "AI statement auditor: a separate instance of Claude Opus 5.5 (claude-opus-5-5), Anthropic; not a human reviewer"
   notes: >-
     Status is self-assessed: every check below was done by an AI agent of the same model that
-    wrote the Lean code, so it is not an independent review and not a human expert review. The
+    wrote all but one of the lab Lean files, so it is not an independent review and not a human expert review. The
     packaging agent compared the Challenge statement of dudek_2017 with Theorem 1 of the paper
     as stated in its abstract, every integer greater than two may be written as the sum of a
     prime and a square-free number, and confirmed the title and bibliographic data against arXiv

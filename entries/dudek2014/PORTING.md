@@ -10,7 +10,11 @@ Anthropic, wrote them between 2026-10-16 and 2026-10-21, except as follows.
 * `LeanLab/PNTPort/StrongPNT/`, 16 files, from PrimeNumberTheoremAnd commit
   c39a751132c88b6e8080b74c74023fd95b3d8be0, Apache-2.0, written by the PrimeNumberTheoremAnd
   project contributors: the zero-free region for ζ, Mellin calculus, residue calculus on
-  rectangles, bounds for ζ and the strong prime number theorem. Each file carries a notice. These
+  rectangles, bounds for ζ and the strong prime number theorem. Each file but
+  `Tactic/LinearCombinationPrime.lean`, a one line re-export of Mathlib, carries a notice.
+  `Auxiliary.lean` keeps its upstream line, Copyright (c) 2024 Michael Stoll, author Michael
+  Stoll. `Tactic/AdditiveCombination.lean` keeps its upstream line, Copyright (c) 2022 Abby J.
+  Goldberg, authors Abby J. Goldberg, Mario Carneiro and Heather Macbeth. These
   files are byte for byte the copies in `entries/goldstonsuriajaya2021` and
   `entries/goldbachintervalsrh445`, whose PORTING.md lists their changes: `@[blueprint ...]`
   attributes and `import Architect` removed, import paths renamed,
@@ -29,15 +33,17 @@ For the root NOTICE, the ported files of this entry are under
 * Every file is in the Lean module system: a `module` header, `public import`, and
   `@[expose] public section`, or `public meta section` for tactic files; the leading comment
   became a module doc comment; `#print axioms` lines were removed.
-* 65 files are byte for byte the copies in `entries/goldbachintervalsrh445`, which already
+* 64 files are byte for byte the copies in `entries/goldbachintervalsrh445`, which already
   carry the rc3 port and the removals listed in its PORTING.md, among them the cited statements
   of Chirre and Hagen in `ChirreHagen2025/Statements.lean`.
+* `Dudek2014/Display.lean` differs from the copy there in one comment, which here credits Rosser
+  and Schoenfeld 1962.
 * `PNTPort/ExplicitPsi1/DudekTrudgian.lean` is the copy there, trimmed as below.
 * Eight files are newly ported from the lab with the same conversion and are otherwise
   unchanged: `Dudek2014/Theorem1Small.lean`, `Dudek2014/Theorem1HSW.lean`,
   `Dudek2014/AbstractC3HSW.lean` and the four files of `PrimePowerWindow/`, Count, Window,
   Holds and Display, which prove the prime power window `window_holds` that replaces
-  Schoenfeld's ψ - θ bounds; and `Dudek2014/SigmaHSWDownstream.lean`, trimmed as below.
+  the ψ - θ bounds of Rosser and Schoenfeld; and `Dudek2014/SigmaHSWDownstream.lean`, trimmed as below.
 * Declarations removed from this copy, none used by a compared theorem:
   - `Dudek2014/SigmaHSWDownstream.lean`: `goldbach_gap_1478_RH_hsw`, `kaniecki_lemma6_RH_hsw`
     and `RamareSaouter2003.theorem1_of_RH_hsw`, lab corollaries of Theorem 2; its import of

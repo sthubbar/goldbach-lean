@@ -4,14 +4,42 @@ Copyright 2026 Steve Hubbard
 This repository includes code ported from PrimeNumberTheoremAnd,
 https://github.com/AlexKontorovich/PrimeNumberTheoremAnd, commit
 c39a751132c88b6e8080b74c74023fd95b3d8be0, Copyright the PrimeNumberTheoremAnd project
-contributors, licensed under the Apache License, Version 2.0. The ported files are under entries/heathbrown1985/LeanLab/PNTPort/StrongPNT/, entries/granville2007/LeanLab/PNTPort/StrongPNT/, entries/bhms2019/LeanLab/PNTPort/StrongPNT/, entries/bombierivinogradov1965/LeanLab/PNTPort/StrongPNT/, entries/renyi1948/LeanLab/PNTPort/StrongPNT/, entries/hardylittlewood1923/LeanLab/PNTPort/StrongPNT/, entries/goldstonyang2016/LeanLab/PNTPort/StrongPNT/, entries/languascozaccagnini2012/LeanLab/PNTPort/StrongPNT/, entries/languascozaccagnini2016/LeanLab/PNTPort/StrongPNT/, entries/goldstonsuriajaya2021/LeanLab/PNTPort/StrongPNT/, entries/alsetrishao2024/LeanLab/PNTPort/StrongPNT/ entries/goldbachintervalsrh445/LeanLab/PNTPort/StrongPNT/, entries/dudek2014/LeanLab/PNTPort/StrongPNT/, entries/gallagher1975/LeanLab/PNTPort/StrongPNT/, entries/tolev2009/LeanLab/PNTPort/StrongPNT/, entries/estermann1938/LeanLab/PNTPort/StrongPNT/ entries/kumchevliu2007thm1/LeanLab/PNTPort/StrongPNT/, entries/kadirilumley2014/LeanLab/PNTPort/StrongPNT/, entries/linnik1951/LeanLab/PNTPort/StrongPNT/, entries/bhowmikgrimmelt2026/LeanLab/PNTPort/StrongPNT/, entries/helfgottmajor/LeanLab/PNTPort/StrongPNT/, entries/languascopintzzaccagnini2007/LeanLab/PNTPort/StrongPNT/, entries/tchudakov1938/LeanLab/PNTPort/StrongPNT/, entries/brudernperelli1998thm2/LeanLab/PNTPort/StrongPNT/, entries/brudernperelli1998thm1/LeanLab/PNTPort/StrongPNT/, entries/halupczok2012/LeanLab/PNTPort/StrongPNT/ and entries/goldston1990/LeanLab/PNTPort/StrongPNT/, and the Selberg sieve files by Arend Mellendijk under entries/romanov1934/LeanLab/PNTSieve/, entries/brun1919/LeanLab/PNTSieve/, entries/schnirelmann1933/LeanLab/PNTSieve/, entries/hardylittlewood1923/LeanLab/PNTSieve/, entries/alsetrishao2024/LeanLab/PNTSieve/, entries/gallagher1975/LeanLab/PNTSieve/, entries/linnik1951/LeanLab/PNTSieve/, entries/helfgottmajor/LeanLab/PNTSieve/, entries/languascopintzzaccagnini2007/LeanLab/PNTSieve/, entries/togashiuchiyama1964/LeanLab/PNTSieve/, entries/brudernperelli1998thm2/LeanLab/PNTSieve/, entries/halupczok2012/LeanLab/PNTSieve/ and entries/goldbach219/LeanLab/PNTSieve/, except the lab-written BrunTitchmarshAP.lean, MertensUpper.lean and MertensProduct.lean there; each carries a notice of the port and of its changes.
+contributors, licensed under the Apache License, Version 2.0. The ported files are under entries/heathbrown1985/LeanLab/PNTPort/StrongPNT/, entries/granville2007/LeanLab/PNTPort/StrongPNT/, entries/bhms2019/LeanLab/PNTPort/StrongPNT/, entries/bombierivinogradov1965/LeanLab/PNTPort/StrongPNT/, entries/renyi1948/LeanLab/PNTPort/StrongPNT/, entries/hardylittlewood1923/LeanLab/PNTPort/StrongPNT/, entries/goldstonyang2016/LeanLab/PNTPort/StrongPNT/, entries/languascozaccagnini2012/LeanLab/PNTPort/StrongPNT/, entries/languascozaccagnini2016/LeanLab/PNTPort/StrongPNT/, entries/goldstonsuriajaya2021/LeanLab/PNTPort/StrongPNT/, entries/alsetrishao2024/LeanLab/PNTPort/StrongPNT/, entries/goldbachintervalsrh445/LeanLab/PNTPort/StrongPNT/, entries/dudek2014/LeanLab/PNTPort/StrongPNT/, entries/gallagher1975/LeanLab/PNTPort/StrongPNT/, entries/tolev2009/LeanLab/PNTPort/StrongPNT/, entries/estermann1938/LeanLab/PNTPort/StrongPNT/, entries/kumchevliu2007thm1/LeanLab/PNTPort/StrongPNT/, entries/kadirilumley2014/LeanLab/PNTPort/StrongPNT/, entries/linnik1951/LeanLab/PNTPort/StrongPNT/, entries/bhowmikgrimmelt2026/LeanLab/PNTPort/StrongPNT/, entries/helfgottmajor/LeanLab/PNTPort/StrongPNT/, entries/languascopintzzaccagnini2007/LeanLab/PNTPort/StrongPNT/, entries/tchudakov1938/LeanLab/PNTPort/StrongPNT/, entries/brudernperelli1998thm2/LeanLab/PNTPort/StrongPNT/, entries/brudernperelli1998thm1/LeanLab/PNTPort/StrongPNT/, entries/halupczok2012/LeanLab/PNTPort/StrongPNT/ and entries/goldston1990/LeanLab/PNTPort/StrongPNT/, except the lab-written Bridge.lean in each folder that has one, and the Selberg sieve files by Arend Mellendijk under entries/romanov1934/LeanLab/PNTSieve/, entries/brun1919/LeanLab/PNTSieve/, entries/schnirelmann1933/LeanLab/PNTSieve/, entries/goldston1990/LeanLab/PNTSieve/, entries/hardylittlewood1923/LeanLab/PNTSieve/, entries/alsetrishao2024/LeanLab/PNTSieve/, entries/gallagher1975/LeanLab/PNTSieve/, entries/linnik1951/LeanLab/PNTSieve/, entries/helfgottmajor/LeanLab/PNTSieve/, entries/languascopintzzaccagnini2007/LeanLab/PNTSieve/, entries/togashiuchiyama1964/LeanLab/PNTSieve/, entries/brudernperelli1998thm2/LeanLab/PNTSieve/, entries/halupczok2012/LeanLab/PNTSieve/ and entries/goldbach219/LeanLab/PNTSieve/, except the lab-written BrunTitchmarshAP.lean, MertensLower.lean, MertensUpper.lean and MertensProduct.lean there; each carries a notice of the port and of its changes.
+
+In those StrongPNT folders, Auxiliary.lean keeps its upstream line, Copyright (c) 2024 Michael
+Stoll, and Tactic/AdditiveCombination.lean, where present, keeps its upstream line, Copyright (c)
+2022 Abby J. Goldberg, authors Abby J. Goldberg, Mario Carneiro and Heather Macbeth.
+
+The file LeanLab/PNTPort/PsiChi/SmoothedDirichlet.lean is adapted from the ported
+PrimeNumberTheoremAnd file StrongPNT/MediumPNT.lean, commit
+c39a751132c88b6e8080b74c74023fd95b3d8be0, Apache License, Version 2.0, original authors the
+PrimeNumberTheoremAnd project contributors. It is in
+entries/alsetrishao2024/,
+entries/bombierivinogradov1965/,
+entries/brudernperelli1998thm2/,
+entries/estermann1938/,
+entries/gallagher1975/,
+entries/hardylittlewood1923/,
+entries/heathbrown1985/,
+entries/helfgottmajor/,
+entries/kumchevliu2007thm1/,
+entries/linnik1951/,
+entries/renyi1948/,
+entries/tchudakov1938/ and
+entries/tolev2009/.
 
 The files entries/estermann1938/LeanLab/PNTPort/Perron/Sinc.lean and Cauchy.lean are narrow ports
 from the same PrimeNumberTheoremAnd commit, files LaplaceInversion.lean and
 Mathlib/Topology/MetricSpace/Cauchy.lean, and entries/estermann1938/LeanLab/PNTPort/Perron/Cutoff.lean
 copies one lemma from LaplaceInversion.lean; Copyright the PrimeNumberTheoremAnd project
 contributors, Apache License, Version 2.0. The same files are in the other entries that carry
-LeanLab/PNTPort/Perron/.
+LeanLab/PNTPort/Perron/, among them
+entries/bombierivinogradov1965/LeanLab/PNTPort/Perron/. The files Sinc.lean and Cauchy.lean are
+also at entries/bhowmikgrimmelt2026/LeanLab/PNTPort/Perron/.
+
+One local lemma in entries/bhowmikgrimmelt2026/LeanLab/Routes/Decomp1551a.lean adapts Mathlib's
+Mathlib/NumberTheory/LSeries/RiemannZetaLogDeriv.lean, Copyright (c) 2026 Terence Tao, licensed
+under the Apache License, Version 2.0; the file says so.
 
 The file entries/gallagher1975/LeanLab/Linnik/HilbertCosecant.lean adapts code from
 anthropics/zeta-23-lean, https://github.com/anthropics/zeta-23-lean, commit

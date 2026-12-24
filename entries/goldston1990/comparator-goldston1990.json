@@ -2,13 +2,18 @@
   "challenge_module": "ChallengeGoldston1990",
   "solution_module": "SolutionGoldston1990",
   "theorem_names": [
-    "LeanLab.GoldbachGaps.Goldston1990.theorem6_proved"
+    "LeanLab.GoldbachGaps.Goldston1990.theorem6_proved",
+    "LeanLab.GoldbachGaps.Goldston1990.corollary1_proved",
+    "LeanLab.GoldbachGaps.Goldston1990.corollary2_proved"
   ],
   "definition_names": [
     "LeanLab.GoldbachGaps.Goldston1990.Jg",
     "LeanLab.GoldbachGaps.Goldston1990.Rg",
     "LeanLab.GoldbachGaps.Goldston1990.fejer",
-    "LeanLab.GoldbachGaps.Goldston1990.Theorem6"
+    "LeanLab.GoldbachGaps.Goldston1990.Theorem6",
+    "LeanLab.GoldbachGaps.Goldston1990.rg",
+    "LeanLab.GoldbachGaps.Goldston1990.Corollary1",
+    "LeanLab.GoldbachGaps.Goldston1990.Corollary2"
   ],
   "permitted_axioms": [
     "propext",

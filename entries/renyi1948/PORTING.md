@@ -29,7 +29,16 @@ compared theorems.
 * `LeanLab/PNTPort/StrongPNT/`, 16 files, from PrimeNumberTheoremAnd commit
   c39a751132c88b6e8080b74c74023fd95b3d8be0, Apache-2.0: the zero-free region for ζ and the
   prime number theorem with error `x exp(-c √log x)`. Same files and same changes as in the
-  Bombieri-Vinogradov 1965 and Heath-Brown 1985 entries; see their PORTING.md.
+  Bombieri-Vinogradov 1965 and Heath-Brown 1985 entries; see their PORTING.md. `Bridge.lean` in
+  that folder is lab-written and is not among the 16. `Auxiliary.lean` keeps its upstream line,
+  Copyright (c) 2024 Michael Stoll, author Michael Stoll. `Tactic/AdditiveCombination.lean` keeps
+  its upstream line, Copyright (c) 2022 Abby J. Goldberg, authors Abby J. Goldberg, Mario Carneiro
+  and Heather Macbeth.
+* `LeanLab/PNTPort/Perron/Sinc.lean`, `Cauchy.lean` and one lemma of `Cutoff.lean` are narrow
+  ports from the same PrimeNumberTheoremAnd commit, as the repository NOTICE says.
+* `LeanLab/PNTPort/PsiChi/SmoothedDirichlet.lean` adapts `SmoothedChebyshevDirichlet` and its
+  two auxiliary lemmas from the ported `StrongPNT/MediumPNT.lean`, same commit, Apache-2.0,
+  original authors the PrimeNumberTheoremAnd project contributors.
 
 ## Changes made for this repository
 
@@ -47,4 +56,5 @@ The Bonferroni inequalities and Brun's pure and block sieve, `PNTSieve/`; Merten
 Rényi's block sieve with Bonferroni levels and its sharpening to `K = 8`, `PNTPort/BVMax/Renyi*`;
 `TwinRenyi`, which proves `twin_renyi_count`, a derived analogue proved in this entry by the same
 sieve method, a twin-prime analogue of Rényi's theorem and not a result of Rényi 1948; and below them the Bombieri-Vinogradov theorem for `π(y; q, a)` and
-everything it rests on, as listed in the Bombieri-Vinogradov 1965 entry's PORTING.md.
+everything it rests on, as listed in the Bombieri-Vinogradov 1965 entry's PORTING.md, except the
+ported and adapted code named under Ported code above.

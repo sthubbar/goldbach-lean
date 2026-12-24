@@ -51,7 +51,7 @@ sources:
   - title: "Multiplicative Number Theory, second edition"
     authors:
       - "H. Davenport"
-    id: "isbn:0-387-90533-4"
+    id: "isbn:0-387-90533-2"
     type: "book"
     location: "Chapters 16, 17 and 19, pages 101 to 118"
     relationship: "adapts"
@@ -75,33 +75,38 @@ sources:
       and the narrow ports LeanLab/PNTPort/Perron/Sinc.lean and Cauchy.lean, are ported from
       this Apache-2.0 project, written by its contributors; each file carries a notice. They
       are the files of the Gallagher 1975 and Estermann 1938 entries of this repository, with
-      the same changes.
+      the same changes. Auxiliary.lean keeps its upstream line, Copyright (c) 2024 Michael Stoll,
+      and Tactic/AdditiveCombination.lean keeps its upstream line, Copyright (c) 2022 Abby J.
+      Goldberg, authors Abby J. Goldberg, Mario Carneiro and Heather Macbeth.
     license: "Apache-2.0"
     author_endorsement: "not-contacted"
-  - title: "formal-math, zeta23 RvM ReZeroCount"
+  - title: "formal-math, zeta23 RvM ReZeroCount and GammaFacts"
     authors:
       - "Anthropic, PBC"
     id: "https://github.com/anthropics/formal-math"
     type: "formalization"
-    location: "commit e1a4e6508154ea59f030480661590a9fe3018011, zeta23/Zeta23/RvM/ReZeroCount.lean, ported as LeanLab/Ported/Zeta23/RvM/ReZeroCount.lean"
+    location: "commit e1a4e6508154ea59f030480661590a9fe3018011, zeta23/Zeta23/RvM/ReZeroCount.lean, ported as LeanLab/Ported/Zeta23/RvM/ReZeroCount.lean; zeta23/Zeta23/GammaFacts/Series.lean and StirlingVert.lean, ported or adapted in two sections of LeanLab/Routes/Decomp1551b.lean"
     relationship: "other"
     note: >-
       A narrow port that keeps one lemma, finite_zeros_closedBall, the finiteness of the zeros
       of a nonzero analytic function in a closed ball. Copyright 2026 Anthropic, PBC, Apache-2.0;
-      the file carries its notice.
+      the file carries its notice. The two sections of Decomp1551b.lean, the digamma series and
+      the harmonic logarithm limit, have the same copyright and license and carry their notices.
     license: "Apache-2.0"
     author_endorsement: "not-contacted"
-  - title: "Prove2Me submission ExponentialSums.vdC_second_derivative"
+  - title: "Prove2Me submission ExponentialSums.vdC_second_derivative, with a part from openai/math"
     authors:
       - "Jason Hickey"
+      - "Shuze Chen"
     id: "https://beta.prove2.me"
     type: "formalization"
-    location: "Prove2Me id 1038fb61-45dc-46e6-9a1c-862d2aa8430c, ported as LeanLab/BakerHarmanPintz1997/PortedVanDerCorput.lean"
+    location: "Prove2Me id 1038fb61-45dc-46e6-9a1c-862d2aa8430c, and openai/math commit 1581d4c; ported as LeanLab/BakerHarmanPintz1997/PortedVanDerCorput.lean"
     relationship: "other"
     note: >-
       The Kusmin-Landau inequality and van der Corput's second derivative test, Copyright 2026
       Jason Hickey, authors Jason Hickey with Claude, Apache-2.0, ported with a separate
-      namespace; the file carries its notice. It is the file of the Song 2020 entry of this
+      namespace. The part on interval and iterated differencing is by Shuze Chen, from openai/math,
+      commit 1581d4c, Apache-2.0. The file carries its notice. It is the file of the Song 2020 entry of this
       repository.
     license: "Apache-2.0"
     author_endorsement: "not-contacted"
@@ -229,4 +234,4 @@ alignment:
       module: "ChallengeBhowmikGrimmelt2026"
       status: "proved"
 
-acknowledgements: "Mathlib and the Lean FRO; the PrimeNumberTheoremAnd project; Anthropic's formal-math project; Jason Hickey; G. Bhowmik and L. Grimmelt for the paper; G. H. Hardy and J. E. Littlewood; H. Davenport."
+acknowledgements: "Mathlib and the Lean FRO; the PrimeNumberTheoremAnd project; Anthropic's formal-math project; Jason Hickey; Shuze Chen; G. Bhowmik and L. Grimmelt for the paper; G. H. Hardy and J. E. Littlewood; H. Davenport."

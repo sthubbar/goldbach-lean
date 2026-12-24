@@ -66,7 +66,7 @@ related_formalizations:
   - id: "https://github.com/sthubbar/lean-lab/tree/120103be918eb80ba74faab694c0c31ccbbe8336"
     relationship: "adapts"
     note: >-
-      The earlier Lean development of this proof, by the same author, pinned at commit
+      The earlier Lean development of this proof, by the same author, in a private repository, pinned at commit
       120103be918eb80ba74faab694c0c31ccbbe8336. The fifteen modules under LeanLab/Akeno2026
       were ported from it to the Lean module system and Mathlib v4.35.0-rc3, as PORTING.md
       lists, with two Fourier decay lemmas that rc3 lacks ported into Decomp86. The lab's root

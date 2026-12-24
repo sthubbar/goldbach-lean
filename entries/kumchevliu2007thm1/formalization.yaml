@@ -67,6 +67,11 @@ sources:
       come from this Apache-2.0 project, written by its contributors, with small fixes for Mathlib
       v4.35.0-rc3 listed in PORTING.md; each file carries a notice. They feed the
       Siegel-Walfisz and Bombieri-Vinogradov theorems used by the residual estimate.
+      Auxiliary.lean keeps its upstream line, Copyright (c) 2024 Michael Stoll, and
+      Tactic/AdditiveCombination.lean keeps its upstream line, Copyright (c) 2022 Abby J.
+      Goldberg, authors Abby J. Goldberg, Mario Carneiro and Heather Macbeth. The file
+      LeanLab/PNTPort/PsiChi/SmoothedDirichlet.lean also holds a part adapted from the
+      ported MediumPNT.lean.
     license: "Apache-2.0"
     author_endorsement: "not-contacted"
 
@@ -95,7 +100,7 @@ status:
 automation:
   methods:
     - method: "agent"
-      models: ["Claude Opus 5.5 (claude-opus-5-5), Anthropic"]
+      models: ["Claude Opus 5.5 (claude-opus-5-5), Anthropic", "Codex, OpenAI, and other lab prover agents, possibly some leaf lemmas, see PORTING.md"]
       framework: "Claude Cowork"
       tool_setup: >-
         Autonomous agents of the Lean Lab read the paper, wrote the statements from it,

@@ -4,7 +4,7 @@ version: "v0.4"
 project:
   name: "The Riemann hypothesis is equivalent to an asymptotic for the average number of Goldbach representations, after Granville 2007"
   description: >-
-    A sorry-free Lean 4 proof of Theorem 1A of A. Granville, Refinements of Goldbach's conjecture,
+    A sorry-free Lean 4 proof of a form equivalent to Theorem 1A of A. Granville, Refinements of Goldbach's conjecture,
     and the generalized Riemann hypothesis, Funct. Approx. Comment. Math. 37 (2007): with
     G(n) the sum over m1 + m2 = n of Lambda(m1) Lambda(m2), Mathlib's RiemannHypothesis holds if
     and only if the sum of G(n) over n <= N is N^2/2 + O(N^{3/2+eps}) for every eps > 0. Both

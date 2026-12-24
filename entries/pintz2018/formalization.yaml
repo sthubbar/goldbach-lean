@@ -13,9 +13,9 @@ project:
     and so on, with caps d_j at most e_j and a density budget, a maximiser of the sum of
     e to the B d_j minus e to the C d_j saturates every coordinate before its last active one.
     The proof is the exchange argument of displays 8.10 to 8.16, done here with the cost in the
-    integral form of display 8.11, and a second theorem adds for an abstract concave cost that
-    the budget is used up exactly and the last active coordinate solves the residual equation
-    4.42. Theorem J, display 4.36, bounds the weighted excess of zeros by 1 minus xi over 2
+    integral form of display 8.11, and a second theorem adds for an abstract concave cost, when
+    some cap is not reached, that the budget is used up exactly and the last active
+    coordinate solves the residual equation 4.42. Theorem J, display 4.36, bounds the weighted excess of zeros by 1 minus xi over 2
     Delta; it is proved here from the analytic estimate 7.20, which is a hypothesis. Two
     Section 9 statements are proved in the repository but are outside this submission's
     selected Comparator check: the basic inequality 9.4 in the form used in 9.22,
@@ -59,7 +59,8 @@ status:
   scope: >-
     Formalized: Theorem K, the saturation part 4.41, in the paper's coordinates with the
     integral cost of 8.11, theoremK_ordered_integral; the same argument for an abstract
-    concave cost with budget tightness and the residual equation 4.42, saturation_and_residual;
+    concave cost with budget tightness and the residual equation 4.42 when some cap is not
+    reached, saturation_and_residual;
     Theorem J from 7.20 as a hypothesis, excess_bound_of_720. Proved in the repository but not compared: the basic inequality 9.4,
     basic_ineq, and Case 8 of Section 9, case8. Not formalized: Theorems C to I, Lemmas 1 to 7, the
     estimate 7.20, the existence and uniqueness parts of Theorem K, Theorem L, the printed
@@ -113,8 +114,10 @@ fidelity:
     stronger than the printed 8.4; 7.20 is a hypothesis, with the sizes of the character classes
     summing to the number of zeros. The repository also proves, outside the compared selection, the basic inequality in the form A squared plus m times 2A plus B
     that 9.22 applies, a consequence of the printed 9.4. and Case 8, which uses e to the minus 7 lambda,
-    which bounds the printed e to the minus 50 over 7 lambda in 9.36. Each hypothesis set is
-    satisfiable: Instances117 builds nonempty instances of Theorems J and K.
+    which bounds the printed e to the minus 50 over 7 lambda in 9.36. Instances117 builds
+    instances of the two Theorem K statements and of a leaf assembly of Theorem J,
+    Decomp117.theoremJ_bound_of_leaves; it gives no instance of the hypotheses of
+    excess_bound_of_720.
 
 review:
   status: "self-assessed"

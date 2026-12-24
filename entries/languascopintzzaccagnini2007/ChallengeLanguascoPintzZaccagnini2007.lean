@@ -25,7 +25,9 @@ the Theorem describes.
 All three are proved from three results of the literature that the paper cites, each taken as an
 explicit hypothesis, never as an axiom:
 * `Lemma41Statement481`: Lemma 4.1 of the paper, quoted there from Pintz, ELAZ 2004, Theorem 10,
-  the explicit formula for the major arc integral;
+  the explicit formula for the major arc integral. It is assumed with no factor `Sing n` on its
+  error terms or small series bound. The only printed proof the lab found gives a relative form
+  with that factor, so it does not give this assumption;
 * `JutilaTheorem18_481`: Jutila 1977, Theorem 1, display 1.8, the zero density bound for
   primitive characters;
 * `IwaniecTheorem2_1123`: Iwaniec 1974, Theorem 2, page 97, the zero free region, read for
@@ -316,7 +318,11 @@ display 8, with generalized singular series `Sg`, up to `O(X e^{-cH} + X / √T)
 The zeros are counted with multiplicity at most their analytic order. The list of zeros need not
 contain every zero of display 8, and `‖Sg i j n‖ ≤ ε` is asked only when `r_i` or `r_j` does not
 divide `C(ε) n`, without the conductor condition; both make the hypothesis weaker than the
-printed lemma. -/
+printed lemma.
+
+The error terms and the small series bound here carry no factor `Sing n`, the singular series of
+`n`. The only printed proof the lab found, arXiv 1804.05561, gives a relative form with that
+factor, so it does not give this assumption. -/
 def Lemma41Statement481 : Prop :=
   ∃ c ε₀ B H₀ T₀ : ℝ, 0 < c ∧ 0 < ε₀ ∧ 0 ≤ B ∧
     ∃ Cε : ℝ → ℕ, (∀ ε, 0 < Cε ε) ∧

@@ -50,7 +50,7 @@ sources:
   - title: "The ternary Goldbach problem"
     authors:
       - "H. A. Helfgott"
-    id: "arXiv:1501.05438"
+    id: "https://webusers.imj-prg.fr/~harald.helfgott/anglais/PartI.pdf"
     type: "book"
     location: "book draft of December 15, 2019, Part I, Section 3.7.3.3, display 3.95 on page 86, with displays 3.62 and 3.63"
     relationship: "other"
@@ -58,7 +58,8 @@ sources:
       Cited input. Display 3.95, the count of zeros of L(s, chi) for chi primitive and T >= 1
       with error 0.15 log qT + 3.389, is the hypothesis BookZeroCount, with the book's
       definition of N(T, chi): zeros with 0 < Re s < 1 and 0 <= Im s <= T, counted with
-      multiplicity and with half weight at Im s = 0 or T. It is not proved here.
+      multiplicity and with half weight at Im s = 0 or T. It is not proved here. arXiv:1501.05438
+      is an earlier version of the book, of January 2015, and is not the text cited.
     license: "unknown"
     author_endorsement: "not-contacted"
   - title: "PrimeNumberTheoremAnd"

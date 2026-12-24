@@ -4,16 +4,23 @@ version: "v0.4"
 project:
   name: "Goldbach representations in short intervals and primes in short intervals, after Goldston"
   description: >-
-    The Theorem, display 6, of D. A. Goldston, Linnik's theorem on Goldbach numbers in short
-    intervals, Glasgow Math. J. 32 (1990) 285-297, with no hypothesis. Let R(m) be the sum of
-    log p log p' over ordered pairs of primes with p + p' = m, and J(N, h) the integral over
-    [1, N] of (theta(x + h) - theta(x) - h)^2. Then there is a constant C > 0 such that for every
-    eps > 0, all sufficiently large N and every integer K with 1 <= K <= N / log^3 N, the sum over
-    -K <= n <= K of (K - |n|) R(N + n) differs from K^2 N by at most J(N, K) + C K N + eps K^2 N.
-    The inequality bounds the error of a short interval average of Goldbach representations by
-    the mean square of primes in short intervals. Binary Goldbach is open and is not claimed.
-    An AI agent wrote the Lean code; the statement was checked against the paper by AI agents
-    and is offered for human audit.
+    The Theorem, display 6, and Corollaries 1 and 2 of D. A. Goldston, Linnik's theorem on Goldbach
+    numbers in short intervals, Glasgow Math. J. 32 (1990) 285-297, with no unproved hypothesis
+    beyond those the statements themselves carry. Let R(m) be the sum of log p log p' over ordered
+    pairs of primes with p + p' = m, r(m) the number of such pairs, and J(N, h) the integral over
+    [1, N] of (theta(x + h) - theta(x) - h)^2. Display 6: there is a constant C > 0 such that for
+    every eps > 0, all sufficiently large N and every integer K with 1 <= K <= N / log^3 N, the sum
+    over -K <= n <= K of (K - |n|) R(N + n) differs from K^2 N by at most J(N, K) + C K N + eps K^2
+    N. Corollary 1: if J(N, K) = o(K^2 N) then the sum of r(n) over N <= n <= N + K is asymptotic to
+    K N / log^2 N. Corollary 2: there are absolute constants C, c > 0 such that if J(N, K) = o(K^2
+    N) and C log^2 N <= K then for all large N at least c K of the n in [N, N + K] are sums of two
+    primes. In all three statements K is limited to K <= N / log^3 N. The paper says on page 292
+    that this limit on K can be dropped in Corollary 1, and that is not formalized. No K that
+    satisfies the condition on J is exhibited in Lean. On paper, K equal to the integer part of N /
+    log^3 N meets the condition, by the prime number theorem with an error term, and page 286 says
+    that it holds unconditionally for K from N^(1/6+eps) on. Neither fact is checked in Lean. Binary
+    Goldbach is open and is not claimed. AI agents wrote the Lean code; the statements were checked
+    against the paper by AI agents and are offered for human audit.
   authors:
     - "Steve Hubbard"
   license: "Apache-2.0"
@@ -30,17 +37,24 @@ sources:
       - "D. A. Goldston"
     id: "doi:10.1017/S001708950000937X"
     type: "article"
-    location: "Glasgow Math. J. 32 (1990), pages 285 to 297, the Theorem, display 6, page 286"
+    location: "Glasgow Math. J. 32 (1990), pages 285 to 297: the Theorem, display 6, and Corollaries 1 and 2, displays 7 and 8, pages 286 and 287; proofs of the corollaries, page 292"
     relationship: "formalizes"
     note: >-
-      Formalizes the Theorem of display 6 with the definitions of displays 2 and 5. The statement
-      is the paper's. The proof differs: it replaces the integral over the unit circle by an
-      inequality for window sums and then uses the prime number theorem. The corollaries of the
-      paper are not part of this entry. The author has not been contacted.
+      Formalizes the Theorem of display 6 and Corollaries 1 and 2, with the definitions of displays
+      2 and 5, the corollaries only for K <= N / log^3 N. The proofs differ from the paper. For
+      display 6 the integral over the unit circle is replaced by an inequality for window sums,
+      followed by the prime number theorem. Corollary 1 is not deduced from display 6: it uses
+      averages with trapezoid weights whose error is bounded through J. Corollary 3 of the paper
+      is not part of this entry. The author has not been contacted.
     license: "unknown"
     author_endorsement: "not-contacted"
   - title: "PrimeNumberTheoremAnd"
     authors:
+      - "Arend Mellendijk"
+      - "Michael Stoll"
+      - "Abby J. Goldberg"
+      - "Mario Carneiro"
+      - "Heather Macbeth"
       - "the PrimeNumberTheoremAnd project contributors"
     id: "https://github.com/AlexKontorovich/PrimeNumberTheoremAnd"
     type: "formalization"
@@ -49,9 +63,12 @@ sources:
     note: >-
       The files under LeanLab/PNTPort/StrongPNT other than Bridge.lean, Mellin and residue
       calculus, bounds for zeta, the zero-free region and the strong prime number theorem, are
-      ported from this Apache-2.0 project, written by its contributors, with small fixes for
-      Mathlib v4.35.0-rc3 listed in PORTING.md; each file carries a notice, except
-      Tactic/LinearCombinationPrime.lean, which only re-exports the Mathlib tactic.
+      ported from this Apache-2.0 project, with small fixes for Mathlib v4.35.0-rc3 listed in
+      PORTING.md. Auxiliary.lean keeps the copyright line of Michael Stoll and
+      Tactic/AdditiveCombination.lean that of Abby J. Goldberg, with authors Goldberg, Mario
+      Carneiro and Heather Macbeth. Tactic/LinearCombinationPrime.lean only re-exports the Mathlib
+      tactic. The four files under LeanLab/PNTSieve, the Selberg sieve by Arend Mellendijk, are
+      ported from the same commit and keep their copyright lines and notices of the port.
     license: "Apache-2.0"
     author_endorsement: "not-contacted"
 
@@ -59,8 +76,9 @@ related_formalizations:
   - id: "https://github.com/AlexKontorovich/PrimeNumberTheoremAnd"
     relationship: "source of the ported StrongPNT files"
     note: >-
-      A web search on 2026-12-22 found no earlier Lean formalization of this theorem of
-      Goldston. The search was not exhaustive.
+      A web search on 2026-12-22 found no earlier Lean formalization of the Theorem of display 6
+      of Goldston. That search was not exhaustive, and no separate search was made for the two
+      corollaries.
   - id: "https://github.com/sthubbar/goldbach-lean/tree/main/entries/goldstonsuriajaya2021"
     relationship: "shares library files"
     note: >-
@@ -70,10 +88,12 @@ related_formalizations:
 
 status:
   scope: >-
-    Formalized, with no hypothesis: the Theorem, display 6, of Goldston 1990, as
-    theorem6_proved. The O(K N) and o(K^2 N) terms are read as uniform in K over
-    1 <= K <= N / log^3 N. Not formalized here: Corollaries 1, 2 and 3 and the other results of
-    the paper. Binary Goldbach remains open.
+    Formalized: the Theorem, display 6, of Goldston 1990, as theorem6_proved; Corollary 1, display
+    7, as corollary1_proved; and Corollary 2, display 8, as corollary2_proved. The O(K N) and o(K^2
+    N) terms are read as uniform in K over 1 <= K <= N / log^3 N. Both corollaries are limited to K
+    <= N / log^3 N, a limit that page 292 of the paper says can be dropped in Corollary 1. No K that
+    satisfies the condition J(N, K) = o(K^2 N) is exhibited in Lean. Not formalized here: Corollary
+    3 and the other results of the paper. Binary Goldbach remains open.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
@@ -87,16 +107,24 @@ automation:
       framework: "Claude Cowork"
       tool_setup: >-
         Claude Opus 5.5 agents wrote the lab Lean proof and definitions, according to the lab's
-        run records and agent settings. Claude Sonnet 5.6 packaged the entry: it assembled the
-        files needed, wrote the Challenge and Solution files and built and checked them. Lean 4
-        v4.35.0-rc3, Mathlib v4.35.0-rc3.
+        run records and agent settings, for display 6. Claude Sonnet 5.6 packaged the entry: it
+        assembled the files needed, wrote the Challenge and Solution files and built and checked
+        them. Lean 4 v4.35.0-rc3, Mathlib v4.35.0-rc3.
       cost:
-        wall_time: "agent runs over 2026-10-16 to 2026-12-22"
+        wall_time: "agent runs over 2026-10-16 to 2026-12-23"
         spend_usd: "subscription-based"
         hardware: "API-only, cloud sandbox and a desktop workstation"
       prompting_notes: >-
         The agents ran under a standing research brief to formalize published Goldbach-related
         papers and the analytic inputs they cite, recording every cited input until proved.
+    - method: "agent"
+      models:
+        - "Claude Sonnet 5.6 (claude-sonnet-5-6), Anthropic"
+      framework: "Claude Agent SDK"
+      tool_setup: >-
+        Claude Sonnet 5.6 added Corollaries 1 and 2 to the entry: it ported the lab proof files,
+        trimmed to the declarations used, and built and compared them. The lab proofs of the
+        corollaries were written by AI agents; the model is not recorded in the files used here.
   spend_usd: "subscription-based"
   notes: >-
     Steve Hubbard directed the project and decided what to publish; AI agents wrote the Lean
@@ -104,33 +132,55 @@ automation:
 
 fidelity:
   divergences: >-
-    The paper states that for any integer 1 <= K <= N / log^3 N and all sufficiently large N the
-    absolute value of the weighted sum minus K^2 N is at most J(N, K) + O(K N) + o(K^2 N). The
-    Lean statement Theorem6 makes the quantifiers explicit: one constant C and, for each eps, one
-    threshold N0, both uniform in K over the range. The sum over -K <= n <= K is indexed by
-    j = n + K from 0 to 2K, and the subtraction N + j - K of natural numbers never truncates for
-    K <= N, which the range of K gives for large N. R(m) sums over p below m with p and m - p
-    prime, so the pairs are ordered. J is an interval integral of a bounded step function, which
-    is integrable, so it is not a junk value.
-
+    Display 6: the paper states that for any integer 1 <= K <= N / log^3 N and all sufficiently
+    large N the absolute value of the weighted sum minus K^2 N is at most J(N, K) + O(K N) + o(K^2
+    N). The Lean statement Theorem6 makes the quantifiers explicit: one constant C and, for each
+    eps, one threshold N0, both uniform in K over the range. The sum over -K <= n <= K is indexed by
+    j = n + K from 0 to 2K, and the subtraction N + j - K of natural numbers never truncates for K
+    <= N. R(m) sums over p below m with p and m - p prime, so the pairs are ordered, and r(m) counts
+    the same pairs. J is an interval integral of a bounded step function, so it is not a junk value.
+    Corollaries: K is a function of N that satisfies its bounds for all large N, and J(N, K) = o(K^2
+    N) means that the ratio tends to 0. The paper states the corollaries after the Theorem, and page
+    292 says that the limit K <= N / log^3 N can be dropped in Corollary 1. The Lean statements keep
+    that limit, so they are weaker than the paper's. In Corollary 2 the constants C and c are chosen
+    before K, and the conclusion counts the n in [N, N + K] with r(n) at least 1. No K that
+    satisfies the condition on J is exhibited in Lean, so Lean does not show that the hypothesis of
+    either corollary can be met. It can be met on paper. For K the integer part of N / log^3 N, the
+    bound theta(y) = y + O(y / log^4 y) gives J(N, K) = O(N^3 / log^8 N), while K^2 N has size N^3 /
+    log^6 N. Page 286 also says that the condition holds unconditionally for K from N^(1/6+eps) on,
+    citing earlier work that the audit did not read.
 review:
   status: "self-assessed"
   reviewers:
     - "AI statement auditor: a separate instance of Claude Opus 5.5 (claude-opus-5-5), Anthropic; not a human reviewer"
+    - "AI statement auditor for Corollaries 1 and 2: a separate instance of Claude Sonnet 5.6 (claude-sonnet-5-6), Anthropic; not a human reviewer"
   notes: >-
-    Status is self-assessed: every check was done by AI agents, so it is not an independent
-    review and not a human expert review. A separate AI agent of the model that wrote the proof
-    compared the definitions J, R and the statement Theorem6 with page images of pages 285 to
-    293 on 2026-10-19 and reported a match, including the uniform reading of the error terms.
-    The packaging agent, Claude Sonnet 5.6, compared the Challenge with page images of pages 285
-    and 286 on 2026-12-22, ran the Lean kernel and the Comparator, and printed the axioms of the
-    theorem: propext, Classical.choice and Quot.sound only. No human expert and no author of the
-    source has reviewed the entry.
+    Status is self-assessed: every check was done by AI agents, so it is not an independent review
+    and not a human expert review. A separate AI agent of the model that wrote the proof compared
+    the definitions J, R and the statement Theorem6 with page images of pages 285 to 293 on
+    2026-10-19 and reported a match, including the uniform reading of the error terms. The packaging
+    agent, Claude Sonnet 5.6, compared display 6 with page images of pages 285 and 286 on
+    2026-12-22. On 2026-12-23 Claude Sonnet 5.6 compared the statements of Corollaries 1 and 2 with
+    the text of the paper, ran the Lean kernel and the Comparator on all three theorems, with only
+    propext, Classical.choice and Quot.sound permitted. Later on 2026-12-23 a separate instance of
+    Claude Sonnet 5.6, which did not package the entry, audited the Challenge definitions and
+    statements of the two corollaries against page images of pages 285 to 287, 292 and 293, and
+    reported a match. It is an AI audit, not a human review, by the same model as the packaging
+    agent, and it did not rerun the Comparator. No human expert and no author of the source has
+    reviewed the entry.
 
 alignment:
   namespace: "LeanLab"
   statements:
     - source: "Goldston 1990, the Theorem, display 6"
       lean: "LeanLab.GoldbachGaps.Goldston1990.theorem6_proved"
+      module: "ChallengeGoldston1990"
+      status: "proved"
+    - source: "Goldston 1990, Corollary 1, display 7, for K <= N / log^3 N"
+      lean: "LeanLab.GoldbachGaps.Goldston1990.corollary1_proved"
+      module: "ChallengeGoldston1990"
+      status: "proved"
+    - source: "Goldston 1990, Corollary 2, display 8, for K <= N / log^3 N"
+      lean: "LeanLab.GoldbachGaps.Goldston1990.corollary2_proved"
       module: "ChallengeGoldston1990"
       status: "proved"

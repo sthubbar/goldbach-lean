@@ -90,7 +90,8 @@ sources:
       the Brun-Titchmarsh inequality, written by Arend Mellendijk, are ported from this Apache-2.0
       project with small fixes for Mathlib v4.35.0-rc3, listed in THIRD_PARTY.md and in
       entries/helfgottmajor/PORTING.md; each file carries a notice. Bridge.lean and
-      BrunTitchmarshAP.lean are lab-written. These files sit in the import closure of the lab
+      BrunTitchmarshAP.lean are lab-written. LeanLab/PNTPort/PsiChi/SmoothedDirichlet.lean is
+      adapted from the ported MediumPNT file. These files sit in the import closure of the lab
       modules this entry carries.
     license: "Apache-2.0"
     author_endorsement: "not-contacted"
@@ -104,7 +105,9 @@ sources:
     note: >-
       Van der Corput's second derivative test and the Kusmin-Landau inequality, written by Jason
       Hickey with Claude, Apache-2.0 per the Prove2Me terms, ported with namespace isolation and
-      fixes for Lean v4.35.0; the file keeps its copyright and licence lines.
+      fixes for Lean v4.35.0; the file keeps its copyright and licence lines. Its part on
+      interval and iterated differencing is by Shuze Chen, from openai/math, commit 1581d4c,
+      Apache-2.0.
     license: "Apache-2.0"
     author_endorsement: "not-contacted"
 
@@ -161,10 +164,29 @@ automation:
         headers and PORTING.md say, among them the proof bodies of the 25 leaf lemmas of
         Decomp1539a, the proof of section 8, in task 140 with GPT-6 Codex, and files under
         LeanLab/HardyLittlewood1923 and LeanLab/Tchudakov1938.
+    - method: "agent"
+      models: ["DeepSeek V4.1 Flash, DeepSeek"]
+      framework: "Open Math OS, the lab's prover runner"
+      tool_setup: >-
+        As named in lab commit messages, this model proved leaf lemmas in files of
+        LeanLab/ExceptionalSet that this entry carries, among them KarLemma2Split,
+        SPLIT_s5_S5_03_mvt_range and SPLIT_leaf_s1_case.
+    - method: "agent"
+      models: ["Gemini, Google"]
+      framework: "Jules"
+      tool_setup: >-
+        Gemini, run as Jules, wrote LeanLab/Perelli1996/Triad22.lean and smaller parts of
+        Perelli1996/DecompJ228, ExceptionalSet/DecompJ200 and BhowmikGrimmelt2026/DecompJ249.
+    - method: "agent"
+      models: ["GitHub Copilot"]
+      framework: "Lean Lab FREE runs"
+      tool_setup: >-
+        As named in lab commit messages, Copilot co-authored the commits for
+        LeanLab/ExceptionalSet/ParityDetector3382.lean and WBoundMoments1678.lean.
   spend_usd: "subscription-based"
   notes: >-
-    Steve Hubbard directed the project and decided what to publish. Claude and Codex wrote the
-    Lean code, see PORTING.md; the ported files are credited to their authors there, in
+    Steve Hubbard directed the project and decided what to publish. Claude, Codex, DeepSeek V4.1 Flash, Gemini, Copilot and
+    other lab prover agents wrote the Lean code, see PORTING.md; the ported files are credited to their authors there, in
     THIRD_PARTY.md and in the repository NOTICE. No file here contains a placeholder proof
     outside the Challenge file. No human expert has reviewed the mathematics.
 
@@ -209,4 +231,4 @@ alignment:
       module: "ChallengeBrudernPerelli1998Thm2"
       status: "proved"
 
-acknowledgements: "Mathlib and the Lean FRO; J. Brüdern and A. Perelli for the paper; A. A. Karacuba and I. M. Vinogradov for the estimates it rests on; the PrimeNumberTheoremAnd contributors, Arend Mellendijk and Jason Hickey for the ported code."
+acknowledgements: "Mathlib and the Lean FRO; J. Brüdern and A. Perelli for the paper; A. A. Karacuba and I. M. Vinogradov for the estimates it rests on; the PrimeNumberTheoremAnd contributors, Arend Mellendijk, Jason Hickey and Shuze Chen for the ported code."

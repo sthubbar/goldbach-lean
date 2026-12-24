@@ -5,9 +5,10 @@
 `LeanLab.KadiriLumley2014.PalomarKL45` and `LeanLab.KadiriLumley2014.PalomarSummable`, taken from the lab's Lean v4.35.0 tree on 2026-11-22,
 and of `LeanLab.KadiriLumley2014.Row59Budget`, whose 48 further modules were taken from lab commit
 7c8cf7e5d3 on 2026-12-05.
-They prove three conditional theorems about H. Kadiri and A. Lumley, Short effective intervals
+They prove four conditional theorems about H. Kadiri and A. Lumley, Short effective intervals
 containing primes, Integers 14, 2014, A61, arXiv 1407.7902: one row of Table 2 of Theorem 1.1,
-`row_of_inputs`; row 45 of Table 2 in a natural number form, `kl45_of_inputs`; and the ternary
+`row_of_inputs`; row 45 of Table 2 in a natural number form, `kl45_of_inputs`; row 59 of
+Table 2, `row59_of_inputs`, see Version 3 below; and the ternary
 Goldbach range of Corollary 1.2 with row 57 of Table 2 in place of row 60,
 `corollary57_of_inputs`. Two more compared theorems, `zeroError_hasSum` and
 `row_zeroError_hasSum`, are unconditional and prove that the zero series in display 2.64
@@ -73,7 +74,9 @@ mpmath computation puts the relative margin of display 2.64 at row 59 at about 0
   c39a751132c88b6e8080b74c74023fd95b3d8be0, Apache-2.0, written by the PrimeNumberTheoremAnd
   project contributors: Mellin and residue calculus on rectangles, bounds for ζ, the conjugation
   symmetry of ζ'/ζ, the zero free region and the strong prime number theorem. Each file carries
-  a notice of the port. These files are byte for byte the copies in `entries/dudek2014`, which
+  a notice of the port. `Auxiliary.lean` keeps its upstream line, Copyright (c) 2024 Michael
+  Stoll, and `Tactic/AdditiveCombination.lean` keeps its upstream line, Copyright (c) 2022
+  Abby J. Goldberg, authors Abby J. Goldberg, Mario Carneiro and Heather Macbeth. These files are byte for byte the copies in `entries/dudek2014`, which
   are the copies in `entries/goldstonsuriajaya2021` and `entries/goldbachintervalsrh445`; their
   PORTING.md lists the changes: `@[blueprint ...]` attributes and `import Architect` removed,
   import paths renamed, `Tactic/LinearCombinationPrime.lean` re-exporting Mathlib's
@@ -91,7 +94,7 @@ For the root NOTICE, the ported files of this entry are under
 
 ## Who wrote the code
 
-* Codex by OpenAI wrote 29 of the 35 files under `LeanLab/KadiriLumley2014/` in the lab's
+* Codex by OpenAI wrote many of the files under `LeanLab/KadiriLumley2014/` in the lab's
   Codex tasks from 2026-10-25, as their headers say: the table of the paper and its
   arithmetic, the weight and its moments, the smoothing transform, the explicit formula with the
   zero sum, and the steps of section 2 in `Decomp92`. Some lemmas of `Decomp92` were added on
@@ -112,13 +115,13 @@ For the root NOTICE, the ported files of this entry are under
 * Every file is in the Lean module system: a `module` header, `public import`, and
   `@[expose] public section`, or `public meta section` for tactic files; the leading comment
   became a module doc comment; `#print axioms` lines were removed.
-* 49 files are byte for byte the copies in `entries/dudek2014`, which carry the rc3 port: the 16
-  ported files, the 22 files under `PNTPort/ZetaZeros/` and `PNTPort/ExplicitPsi1/`, six files of
-  `Dudek2014/`, `ChebyshevExplicit/Psi30`, `ChenExplicit/GammaBounds`, `Helfgott2013/GammaFine`,
-  `Common/Goldbach` and `Verifications/PrattCertificates`.
+* 47 files are byte for byte the copies in `entries/dudek2014`, which carry the rc3 port: the 16
+  ported files, the 22 files under `PNTPort/ZetaZeros/` and `PNTPort/ExplicitPsi1/`, five files of
+  `Dudek2014/`, `ChebyshevExplicit/Psi30`, `ChenExplicit/GammaBounds`, `Helfgott2013/GammaFine`
+  and `Common/Goldbach`. `Dudek2014/Display.lean` differs from the copy there in one comment.
 * `KadiriLumley2014/Corollary.lean` keeps from the lab file `goldbach_top`, the partition
   `4 · 10^18 + 2 = 241 + 3999999999999999761`, `exp60_le` and `kl45_of_row`, unchanged. The
-  primality proofs `p777448979`, `p13994081623` and `pBig` are the ones of `entries/dudek2014`,
+  primality proofs `p777448979`, `p13994081623` and `pBig`, in the same file, are
   Lucas certificates through `prattZ` and `zmod_ne_one` with every modular power proved by
   `reduce_mod_char`, so no kernel unfolds a large `decide`. Its import of the lab's
   `Verifications.Pratt` became an import of `Verifications.PrattCertificates`, which drops the

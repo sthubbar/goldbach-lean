@@ -11,8 +11,8 @@ Beijing, 1988, as the paper cites it. Lemma 3 at the exponent 7/8 is the explici
 theorem of Helfgott 2013.
 
 By folder: 28 files of `Song2020/`, and one each of `Akeno2026/`, `BakerHarmanPintz1997/` and
-`Common/`. None of them was in an earlier entry of this repository. No file carries a private
-person's name.
+`Common/`. `Common/CircleOrth.lean` is also in the Gallagher 1975 entry, with only header
+comment differences. No file carries a private person's name.
 
 ## Who wrote the code
 
@@ -39,11 +39,9 @@ person's name.
   `ExponentialSums.vdC_second_derivative`, Prove2Me id 1038fb61-45dc-46e6-9a1c-862d2aa8430c,
   https://beta.prove2.me, Copyright 2026 Jason Hickey, authors Jason Hickey with Claude,
   Apache-2.0. The port moved its declarations into a separate namespace and fixed it for Lean
-  4.35; the file keeps its copyright and license notice. Proposed text for the repository
-  NOTICE: The file entries/song2020/LeanLab/BakerHarmanPintz1997/PortedVanDerCorput.lean is
-  ported from the Prove2Me submission ExponentialSums.vdC_second_derivative, Copyright 2026 Jason
-  Hickey, licensed under the Apache License, Version 2.0; the file carries its copyright and
-  license notice.
+  4.35; the file keeps its copyright and license notice. Its part on interval and iterated
+  differencing is by Shuze Chen, from openai/math, commit 1581d4c, Apache-2.0. Credited in the
+  repository NOTICE.
 * No PrimeNumberTheoremAnd code is included.
 
 ## Changes made for this repository

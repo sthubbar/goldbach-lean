@@ -20,7 +20,10 @@ project:
     proved here from Siegel's theorem. The coefficient 2 c0 C of k and N is the one that the
     paper's own display 2 gives; the printed theorem states C of k and N in [1, 2] and omits the
     factor 2 c0, and the entry does not claim the range [1, 2]. Binary Goldbach, the case k = 0,
-    is open and is not claimed. AI agents wrote the Lean code, Claude by Anthropic with a few
+    is open and is not claimed. The explicit formula is assumed with no factor Sing n, the
+    singular series of n, on its error terms or small series bound. The only printed proof the
+    lab found gives a relative form with that factor, so it does not give this assumption. AI
+    agents wrote the Lean code, Claude by Anthropic with a few
     leaves from other lab provers listed in PORTING.md, and it is offered for human audit.
   authors:
     - "Steve Hubbard"
@@ -60,8 +63,10 @@ sources:
     relationship: "background"
     note: >-
       Cited input. Theorem 10 is the explicit formula for the binary major arc integral that the
-      paper quotes as Lemma 4.1; the entry takes Lemma 4.1 as printed in the paper as the
-      hypothesis Lemma41Statement481. The lab had no copy of this proceedings volume and compared
+      paper quotes as Lemma 4.1; the hypothesis Lemma41Statement481 follows the
+      paper's quotation, with no factor Sing n on the error terms or the small series bound. The
+      only printed proof the lab found, arXiv 1804.05561, gives a relative form with that factor,
+      which does not give the hypothesis. The lab had no copy of this proceedings volume and compared
       the hypothesis with the paper's quotation and with the author's later open restatements.
     license: "unknown"
     author_endorsement: "not-contacted"
@@ -104,7 +109,9 @@ sources:
       residue calculus and the prime number theorem with classical error term, and four files
       under LeanLab/PNTSieve, the Selberg sieve and its bounds by Arend Mellendijk, are ported
       from this Apache-2.0 project with small fixes for Mathlib v4.35.0-rc3, listed in
-      PORTING.md; each file carries a notice.
+      PORTING.md; each file carries a notice. Auxiliary.lean keeps the copyright line of Michael Stoll
+      and Tactic/AdditiveCombination.lean that of Abby J. Goldberg, authors Abby J. Goldberg, Mario
+      Carneiro and Heather Macbeth.
     license: "Apache-2.0"
     author_endorsement: "not-contacted"
 
@@ -172,7 +179,8 @@ fidelity:
     paper, quoted there from Pintz, ELAZ 2004, Theorem 10, which the lab could not obtain; the
     lab compared it with the paper's quotation and found it at most as strong as the printed
     lemma, but the only open version of Pintz's formula with a full proof, arXiv 1804.05561,
-    carries extra factors in its error terms and does not imply it. JutilaTheorem18_481 is
+    carries the singular series factor Sing n on its error terms and small series bound, so it
+    gives only a relative form and does not imply this hypothesis. JutilaTheorem18_481 is
     Jutila 1977, Theorem 1, display 1.8, with an arbitrary finite family of primitive character
     zeros counted with analytic multiplicity; the printed page does not say whether zeros are
     counted with multiplicity, and the paper on page 775 takes the zeros of Lemma 4.1, whose

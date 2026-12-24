@@ -9,7 +9,8 @@ LICENSE file at the root of this repository, and the repository NOTICE lists the
 * Upstream: https://github.com/AlexKontorovich/PrimeNumberTheoremAnd, commit
   c39a751132c88b6e8080b74c74023fd95b3d8be0.
 * Licence: Apache-2.0.
-* Authors: the PrimeNumberTheoremAnd project contributors. `Tactic/AdditiveCombination.lean`
+* Authors: the PrimeNumberTheoremAnd project contributors. `Auxiliary.lean` keeps its upstream
+  line, Copyright (c) 2024 Michael Stoll. `Tactic/AdditiveCombination.lean`
   keeps its upstream line, Copyright (c) 2022 Abby J. Goldberg, authors Abby J. Goldberg, Mario
   Carneiro and Heather Macbeth.
 * Changes: blueprint attributes and comments removed, import paths renamed under `LeanLab.PNTPort`,
@@ -18,6 +19,16 @@ LICENSE file at the root of this repository, and the repository NOTICE lists the
   `Mathlib.Tactic.LinearCombinationPrime`. In `Tactic/AdditiveCombination.lean` the last example
   of the docstring takes `qc` and `hqc` as hypotheses instead of global constants. Each file
   carries a notice of the port.
+
+## PrimeNumberTheoremAnd, adapted file
+
+* Path: `LeanLab/PNTPort/PsiChi/SmoothedDirichlet.lean`, adapted from
+  `LeanLab/PNTPort/StrongPNT/MediumPNT.lean`.
+* Upstream: https://github.com/AlexKontorovich/PrimeNumberTheoremAnd, commit
+  c39a751132c88b6e8080b74c74023fd95b3d8be0.
+* Licence: Apache-2.0.
+* Authors: the PrimeNumberTheoremAnd project contributors.
+* Changes: listed in the file header.
 
 ## PrimeNumberTheoremAnd, Selberg sieve by Arend Mellendijk
 
@@ -38,7 +49,9 @@ LICENSE file at the root of this repository, and the repository NOTICE lists the
 * Upstream: the Prove2Me submission `ExponentialSums.vdC_second_derivative`, id
   1038fb61-45dc-46e6-9a1c-862d2aa8430c, accepted 2026-09-21, https://beta.prove2.me .
 * Licence: Apache-2.0, per the Prove2Me terms.
-* Authors: Jason Hickey, with Claude. Copyright 2026 Jason Hickey.
+* Authors: Jason Hickey, with Claude. Copyright 2026 Jason Hickey. The part on interval and
+  iterated differencing is by Shuze Chen, from openai/math, commit 1581d4c, Apache-2.0, Prove2Me
+  ids f93b116c-d513-45a7-ae9f-60700d5ca9b2 and ef67576d-aead-472c-a25e-9f75a982bbc8.
 * Changes: namespace isolation, fixes for Lean and Mathlib v4.35.0 (the source environment was
   Lean v4.33.1), conversion to the Lean module system for v4.35.0-rc3, and removal of its
   `#print` lines. The file keeps its copyright and licence lines and carries a notice of the port.

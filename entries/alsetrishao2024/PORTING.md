@@ -28,7 +28,10 @@ below. None of them needed a fix for Mathlib v4.35.0-rc3.
 * `LeanLab/PNTPort/StrongPNT/`, 16 files, from PrimeNumberTheoremAnd commit
   c39a751132c88b6e8080b74c74023fd95b3d8be0, Apache-2.0, written by the PrimeNumberTheoremAnd
   project contributors: the zero-free region for ζ, Mellin calculus, residue calculus on
-  rectangles, bounds for ζ and the strong prime number theorem. Each file carries a notice. Same
+  rectangles, bounds for ζ and the strong prime number theorem. `Auxiliary.lean` keeps its upstream
+  line, Copyright (c) 2024 Michael Stoll, and `Tactic/AdditiveCombination.lean` keeps its upstream
+  line, Copyright (c) 2022 Abby J. Goldberg, authors Abby J. Goldberg, Mario Carneiro and Heather
+  Macbeth. Each file carries a notice. Same
   files and same changes as in the Heath-Brown 1985, Bombieri-Vinogradov 1965 and Hardy-Littlewood
   1923 entries; see their PORTING.md. `StrongPNT/Bridge.lean` is lab-written.
 * `LeanLab/PNTSieve/AuxResults.lean`, `Basic.lean`, `Selberg.lean`, `SelbergBounds.lean` and
@@ -37,6 +40,11 @@ below. None of them needed a fix for Mathlib v4.35.0-rc3.
   and carries a notice of the port. They are the copies in the Hardy-Littlewood 1923 entry, whose
   PORTING.md and that of the Brun 1919 entry list the changes. `PNTSieve/BrunTitchmarshAP.lean`
   and `PNTSieve/MertensUpper.lean` are lab-written.
+* `LeanLab/PNTPort/PsiChi/SmoothedDirichlet.lean` is adapted from the ported PrimeNumberTheoremAnd
+  file `StrongPNT/MediumPNT.lean`, commit c39a751132c88b6e8080b74c74023fd95b3d8be0, Apache-2.0,
+  original authors the PrimeNumberTheoremAnd project contributors:
+  `SmoothedChebyshevDirichlet` and its two auxiliary lemmas, with an AI-written generalisation of
+  the coefficients.
 
 ## Changes made for this repository
 

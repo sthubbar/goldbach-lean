@@ -124,7 +124,8 @@ fidelity:
     all N > 1 rather than for large N. D_{1,2} counts a in A with Omega(a) <= 2.
     A configuration where the printed pointwise form fails, exponents 0.08, 0.09, 0.12, 0.25, is
     proved in the exponent model in the Lean Lab file LeanLab/ChenDoubleSieve/Wu2008Lemma22Gap.lean,
-    not part of this entry. Li 2024 Lemma 3.1 has the same divergences as Wu's Lemma 2.2: its
+    in a private repository, not part of this entry. Li 2024 Lemma 3.1 has the same divergences
+    as Wu's Lemma 2.2: its
     S15 runs over the repaired range N^{kappa2} <= p4 < N^{1/2-3 kappa1}, kappa1 = 1/11.49,
     instead of the printed one, and it is stated for Wu's A = {N - p} with the explicit error.
 

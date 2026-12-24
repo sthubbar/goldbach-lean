@@ -36,7 +36,13 @@ None of them has an unfinished proof in the lab, so no declaration was removed f
   c39a751132c88b6e8080b74c74023fd95b3d8be0, Apache-2.0: the zero-free region for ζ and the
   prime number theorem with error `x exp(-c √log x)`. Same files and same changes as in the
   Bombieri-Vinogradov 1965 and Heath-Brown 1985 entries; see their PORTING.md.
-  `StrongPNT/Bridge.lean` is lab-written.
+  `StrongPNT/Bridge.lean` is lab-written. `StrongPNT/Auxiliary.lean` keeps its upstream line,
+  Copyright (c) 2024 Michael Stoll, and `StrongPNT/Tactic/AdditiveCombination.lean` keeps its
+  upstream line, Copyright (c) 2022 Abby J. Goldberg, authors Abby J. Goldberg, Mario Carneiro
+  and Heather Macbeth.
+* `LeanLab/PNTPort/PsiChi/SmoothedDirichlet.lean` is adapted from the ported
+  `PNTPort/StrongPNT/MediumPNT.lean`, same commit, Apache-2.0, original authors the
+  PrimeNumberTheoremAnd project contributors. Its header lists the changes.
 * `LeanLab/PNTSieve/AuxResults.lean`, `Basic.lean`, `Selberg.lean`, `SelbergBounds.lean` and
   `BrunTitchmarsh.lean`, from the same commit, `PrimeNumberTheoremAnd/Mathlib/NumberTheory/Sieve/`
   and the Brun-Titchmarsh file, Apache-2.0, written by Arend Mellendijk: the Selberg sieve, its

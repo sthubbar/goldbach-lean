@@ -48,8 +48,8 @@ part of the paper's data.
 * The lab proof used one bignum sieve equality over all integers per window of up to
   2 · 10^6, with `% 2 ^ W` and `Nat.log2`, in modules whose kernel memory grew with each
   window. Palomar's con-ron kernel is slow on that form. The entry uses the odd window checker
-  of the Granville, van de Lune and te Riele entry instead: 125 windows of at most about
-  990000 even numbers, four per module, each window inside one segment between two rows, so
+  of the Granville, van de Lune and te Riele entry instead: 125 windows of at most
+  495000 even numbers, a span of about 990000, four per module, each window inside one segment between two rows, so
   the bound tried in each window is the row value p of that segment.
 * The lab's `table4_least` did not show that p of n equals the printed p at each row. The
   entry proves `minGB n = p` for each of the 28 rows, from the window bound at n and a divisor

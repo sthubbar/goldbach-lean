@@ -37,8 +37,9 @@ of `#print axioms` lines, except the changes listed below.
   architect and burst sessions run Claude; leaf lemmas of the lab are also closed by Codex by
   OpenAI and other lab prover agents, so some of these leaves may be theirs.
 * Claude also wrote the earlier lab files of `HeathBrown1985/`, `PNTSieve/`, `AlmostPrimes/`
-  and `PNTPort/` outside `StrongPNT/` and the Perron ports, as the entries they come from say,
-  and did the packaging for this repository.
+  and `PNTPort/` outside `StrongPNT/`, the Perron ports and the adapted part of
+  `PsiChi/SmoothedDirichlet.lean`, as the entries they come from say, and did the packaging for
+  this repository.
 
 ## Ported code
 
@@ -48,6 +49,12 @@ of `#print axioms` lines, except the changes listed below.
   rectangles, bounds for ζ and the strong prime number theorem. Each file carries a notice. Same
   files and same changes as in the Tolev 2009, Bombieri-Vinogradov 1965 and Alsetri-Shao 2024
   entries; see their PORTING.md. `StrongPNT/Bridge.lean` is lab-written.
+  `StrongPNT/Auxiliary.lean` keeps its upstream line, Copyright (c) 2024 Michael Stoll, and
+  `StrongPNT/Tactic/AdditiveCombination.lean` keeps its upstream line, Copyright (c) 2022
+  Abby J. Goldberg, authors Abby J. Goldberg, Mario Carneiro and Heather Macbeth.
+* `LeanLab/PNTPort/PsiChi/SmoothedDirichlet.lean` adapts `SmoothedChebyshevDirichlet` and its
+  two auxiliary lemmas from the ported `StrongPNT/MediumPNT.lean`, same commit, Apache-2.0,
+  original authors the PrimeNumberTheoremAnd project contributors.
 * `LeanLab/PNTPort/Perron/Sinc.lean`, `Cauchy.lean` and one lemma of `Cutoff.lean` are narrow
   ports from the same PrimeNumberTheoremAnd commit, as the repository NOTICE says.
 * The Vaughan identity and Siegel-Walfisz machinery come from the lab's own Heath-Brown 1985

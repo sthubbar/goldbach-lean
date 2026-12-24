@@ -43,10 +43,21 @@ VI, pages 99 to 100, the mean value theorem of Karacuba's Lemma 1, a padding of 
   `BakerHarmanPintz1997/PortedVanDerCorput` (task 219).
 * `BakerHarmanPintz1997/PortedVanDerCorput.lean` is ported from the Prove2Me submission
   `ExponentialSums.vdC_second_derivative`, Copyright 2026 Jason Hickey, authors Jason Hickey and
-  Claude, Apache-2.0; the file keeps its copyright and licence lines.
+  Claude, Apache-2.0; the file keeps its copyright and licence lines. Its part on interval and
+  iterated differencing is by Shuze Chen, from openai/math, commit 1581d4c, Apache-2.0.
+* Commit messages of the lab's Open Math OS runner name DeepSeek V4.1 Flash for proofs of leaf
+  lemmas, in files such as `KarLemma2Split`, `SPLIT_s5_S5_03_mvt_range` and
+  `SPLIT_leaf_s1_case`.
+* Gemini, Google, run as Jules: `Perelli1996/Triad22.lean`, and smaller parts of
+  `Perelli1996/DecompJ228`, `ExceptionalSet/DecompJ200` and `BhowmikGrimmelt2026/DecompJ249`.
+* Lab FREE runs, commits co-authored by Copilot: `ExceptionalSet/ParityDetector3382.lean` and
+  `ExceptionalSet/WBoundMoments1678.lean`.
 * `PNTPort/StrongPNT/`, all but the lab-written `Bridge.lean`, and `PNTSieve/`, all but the
   lab-written `BrunTitchmarshAP.lean`, are ported from PrimeNumberTheoremAnd, see THIRD_PARTY.md.
-  The other folders under `PNTPort/` are lab-written; some of their docstrings say which
+  The other folders under `PNTPort/` are lab-written, except that `PsiChi/SmoothedDirichlet.lean`
+  is adapted from the ported `StrongPNT/MediumPNT.lean`, commit
+  c39a751132c88b6e8080b74c74023fd95b3d8be0, Apache-2.0, original authors the
+  PrimeNumberTheoremAnd project contributors; some of their docstrings say which
   PrimeNumberTheoremAnd argument they follow.
 * Claude Opus 5.5 did the packaging for this repository.
 

@@ -55,7 +55,7 @@ sources:
       - "T. Estermann"
     id: "Proc. Akad. Wet. Amsterdam 41 (1938); Izv. Akad. Nauk SSSR (1938); Proc. London Math. Soc. 44 (1938)"
     type: "articles"
-    location: "as cited by Heath-Brown 1985 and by M. B. Nathanson, arXiv:math/0412220"
+    location: "as cited by Heath-Brown 1985 and by A. V. Kumchev and D. I. Tolev, arXiv:math/0412220"
     relationship: "background"
     note: "Original sources of the almost-all Goldbach theorem E(X) << X (log X)^{-A}, proved here by Heath-Brown's route."
     license: "unknown"
@@ -71,6 +71,12 @@ sources:
       Sixteen files under LeanLab/PNTPort/StrongPNT, the zero-free region for zeta and the prime
       number theorem with classical error term, are ported from this Apache-2.0 project with small
       fixes for Mathlib v4.35.0-rc3, listed in PORTING.md; each file carries a notice.
+      Auxiliary.lean keeps its upstream line, Copyright (c) 2024 Michael Stoll, and
+      Tactic/AdditiveCombination.lean keeps its upstream line, Copyright (c) 2022 Abby J.
+      Goldberg, authors Abby J. Goldberg, Mario Carneiro and Heather Macbeth. Also ported from
+      this project are LeanLab/PNTPort/Perron/Sinc.lean and Cauchy.lean, one lemma copied into
+      Perron/Cutoff.lean, and the part of PNTPort/PsiChi/SmoothedDirichlet.lean adapted from
+      MediumPNT.lean.
     license: "Apache-2.0"
     author_endorsement: "not-contacted"
 
@@ -112,7 +118,8 @@ automation:
   spend_usd: "subscription-based"
   notes: >-
     Steve Hubbard directed the project and decided what to publish; AI agents wrote the lab's own
-    Lean code and the statements, and ported the 16 StrongPNT files, whose code is by the
+    Lean code and the statements, and ported the 16 StrongPNT files, the two Perron files and the
+    other copied or adapted pieces named in PORTING.md, whose code is by the
     PrimeNumberTheoremAnd contributors. Cited literature results that the lab states with sorry elsewhere
     were removed from this repository copy, so no file here contains sorry outside the Challenge
     files. No human expert has reviewed the mathematics.

@@ -16,6 +16,9 @@ between 2026-10-16 and 2026-10-25, except as follows.
   renamed, `Tactic/LinearCombinationPrime.lean` re-exporting Mathlib's
   `Mathlib.Tactic.LinearCombinationPrime`, MellinCalculus `Smeas` restored, an explicit
   measurability term in EulerMaclaurin, and the `Set.uIoc_of_le` rewrite in MediumPNT.
+  `Auxiliary.lean` keeps its line Copyright (c) 2024 Michael Stoll, and
+  `Tactic/AdditiveCombination.lean` its line Copyright (c) 2022 Abby J. Goldberg, authors
+  Abby J. Goldberg, Mario Carneiro and Heather Macbeth; both are released under Apache 2.0.
 * Everything else is lab-written, including `PNTPort/ZetaZeros/` and `PNTPort/ExplicitPsi1/`.
 
 ## Changes made for this repository

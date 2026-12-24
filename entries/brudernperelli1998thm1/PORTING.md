@@ -35,7 +35,7 @@ page 354, with no hypothesis. Goldbach's problem remains open; nothing here clai
   `UpJ200/Lemma2MVSplit`, and the proof bodies of `Decomp1539a`.
 * Commit messages of the lab's Open Math OS runner name DeepSeek V4.1 Flash, Kimi K3.1 Pro and
   Mistral Large for proofs of single leaf lemmas, in files such as `KnapowskiTuran1129`,
-  `SPLIT_knapowski_display72_1129`, `KarLemma2Split`, `Lemma2MVSplit` and `Lemma3MV617Integral`.
+  `SPLIT_knapowski_display72_1129`, `Lemma2MVSplit` and `Lemma3MV617Integral`.
   The same runner wrote `Theorem1Wire1217`; that commit names no model. One commit on
   `Prep1122MainWire` is co-authored by GitHub Copilot.
 * Ported third party code, with its authors and licences, is listed in `THIRD_PARTY.md`: eight

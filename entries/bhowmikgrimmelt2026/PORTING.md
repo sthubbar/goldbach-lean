@@ -50,7 +50,10 @@ header and the removal of `#print axioms` lines, except the changes listed below
   project contributors: Mellin calculus, residue calculus on rectangles, bounds for ζ, the
   conjugation symmetry of ζ'/ζ and the strong prime number theorem. Each file carries a notice;
   `Tactic/LinearCombinationPrime.lean` only re-exports Mathlib's tactic. They are the files and
-  changes of the Gallagher 1975 and Dudek 2014 entries.
+  changes of the Gallagher 1975 and Dudek 2014 entries. `Auxiliary.lean` keeps its upstream
+  line, Copyright (c) 2024 Michael Stoll, and `Tactic/AdditiveCombination.lean` keeps its
+  upstream line, Copyright (c) 2022 Abby J. Goldberg, authors Abby J. Goldberg, Mario Carneiro
+  and Heather Macbeth.
 * `LeanLab/PNTPort/Perron/Sinc.lean` and `Cauchy.lean`, narrow ports from the same commit,
   files `LaplaceInversion.lean` and `Mathlib/Topology/MetricSpace/Cauchy.lean`, as in the
   Estermann 1938 and Bombieri-Vinogradov 1965 entries.
@@ -65,27 +68,15 @@ header and the removal of `#print axioms` lines, except the changes listed below
   der Corput's second derivative test, from the Prove2Me submission
   `ExponentialSums.vdC_second_derivative`, Prove2Me id 1038fb61-45dc-46e6-9a1c-862d2aa8430c,
   https://beta.prove2.me, Copyright 2026 Jason Hickey, authors Jason Hickey with Claude,
-  Apache-2.0. It is the copy of the Song 2020 entry and keeps its notice.
+  Apache-2.0. Its part on interval and iterated differencing is by Shuze Chen, from
+  openai/math, commit 1581d4c, Apache-2.0. It is the copy of the Song 2020 entry and keeps its
+  notice.
 * One local lemma in `LeanLab/Routes/Decomp1551a.lean`, inside `left_edge_limit`, adapts
-  Mathlib's `Mathlib/NumberTheory/LSeries/RiemannZetaLogDeriv.lean`, Apache-2.0, and says so.
+  Mathlib's `Mathlib/NumberTheory/LSeries/RiemannZetaLogDeriv.lean`, Copyright (c) 2026 Terence
+  Tao, Apache-2.0, and says so.
 * No file of Arend Mellendijk's Selberg sieve, `PNTSieve`, is included.
 
-Proposed paths for the repository NOTICE, to add to the existing paragraphs:
-`entries/bhowmikgrimmelt2026/LeanLab/PNTPort/StrongPNT/` to the PrimeNumberTheoremAnd list;
-`entries/bhowmikgrimmelt2026/LeanLab/PNTPort/Perron/Sinc.lean` and `Cauchy.lean` to the
-paragraph on the narrow Perron ports; and two new paragraphs:
-
-> The file entries/bhowmikgrimmelt2026/LeanLab/Ported/Zeta23/RvM/ReZeroCount.lean and two
-> sections of entries/bhowmikgrimmelt2026/LeanLab/Routes/Decomp1551b.lean port code from
-> anthropics/formal-math, https://github.com/anthropics/formal-math, commit
-> e1a4e6508154ea59f030480661590a9fe3018011, files zeta23/Zeta23/RvM/ReZeroCount.lean,
-> zeta23/Zeta23/GammaFacts/Series.lean and StirlingVert.lean, Copyright 2026 Anthropic, PBC,
-> licensed under the Apache License, Version 2.0; each carries its copyright and license notice.
->
-> The file entries/bhowmikgrimmelt2026/LeanLab/BakerHarmanPintz1997/PortedVanDerCorput.lean is
-> ported from the Prove2Me submission ExponentialSums.vdC_second_derivative, Copyright 2026
-> Jason Hickey, licensed under the Apache License, Version 2.0; the file carries its copyright
-> and license notice.
+The repository NOTICE carries the paths and notices for this ported code.
 
 ## Changes made for this repository
 

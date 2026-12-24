@@ -25,8 +25,9 @@ project:
     1976, Theorem 10; and EvenGoldbachUpTo 4*10^18, the computation of Oliveira e Silva, Herzog
     and Pardi, Math. Comp. 83, 2014. Everything else is proved, including the diagonal bound
     with constant 1.0068 from BPTN and Ordinates14. Binary Goldbach is open and is not claimed.
-    An AI agent, Claude, wrote the Lean code, apart from
-    five sieve files ported from code by Arend Mellendijk.
+    AI agents wrote the Lean code, Claude, Codex,
+    Gemini, DeepSeek and other lab prover agents, apart from five sieve files ported from code by
+    Arend Mellendijk.
   authors:
     - "Steve Hubbard"
   license: "Apache-2.0"
@@ -55,7 +56,7 @@ sources:
       is the Lean Lab's own; there is no separate preprint. The authors have not been contacted.
     license: "unknown"
     author_endorsement: "not-contacted"
-  - title: "Inequalities for the Chebyshev functions theta(x) and psi(x), II"
+  - title: "Sharper bounds for the Chebyshev functions theta(x) and psi(x). II"
     authors:
       - "L. Schoenfeld"
     id: "doi:10.1090/S0025-5718-1976-0457374-X"
@@ -158,6 +159,24 @@ automation:
         The agents ran under a standing research brief to formalize Goldbach-related results
         and the analytic inputs they cite. Independent AI checks, other models than the author
         of the Lean code, read the named hypotheses against the literature before packaging.
+    - method: "agent"
+      models: ["Codex, OpenAI"]
+      framework: "Codex"
+      tool_setup: >-
+        Codex prover agents of the Lean Lab wrote proofs in lab tasks 79 and 204; PORTING.md
+        says which.
+    - method: "agent"
+      models: ["Gemini, Google"]
+      framework: "Gemini"
+      tool_setup: >-
+        A Gemini prover agent of the Lean Lab wrote proofs in lab task 154; PORTING.md says
+        which.
+    - method: "agent"
+      models: ["DeepSeek V4.1 Flash, DeepSeek"]
+      framework: "Open Math OS, the lab's prover runner"
+      tool_setup: >-
+        As named in lab commit messages, this model closed leaves of Routes/U1556Sweep and
+        U1556SweepB; PORTING.md says which.
   spend_usd: "subscription-based"
   notes: >-
     Steve Hubbard directed the project and decided what to publish; AI agents, Claude among
@@ -204,7 +223,7 @@ review:
   notes: >-
     Status is self-assessed: every check was done by AI agents, so it is not a human expert
     review. Before packaging, AI checks of the Lean Lab, recorded as J009521 to J009524 and
-    FABLE-CHECK-idea1 on the lab's duet branch, read each named input against the literature:
+    FABLE-CHECK-idea1 on the duet branch of the lab's private repository, read each named input against the literature:
     the Hadamard bound holds under RH for the zero family with multiplicity, by the derivation
     below, and fails for duplicated indices, which the second conjunct rules out; the explicit formula holds under
     RH only with symmetric truncations T n tending to infinity, which the third conjunct

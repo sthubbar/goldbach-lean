@@ -19,7 +19,16 @@ Anthropic, wrote them between 2026-10-16 and 2026-10-20, except as follows.
   3. EulerMaclaurin: an explicit `measurable_from_nat.comp Nat.measurable_floor` term replaces a
      `fun_prop` call.
   4. StrongPNT `BorelCaratheodoryDeriv`: the two half-differences rewritten before `field_simp`.
+* `StrongPNT/Auxiliary.lean` keeps its upstream line, Copyright (c) 2024 Michael Stoll, and
+  `StrongPNT/Tactic/AdditiveCombination.lean` keeps its upstream line, Copyright (c) 2022
+  Abby J. Goldberg, authors Abby J. Goldberg, Mario Carneiro and Heather Macbeth.
 * `StrongPNT/Bridge.lean` is lab-written.
+* `LeanLab/PNTPort/Perron/Sinc.lean` and `Cauchy.lean`, narrow ports from the same commit,
+  files `LaplaceInversion.lean` and `Mathlib/Topology/MetricSpace/Cauchy.lean`, Apache-2.0.
+  `Perron/Cutoff.lean` is lab-written and copies one lemma from `LaplaceInversion.lean`.
+* `LeanLab/PNTPort/PsiChi/SmoothedDirichlet.lean` adapts `SmoothedChebyshevDirichlet` and its
+  two auxiliary lemmas from the ported `StrongPNT/MediumPNT.lean`, same commit, Apache-2.0,
+  original authors the PrimeNumberTheoremAnd project contributors.
 
 ## Changes made for this repository
 
@@ -41,6 +50,6 @@ Anthropic, wrote them between 2026-10-16 and 2026-10-20, except as follows.
 ## Lab-written mathematics in the closure
 
 Siegel's theorem and the zero-free region for Dirichlet L-functions, `PNTPort/DirichletZF/`;
-the large sieve, `PNTPort/LargeSieve/`; Perron's formula pieces, `PNTPort/Perron/`; the
-explicit formula and Siegel-Walfisz, `PNTPort/PsiChi/`; Bombieri-Vinogradov at y = x,
+the large sieve, `PNTPort/LargeSieve/`; the cutoff lemma in `PNTPort/Perron/Cutoff.lean`; the
+explicit formula and Siegel-Walfisz, `PNTPort/PsiChi/`, apart from the adapted part above; Bombieri-Vinogradov at y = x,
 `PNTPort/BV/`; and Heath-Brown's argument, `HeathBrown1985/`.

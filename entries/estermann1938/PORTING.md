@@ -16,6 +16,9 @@ code listed below.
   `entries/heathbrown1985/PORTING.md`: blueprint attributes and the Architect import removed,
   import paths renamed, and small fixes for Mathlib v4.35.0-rc3. `StrongPNT/Bridge.lean` is
   lab-written.
+  Two of these files keep their own copyright lines: `Auxiliary.lean`, Copyright (c) 2024
+  Michael Stoll, and `Tactic/AdditiveCombination.lean`, Copyright (c) 2022 Abby J. Goldberg,
+  authors Abby J. Goldberg, Mario Carneiro and Heather Macbeth, both Apache-2.0.
 * `LeanLab/PNTPort/Perron/Sinc.lean` and `LeanLab/PNTPort/Perron/Cauchy.lean` are narrow ports
   from the same commit, files `PrimeNumberTheoremAnd/LaplaceInversion.lean` and
   `PrimeNumberTheoremAnd/Mathlib/Topology/MetricSpace/Cauchy.lean`, Apache-2.0, by the
@@ -25,6 +28,9 @@ code listed below.
   repository's root LICENSE, Apache-2.0, and NOTICE records the port.
 * Several lab files under `LeanLab/PNTPort/DirichletZF/` and `LeanLab/PNTPort/PsiChi/` adapt
   arguments of the StrongPNT files to Dirichlet L-functions and say so in their headers.
+  One of them, `PsiChi/SmoothedDirichlet.lean`, adapts `SmoothedChebyshevDirichlet` and its two
+  auxiliary lemmas from the ported `MediumPNT.lean`, PrimeNumberTheoremAnd commit
+  c39a751132c88b6e8080b74c74023fd95b3d8be0, Apache-2.0.
 
 ## Changes made for this repository
 

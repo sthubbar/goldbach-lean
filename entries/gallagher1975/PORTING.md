@@ -3,7 +3,7 @@
 `LeanLab/` is the part of Steve Hubbard's Lean Lab that the Gallagher 1975 entry needs: 366
 modules, the import closure of `LeanLab.Linnik.Decomp1532c`, lab commit cb28c013f, which proves
 `theorem1_of_leaves` and `theorem2_of_leaves`. AI agents wrote them between 2026-10-16 and
-2026-11-05, Claude by Anthropic except as listed below. Binary Goldbach is open; nothing here
+2026-11-14, Claude by Anthropic except as listed below. Binary Goldbach is open; nothing here
 claims it.
 
 Only 187 of the 366 modules contain a declaration that the two compared theorems use, by a
@@ -44,7 +44,7 @@ from the lab with no change to the Lean code beyond the module header and the re
 
 ## Who wrote the code
 
-* Claude by Anthropic wrote the statements, the decomposition of Gallagher's proof into leaves,
+* Claude by Anthropic wrote the compared statements, the decomposition of Gallagher's proof into leaves,
   and most proofs, in lab units such as U-1532, files `Linnik/Decomp1532a`, `Decomp1532b` and
   `Decomp1532c`, and U-6810 to U-6834, files `Linnik/Gallagher1975*.lean`.
 * Codex by OpenAI, lab task507: the three leaves that Gallagher cites from Montgomery and Vaughan
@@ -55,6 +55,19 @@ from the lab with no change to the Lean code beyond the module header and the re
   `BhowmikGrimmelt2026/Statements.lean` and `LPZ2007/Statements.lean`, as their comments say.
 * A later lab prover run under OMOS repaired one leaf statement in `Linnik/Decomp1532b.lean`,
   `gallagher_zero_detector_of_turan`, lab unit U-1619, as its docstring says.
+* Codex also added statements and proofs under other lab tasks: 37, `Linnik/Task37*.lean`;
+  60, 88, 103, 320 and 400, `Perelli1996/`; 65 and 134, `Romanov/`; 84, 247, 261, 436, 443 and 508,
+  `BhowmikGrimmelt2026/`; 142, 189, 195, 201, 218, 237 and
+  262, `Linnik/Decomp1532b.lean`, 262 also `Decomp1532b2.lean`, and 218 also
+  `Linnik/HilbertCosecant.lean`; 145, `Linnik/Decomp1537a.lean`; 162, 176 and 478,
+  `Linnik/Decomp1532c.lean`; 182, `Linnik/Decomp1532a.lean`; 264, `ExceptionalSet/`; 381 and 422,
+  `LanguascoPerelli1996/`; 466, 482 and 486, `Linnik/Decomp466*`, `Decomp482*` and `Decomp486*`.
+* Gemini by Google, run as Jules: some proofs in `Linnik/Decomp1532a.lean`,
+  `Linnik/Decomp1537a.lean` and `BhowmikGrimmelt2026/DecompJ249.lean`, as the lab commit messages say.
+* Commit messages of the lab's Open Math OS runner name DeepSeek V4.1 Flash for leaves in
+  `BhowmikGrimmelt2026/Decomp436a.lean` and `DecompJ249.lean`, `Linnik/Decomp1532b.lean` and
+  `Linnik/MajorArcEnergy/Leaves13.lean`.
+* A MiniMax model, lab task 347: proofs in `Linnik/MajorArcEnergy/Leaves13*.lean`.
 * Claude did the packaging for this repository.
 
 ## Ported code
@@ -65,6 +78,11 @@ from the lab with no change to the Lean code beyond the module header and the re
   rectangles, bounds for ζ and the strong prime number theorem. Each file carries a notice. Same
   files and same changes as in the Heath-Brown 1985 and Hardy-Littlewood 1923 entries; see their
   PORTING.md. `StrongPNT/Bridge.lean` is lab-written.
+  Two of these files keep their own copyright lines: `Auxiliary.lean`, Copyright (c) 2024
+  Michael Stoll, and `Tactic/AdditiveCombination.lean`, Copyright (c) 2022 Abby J. Goldberg,
+  authors Abby J. Goldberg, Mario Carneiro and Heather Macbeth, both Apache-2.0.
+* `LeanLab/PNTPort/PsiChi/SmoothedDirichlet.lean` adapts `SmoothedChebyshevDirichlet` and its two
+  auxiliary lemmas from the ported `StrongPNT/MediumPNT.lean`, same commit, Apache-2.0.
 * `LeanLab/PNTSieve/AuxResults.lean`, `Basic.lean`, `Selberg.lean`, `SelbergBounds.lean` and
   `BrunTitchmarsh.lean`, from the same commit, Apache-2.0, written by Arend Mellendijk: the
   Selberg sieve, its bounds and the Brun-Titchmarsh inequality. Each file keeps its copyright line

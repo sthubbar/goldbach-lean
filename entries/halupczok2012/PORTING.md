@@ -34,7 +34,10 @@ so the four compared theorems of version 1 still hold. The entry now has 103 mod
     `PNTPort/DirichletZF/U1482Jensen`, `ExceptionalSet/WindowParseval264` and
     `ExceptionalSet/WeightedGallagher264`.
   Each ported file carries its notice, and the repository NOTICE now lists this entry's
-  `PNTPort/StrongPNT/` and `PNTSieve/` folders.
+  `PNTPort/StrongPNT/` and `PNTSieve/` folders. `PNTPort/StrongPNT/Auxiliary.lean` keeps its
+  upstream line, Copyright (c) 2024 Michael Stoll, and
+  `PNTPort/StrongPNT/Tactic/AdditiveCombination.lean` keeps its upstream line, Copyright (c)
+  2022 Abby J. Goldberg, authors Abby J. Goldberg, Mario Carneiro and Heather Macbeth.
 * The other 58 files were converted from the lab at the commit above: `BHP1997/Route512TotientMean`;
   `BhowmikGrimmelt2026/Decomp508a`, `Decomp541a`, `RouteReflect508` and `Statements`;
   `Halupczok2012/CharExpansion398c`, `Circle398`, `Decomp398a`, `Display4Proof398c`,

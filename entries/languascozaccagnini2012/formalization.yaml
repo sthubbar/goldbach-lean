@@ -105,8 +105,10 @@ sources:
       Sixteen files under LeanLab/PNTPort/StrongPNT, Mellin and residue calculus, bounds for
       zeta, the zero-free region and the strong prime number theorem, are ported from this
       Apache-2.0 project with small fixes for Mathlib v4.35.0-rc3, listed in PORTING.md; each
-      file carries a notice. Bridge.lean in that folder is lab-written. They are the same files
-      as in the Heath-Brown 1985 and Granville 2007 entries of this repository.
+      file carries a notice. Bridge.lean in that folder is lab-written. Auxiliary.lean keeps the
+      copyright line of Michael Stoll and Tactic/AdditiveCombination.lean that of Abby J. Goldberg,
+      authors Abby J. Goldberg, Mario Carneiro and Heather Macbeth. The sixteen ported files are
+      the same files as in the Heath-Brown 1985 and Granville 2007 entries of this repository.
     license: "Apache-2.0"
     author_endorsement: "not-contacted"
 

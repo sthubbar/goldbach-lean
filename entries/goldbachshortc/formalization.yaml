@@ -2,7 +2,7 @@
 version: "v0.4"
 
 project:
-  name: "Goldbach numbers in intervals shorter than log² x under the Riemann hypothesis"
+  name: "Goldbach numbers in intervals shorter than log² x for large x under the Riemann hypothesis"
   description: >-
     Conditional on the Riemann hypothesis and the cited explicit inputs listed below. A Lean 4 proof that, under the Riemann Hypothesis and a list of cited explicit
     inputs taken as hypotheses, for every real x at least 4 and every K with 9/4 <= K <= 5/2 the
@@ -62,7 +62,7 @@ sources:
       licensed CC BY 4.0 and the Lean code MIT, per THIRD_PARTY/GoldbachRH-LICENSE.
     license: "CC-BY-4.0"
     author_endorsement: "not-contacted"
-  - title: "Inequalities for the Chebyshev functions theta(x) and psi(x), II"
+  - title: "Sharper bounds for the Chebyshev functions theta(x) and psi(x). II"
     authors:
       - "L. Schoenfeld"
     id: "doi:10.1090/S0025-5718-1976-0457374-X"

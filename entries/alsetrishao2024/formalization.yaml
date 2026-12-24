@@ -62,7 +62,10 @@ sources:
       PrimeNumberTheoremAnd contributors, and five files under LeanLab/PNTSieve, the Selberg sieve
       and the Brun-Titchmarsh inequality, written by Arend Mellendijk, are ported from this
       Apache-2.0 project with small fixes for Mathlib v4.35.0-rc3, listed in PORTING.md; each
-      file carries a notice. Bridge.lean, BrunTitchmarshAP.lean and MertensUpper.lean in those
+      file carries a notice. Auxiliary.lean keeps the copyright line of Michael Stoll and
+      Tactic/AdditiveCombination.lean that of Abby J. Goldberg, authors Abby J. Goldberg, Mario
+      Carneiro and Heather Macbeth. LeanLab/PNTPort/PsiChi/SmoothedDirichlet.lean is adapted from
+      the ported MediumPNT file. Bridge.lean, BrunTitchmarshAP.lean and MertensUpper.lean in those
       folders are lab-written. They are the same files as in the Hardy-Littlewood 1923 entry of
       this repository.
     license: "Apache-2.0"

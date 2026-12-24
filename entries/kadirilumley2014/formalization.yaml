@@ -7,7 +7,7 @@ project:
     A Lean 4 proof of conditional forms of Theorem 1.1 and Corollary 1.2 of H. Kadiri and
     A. Lumley, Short effective intervals containing primes, Integers 14, 2014, A61, arXiv
     1407.7902. Theorem 1.1 says that for each row of Table 2, with threshold x0 and denominator
-    Delta, every real x > x0 has a prime p with 1 - 1/Delta times x < p < x. The three main compared
+    Delta, every real x > x0 has a prime p with 1 - 1/Delta times x < p < x. The four main compared
     results are conditional, and every cited input is an explicit hypothesis, never an axiom. The main
     result, corollary57_of_inputs, says that every odd n with 5 < n < 1886389443 * 4 * 10^18 is a
     sum of three primes, from five inputs: 1, even Goldbach up to 4 * 10^18, the verification of
@@ -227,7 +227,7 @@ automation:
       models: ["Codex, OpenAI"]
       framework: "Codex"
       tool_setup: >-
-        Codex prover agents of the Lean Lab wrote 29 of the 35 files under
+        Codex prover agents of the Lean Lab wrote many of the files under
         LeanLab/KadiriLumley2014 in lab tasks, as their headers and PORTING.md say: Table 2 and
         its arithmetic, the weight, the smoothing transform, the explicit formula with the zero
         sum and the steps of section 2. For row59_of_inputs, Codex lab tasks also wrote the

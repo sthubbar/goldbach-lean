@@ -11,6 +11,10 @@ agents running Claude Opus 5.5, by Anthropic, wrote the lab files between 2026-1
 c39a751132c88b6e8080b74c74023fd95b3d8be0, Apache-2.0. They are copies of the files in the
 Languasco-Zaccagnini 2012 entry of this repository, whose PORTING.md lists the changes.
 
+`Auxiliary.lean` keeps its upstream line, Copyright (c) 2024 Michael Stoll, author Michael
+Stoll. `Tactic/AdditiveCombination.lean` keeps its upstream line, Copyright (c) 2022 Abby J.
+Goldberg, authors Abby J. Goldberg, Mario Carneiro and Heather Macbeth.
+
 ## Changes made for this repository
 
 * Pinned to Lean and Mathlib v4.35.0-rc3.

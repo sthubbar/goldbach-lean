@@ -98,7 +98,7 @@ automation:
         windows use decide +kernel, no native_decide; Lean 4 v4.35.0-rc3, Mathlib
         v4.35.0-rc3.
       cost:
-        wall_time: "agent runs over 2026-10-18 to 2026-10-27, many hours in total"
+        wall_time: "agent runs over 2026-10-16 to 2026-10-27, many hours in total"
         spend_usd: "subscription-based"
         hardware: "API-only, cloud sandbox and a desktop workstation"
       prompting_notes: >-
@@ -129,7 +129,9 @@ fidelity:
     ranges the paper uses, F = 2e^gamma/s for 1 <= s <= 3 and f = 2e^gamma log of s-1, over s,
     for 2 <= s <= 4, for finitely supported nonnegative weights, multiplicative densities g_n
     and an exceptional finite set Q, with non-strict inequalities in place of the printed
-    strict ones. Normalisation: the journal prints U_N = e^{-gamma} C2 Pi_N, pp. 1214 and 1227,
+    strict ones. LinearSieveT4 takes the sieve condition at one fixed sifting level z, as
+    Theorem 4 is printed, while the printed proof uses it at every level; see
+    NOTE-sieve-input.md. Normalisation: the journal prints U_N = e^{-gamma} C2 Pi_N, pp. 1214 and 1227,
     where C2 is the product over p > 2 of 1 - 1/{p-1}^2 and Pi_N is the product over p > 2
     dividing N of {p-1}/{p-2}, without a factor 2, while Mertens' theorem gives V at x, the
     product over p < x, p not dividing N, of 1 - 1/{p-1}, asymptotic to 2e^{-gamma} C2 Pi_N

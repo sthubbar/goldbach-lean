@@ -13,8 +13,9 @@ project:
     N L^{2k-2}, with an absolute constant C. Theorem 2, display 4 on page 125: for every k >= 2
     and every even N >= N_k, r''_k of N differs from 2 N L^k / log^2 N by at most K times
     log^2 k / k times 2 N L^k / log^2 N, with an absolute constant K. Binary Goldbach is open
-    and is not claimed. AI agents wrote the Lean code, Claude by Anthropic and
-    Codex by OpenAI, as listed in PORTING.md, and it is offered for human audit.
+    and is not claimed. AI agents wrote the Lean code, Claude by Anthropic,
+    Codex by OpenAI and, for some files, Gemini by Google, DeepSeek and a MiniMax model, as
+    listed in PORTING.md, and it is offered for human audit.
   authors:
     - "Steve Hubbard"
   license: "Apache-2.0"
@@ -131,7 +132,7 @@ status:
 automation:
   methods:
     - method: "agent"
-      models: ["Claude Opus 5.5 (claude-opus-5-5), Anthropic", "Codex, OpenAI"]
+      models: ["Claude Opus 5.5 (claude-opus-5-5), Anthropic", "Codex, OpenAI", "Gemini, Google", "DeepSeek V4.1 Flash, DeepSeek", "MiniMax"]
       framework: "Claude Cowork"
       tool_setup: >-
         Autonomous agents wrote the Lean files, ran lake build, read the paper and wrote the
@@ -141,7 +142,7 @@ automation:
         4 v4.35.0-rc3, Mathlib v4.35.0-rc3, and ran the Lean kernel and the Comparator. No
         native_decide.
       cost:
-        wall_time: "agent runs over 2026-10-16 to 2026-11-05, and packaging on 2026-11-14"
+        wall_time: "agent runs over 2026-10-16 to 2026-11-14, and packaging on 2026-11-14"
         spend_usd: "subscription-based"
         hardware: "API-only, cloud sandbox and a desktop workstation"
       prompting_notes: >-
@@ -149,9 +150,9 @@ automation:
         Goldbach's problem and the inputs they cite, recording every cited input until proved.
   spend_usd: "subscription-based"
   notes: >-
-    Steve Hubbard directed the project and decided what to publish. Claude wrote the statements
-    and the decomposition of Gallagher's proof; Codex and other lab prover agents proved leaves,
-    as listed in PORTING.md. No file here contains a placeholder proof outside the Challenge
+    Steve Hubbard directed the project and decided what to publish. Claude wrote the compared
+    statements and the decomposition of Gallagher's proof; Codex and other lab prover agents
+    proved leaves, split some of them and added helper statements, as listed in PORTING.md. No file here contains a placeholder proof outside the Challenge
     file. No human expert has reviewed the mathematics.
 
 fidelity:

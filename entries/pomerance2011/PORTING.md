@@ -69,7 +69,7 @@ statements and proofs are unchanged.
 * `LeanLab/PNTPort/LargeSieve/Parseval.lean`
 * `LeanLab/PNTPort/LargeSieve/PrimeSieve.lean`
 
-The six files under `LeanLab/PNTPort/` are lab-written, despite the folder name: the
+The seven files under `LeanLab/PNTPort/` are lab-written, despite the folder name: the
 Pólya–Vinogradov inequality with constant `√q (1 + log q)` and a weak form of the analytic
 large sieve, as their headers say.
 

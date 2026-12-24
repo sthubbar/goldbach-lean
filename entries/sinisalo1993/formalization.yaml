@@ -2,7 +2,7 @@
 version: "v0.4"
 
 project:
-  name: "Checking the Goldbach conjecture up to 4 · 10^11"
+  name: "A ternary Goldbach range from Sinisalo's check to 4 · 10^11 and a prime gap bound, both assumed"
   description: >-
     A Lean 4 proof, with no unproved steps, of a ternary range derived from the Section 4 remark
     of M. K. Sinisalo, Checking the Goldbach conjecture up to 4 · 10^11, Mathematics of
@@ -11,8 +11,8 @@ project:
     7.263 · 10^13 + 4 · 10^11 - 1000, is a sum of three primes, not necessarily distinct.
     It is derived from two computations printed in other work or in the paper itself, which are
     explicit hypotheses and are not proved here: binary Goldbach for every even number from 4 to
-    4 · 10^11, the computation of Sinisalo's paper, which covers even numbers below 4 · 10^11,
-    so the hypothesis adds the single even number 4 · 10^11 itself, and the maximal prime gap bound of
+    4 · 10^11, the computation of Sinisalo's paper, which covers every even number up to and
+    including 4 · 10^11, and the maximal prime gap bound of
     J. Young and A. Potler, First occurrence prime gaps, Mathematics of Computation 52, 1989:
     every prime p up to 7.263 · 10^13 is followed by a prime at most 778 later, stated as in
     L. Kaniecki, Acta Arithmetica 72, 1995, page 371. The argument takes the largest prime p

@@ -1,6 +1,7 @@
 # Third party code in this entry
 
-The rest of `LeanLab/` is lab code; see PORTING.md. The Apache License, Version 2.0, is in the
+The rest of `LeanLab/` is lab code, apart from two declarations ported from Mathlib; see
+PORTING.md. The Apache License, Version 2.0, is in the
 LICENSE file at the root of this repository, and the repository NOTICE lists these paths.
 
 ## PrimeNumberTheoremAnd, Selberg sieve by Arend Mellendijk

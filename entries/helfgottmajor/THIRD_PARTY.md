@@ -11,7 +11,8 @@ LICENSE file at the root of this repository, and the repository NOTICE lists the
 * Licence: Apache-2.0.
 * Authors: the PrimeNumberTheoremAnd project contributors. `Tactic/AdditiveCombination.lean`
   keeps its upstream line, Copyright (c) 2022 Abby J. Goldberg, authors Abby J. Goldberg, Mario
-  Carneiro and Heather Macbeth.
+  Carneiro and Heather Macbeth. `Auxiliary.lean` keeps its upstream line, Copyright (c) 2024
+  Michael Stoll, author Michael Stoll.
 * Changes: blueprint attributes and comments removed, import paths renamed under `LeanLab.PNTPort`,
   small fixes for Mathlib v4.35.0, conversion to the Lean module system for
   v4.35.0-rc3. `Tactic/LinearCombinationPrime.lean` now only re-exports Mathlib's

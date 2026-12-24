@@ -8,7 +8,8 @@ project:
     Three published results are explicit hypotheses, never axioms: Theorem 2 of the same paper
     (at least X/5 even integers in ]X, 2X] are sums of two primes for X at least exp 67), binary
     Goldbach up to 2·10^10 (Granville, van de Lune, te Riele 1989), and Theorem 3 of Ramaré and
-    Saouter 2003 (short intervals containing primes). Theorem 9.1 of the paper, an additive
+    Saouter 2003 (short intervals containing primes). The Theorem 2 hypothesis counts even N only,
+    which is stronger than the printed statement. Theorem 9.1 of the paper, an additive
     theorem of Deshouillers, is proved with no hypothesis. AI wrote the Lean code.
 
     Theorem 9.1 in plain language. Let A be a set of natural numbers, let sigma be a real

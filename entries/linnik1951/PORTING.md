@@ -1,16 +1,32 @@
 # Provenance of the LeanLab files
 
-`LeanLab/` is the part of Steve Hubbard's Lean Lab that the Linnik 1951 entry needs: 522
-modules, the import closure of `LeanLab.Linnik1951.Burst1122RouteFinal`, which proves the
-compared theorem `linnik1951_decomposed_final_b1122`. AI agents wrote them between 2026-10-16
-and 2026-11-22, Claude by Anthropic and Codex by OpenAI as listed below, except the ported code
+`LeanLab/` is the part of Steve Hubbard's Lean Lab that the Linnik 1951 entry needs: 523
+modules, the import closure of `LeanLab.Linnik1951.PrintedTheorem1129`. It contains
+`Burst1122RouteFinal`, which proves the compared theorem `linnik1951_decomposed_final_b1122`,
+and it proves the two compared theorems on the counting formula,
+`linnik1951_theorem_printed1129` and `linnik1951_error_page154_1129`. AI agents wrote them
+between 2026-10-16 and 2026-12-23, Claude by Anthropic and Codex by OpenAI as listed below, except the ported code
 listed under Ported code. Binary Goldbach is open; nothing here claims it.
 
-Only 156 of the 522 modules contain a declaration that the compared theorem uses, by a
+In the first version, only 156 of its 522 modules contain a declaration that the qualitative
+theorem uses, by a
 transitive walk of the constants in its statement and proof: 77139 constants, 2567 of them in
 `LeanLab`, with no placeholder axiom among them. The other modules come in through the lab's
 import lines and are kept so that every file is the lab file with only the changes listed here,
 as in the other entries of this repository.
+
+## The counting formula, second version
+
+`Linnik1951/PrintedTheorem1129.lean` is the one file added. It is the lab file of the same name,
+converted to the module system, with one change in its two proofs and in its imports and module
+comment. The lab file takes the error bound from `error_bound_refined376` of
+`Linnik1951/Assembly376.lean`, whose import closure has 367 modules that are not in this entry,
+many of them other papers. The file here takes the same bound, with the same statement, from
+`error_bound111_b1122` of `Burst1122RouteWiring.lean`, applied to
+`grh_mellin_transfer519_b1122`, both already in this entry and used by the qualitative theorem.
+The two theorem statements are the lab's, word for word. No definition changed. So the formula
+rests on the repaired mixed bound with log N to the power 7 described under Route of the proof.
+Claude Sonnet 5.6 did this packaging.
 
 ## Where the files come from
 
@@ -65,6 +81,9 @@ as in the other entries of this repository.
   rectangles, bounds for ζ and the strong prime number theorem. Each file carries a notice. Same
   files and same changes as in `entries/alsetrishao2024`, `entries/gallagher1975` and
   `entries/heathbrown1985`; see their PORTING.md. `StrongPNT/Bridge.lean` is lab-written.
+  `Auxiliary.lean` keeps its upstream line, Copyright (c) 2024 Michael Stoll, author Michael
+  Stoll. `Tactic/AdditiveCombination.lean` keeps its upstream line, Copyright (c) 2022 Abby J.
+  Goldberg, authors Abby J. Goldberg, Mario Carneiro and Heather Macbeth.
 * `LeanLab/PNTSieve/AuxResults.lean`, `Basic.lean`, `Selberg.lean` and `SelbergBounds.lean`,
   from the same commit, Apache-2.0, written by Arend Mellendijk: the Selberg sieve and its
   bounds. Each file keeps its copyright line and carries a notice of the port. They are the
@@ -79,6 +98,9 @@ as in the other entries of this repository.
   the port.
 * Several lab files under `LeanLab/PNTPort/DirichletZF/`, `PsiChi/`, `ExplicitPsi1/` and
   `ZetaZeros/` use or adapt arguments of the StrongPNT files and say so in their headers.
+  Among them `PsiChi/SmoothedDirichlet.lean` is adapted from the ported
+  `StrongPNT/MediumPNT.lean`, same commit, Apache-2.0, original authors the
+  PrimeNumberTheoremAnd project contributors.
 * No code from anthropics/zeta-23-lean is in this entry.
 
 For the root NOTICE, the ported files of this entry are under

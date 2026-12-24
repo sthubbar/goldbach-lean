@@ -68,6 +68,8 @@ sources:
       Sixteen files under LeanLab/PNTPort/StrongPNT, Mellin and residue calculus, bounds for
       zeta and the smoothed Chebyshev function, are ported from this Apache-2.0 project with
       small fixes for Mathlib v4.35.0-rc3, listed in PORTING.md; each file carries a notice.
+      Auxiliary.lean keeps the copyright line of Michael Stoll and Tactic/AdditiveCombination.lean
+      that of Abby J. Goldberg, authors Abby J. Goldberg, Mario Carneiro and Heather Macbeth.
     license: "Apache-2.0"
     author_endorsement: "not-contacted"
 

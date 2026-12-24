@@ -73,7 +73,9 @@ sources:
       LeanLab/BakerHarmanPintz1997/PortedVanDerCorput.lean is ported from this Apache-2.0
       submission, written by Jason Hickey with Claude, with its declarations moved into a
       separate namespace and fixes for newer Lean; the file keeps its copyright and license
-      notice. It gives the van der Corput estimate used in the proof of Lemma 4.
+      notice. It gives the van der Corput estimate used in the proof of Lemma 4. The file's part
+      on interval and iterated differencing is by Shuze Chen, from openai/math, commit 1581d4c,
+      Apache-2.0.
     license: "Apache-2.0"
     author_endorsement: "not-contacted"
 
@@ -171,4 +173,4 @@ alignment:
       module: "ChallengeSong2020"
       status: "proved"
 
-acknowledgements: "Mathlib and the Lean FRO; Yanbo Song for the paper; C. D. Pan and C. B. Pan for the theorem it cites; Jason Hickey for the van der Corput code."
+acknowledgements: "Mathlib and the Lean FRO; Yanbo Song for the paper; C. D. Pan and C. B. Pan for the theorem it cites; Jason Hickey and Shuze Chen for the van der Corput code."

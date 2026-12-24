@@ -25,8 +25,9 @@ Claude by Anthropic, wrote them between 2026-10-16 and 2026-10-20, except as fol
   `harmonic_avoid_step`, the last step of a `calc`, a `field_simp` that leaves a goal on rc3,
   became `rw [← mul_assoc, mul_one_div_cancel hpos.ne', one_mul]`.
 * Every file was converted to the Lean module system: a `module` header, `public import`, and
-  `@[expose] public section`. The 21 modules other than `Brun1919/LeanEvalBridge.lean` are
-  identical to the copies in the Romanov 1934 entry; each was checked against the lab source.
+  `@[expose] public section`. Of the 21 modules other than `Brun1919/LeanEvalBridge.lean`, 20 are
+  identical to the copies in the Romanov 1934 entry and `Brun1919/Statements.lean` differs in one
+  comment; each was checked against the lab source.
 * No file in this closure contains a placeholder proof, so no declaration was removed. The
   Statements files in `Brun1919/` and `SchnirelmannGoldbach/` hold only definitions; two of their
   comments were reworded so that they do not mention placeholder proofs by the Lean keyword.

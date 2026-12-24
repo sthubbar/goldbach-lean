@@ -7,7 +7,8 @@ closure of the lab root `LeanLab.Akeno2026.Decomp86.akeno_thm2_1_assembled`, in
 
 The compared theorem is `LeanLab.Akeno2026.Decomp86.akeno_thm2_1_printed`, Theorem 2.1 of
 M. Akeno, On the level of distribution of Goldbach primes and its applications, arXiv
-2606.29559v1, equation (2) on page 4, with the printed first term `D/q`. The lab root proves
+2606.29559v1, equation (2) on page 4, with the printed first term `D/q`. arXiv also lists a
+version 2 of the preprint; it was not compared with this entry. The lab root proves
 the older lab form `ExpSumBound`, with `D^2/q`, by weakening the printed form; the Solution
 file states the printed form with the root's proof term before that weakening step.
 
@@ -28,11 +29,16 @@ file states the printed form with the root's proof term before that weakening st
   Vaughan's identity, with its private helpers.
 * Claude did the packaging for this repository.
 
-No file of this entry is third-party code.
+No file of this entry is a copy of a third-party file. `LeanLab/Akeno2026/Decomp86.lean` does
+use Mathlib code, licensed under the Apache License, Version 2.0: the lemmas
+`norm_fourier_le_integral_norm_port` and `one_add_pow_mul_norm_fourier_le_port` are ports of
+Mathlib's `Real.norm_fourier_le_integral_norm` and `Real.one_add_pow_mul_norm_fourier_le`, added
+after v4.35.0-rc3, and a reindexing step in `weighted_convolution_sum` follows Mathlib's
+`ArithmeticFunction.sum_Ioc_mul_eq_sum_prod_filter`.
 
 ## Origin of the files
 
-The lab is the repository sthubbar/lean-lab, read at commit `120103be91`.
+The lab is the private repository sthubbar/lean-lab, read at commit `120103be91`.
 
 ### Copied from entries/helfgottmajor
 
@@ -76,6 +82,8 @@ The lab is the repository sthubbar/lean-lab, read at commit `120103be91`.
   copied character for character:
   `vaughan_transfer (typeI7 localization22 hc) (typeII8 localization22 hc)` with
   `hc : Counting24 := counting24 lemma23`.
+* `LeanLab/Akeno2026/Decomp86.lean` carries the two Mathlib ports named above, which
+  v4.35.0-rc3 lacks.
 * No proof was changed for Lean and Mathlib v4.35.0-rc3. The lab built these files on an
   earlier toolchain; the build of this entry on GitHub is the check on rc3.
 

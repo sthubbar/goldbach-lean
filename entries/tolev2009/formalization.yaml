@@ -80,6 +80,11 @@ sources:
       Sixteen files under LeanLab/PNTPort/StrongPNT, the zero-free region for zeta and the prime
       number theorem with classical error term, are ported from this Apache-2.0 project with
       small fixes for Mathlib v4.35.0-rc3, listed in PORTING.md; each file carries a notice.
+      Auxiliary.lean keeps the copyright line of Michael Stoll and Tactic/AdditiveCombination.lean
+      that of Abby J. Goldberg, authors Abby J. Goldberg, Mario Carneiro and Heather Macbeth. Also
+      from this project are LeanLab/PNTPort/Perron/Sinc.lean and Cauchy.lean, one lemma copied into
+      Perron/Cutoff.lean, and the part of PNTPort/PsiChi/SmoothedDirichlet.lean adapted from
+      MediumPNT.lean.
     license: "Apache-2.0"
     author_endorsement: "not-contacted"
 

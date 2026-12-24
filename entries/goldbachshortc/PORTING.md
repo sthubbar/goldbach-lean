@@ -37,8 +37,8 @@ or an `axiom` declaration.
 ## Lab code: `LeanLab/Routes/`, 5 files
 
 `Routes/GoldbachSub/Defs.lean`, `Master.lean`, `TRow.lean`, `RangeG.lean` and
-`Routes/GoldbachShortC.lean` are from Steve Hubbard's Lean Lab, sthubbar/lean-lab, commit
-87898a495b, written by an AI agent, Claude by Anthropic, on 2026-12-11, Apache-2.0. They rerun
+`Routes/GoldbachShortC.lean` are from Steve Hubbard's Lean Lab, sthubbar/lean-lab, a private
+repository, commit 87898a495b, written by an AI agent, Claude by Anthropic, on 2026-12-11, Apache-2.0. They rerun
 three steps of the vendored argument with the relative interval length free and prove the range
 inequality for `H = (log x - 2 log log x)² + K log x`.
 

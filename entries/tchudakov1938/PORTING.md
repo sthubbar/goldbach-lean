@@ -49,8 +49,10 @@ that entry removed `zinoviev`, `derz_lemma`, `dtr` and `derz_main`.
 The other 48 files come from lab commit 120103be91, converted from plain `import` to the
 module system: a `module` header, `public import`, the module docstring after the imports,
 `@[expose] public section` (`public meta section` for tactic files), and `#print`, `#eval` and
-`#check` lines dropped. Every converted file that is also in `entries/heathbrown1985` is the
-same as there, up to line endings. Statements and proofs are unchanged except as listed below.
+`#check` lines dropped. Of the converted files that are also in `entries/heathbrown1985`, 26
+differ from the copies there: in comments or blank lines, and `Tao2012/Statements.lean` also
+has `Theorem1_5`, `Theorem1_6` and `theorem1_4`, which the copy there does not have.
+Statements and proofs are unchanged except as listed below.
 
 * `LeanLab/PNTPort/BV/Hyperbolic.lean`: `set_option maxHeartbeats 1000000 in` before the
   hyperbolic bilinear large sieve, the fix of `entries/heathbrown1985` for v4.35.0-rc3.

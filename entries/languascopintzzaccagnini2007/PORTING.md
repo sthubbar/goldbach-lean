@@ -46,6 +46,9 @@ nothing here claims it.
   c39a751132c88b6e8080b74c74023fd95b3d8be0, Apache-2.0, written by the PrimeNumberTheoremAnd
   project contributors: the zero-free region for ζ, Mellin calculus, residue calculus on
   rectangles, bounds for ζ and the strong prime number theorem. Each file carries a notice.
+  `Auxiliary.lean` keeps its upstream line, Copyright (c) 2024 Michael Stoll, author Michael
+  Stoll. `Tactic/AdditiveCombination.lean` keeps its upstream line, Copyright (c) 2022 Abby J.
+  Goldberg, authors Abby J. Goldberg, Mario Carneiro and Heather Macbeth.
   Same files and same changes as in `entries/linnik1951` and `entries/heathbrown1985`; see their
   PORTING.md.
 * `LeanLab/PNTSieve/AuxResults.lean`, `Basic.lean`, `Selberg.lean` and `SelbergBounds.lean`,

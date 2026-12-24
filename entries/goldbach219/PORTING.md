@@ -2,8 +2,18 @@
 
 `LeanLab/` is the part of Steve Hubbard's Lean Lab that this entry needs: 59 modules, the import
 closure of `LeanLab.Routes.U1556SweepB`, taken from the lab's Lean v4.35.0 tree, sthubbar/lean-lab
-main, with the 2026-12-11 change that bundles the zero inputs into `ZetaZeroFamily`. AI agents,
+main, a private repository, with the 2026-12-11 change that bundles the zero inputs into `ZetaZeroFamily`. AI agents,
 Claude by Anthropic among them, wrote them between 2026-10-16 and 2026-12-11, except as follows.
+
+## Other AI agents
+
+* Codex, OpenAI, lab task 79, 2026-10-25: the six route leaves of `Routes/U1522Frontier.lean`.
+* Gemini, Google, lab task 154, 2026-10-27: `pairing_expand_a` and `ee_le_weighted_a` in
+  `Routes/U1556SweepB.lean`.
+* Codex, OpenAI, lab task 204, 2026-11-01: `cross_le_a`, `main_ge_a` and other lemmas in
+  `Routes/U1556SweepB.lean`.
+* DeepSeek V4.1 Flash, run by OMOS: `bias_W_le` in `Routes/U1556Sweep.lean`, `dqt_Wa_le` in
+  `Routes/U1556SweepB.lean`, and the final step of `dqt_W_le`.
 
 ## Ported code
 

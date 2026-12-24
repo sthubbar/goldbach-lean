@@ -65,6 +65,12 @@ sources:
       residue calculus, and the prime number theorem with classical error term, are ported from
       this Apache-2.0 project with small fixes for Mathlib v4.35.0-rc3, listed in PORTING.md; each
       file carries a notice. The same files are in the Heath-Brown 1985 entry of this repository.
+      Auxiliary.lean keeps its upstream line, Copyright (c) 2024 Michael Stoll, and
+      Tactic/AdditiveCombination.lean keeps its upstream line, Copyright (c) 2022 Abby J.
+      Goldberg, authors Abby J. Goldberg, Mario Carneiro and Heather Macbeth. Also ported from
+      this project are LeanLab/PNTPort/Perron/Sinc.lean and Cauchy.lean, one lemma copied into
+      Perron/Cutoff.lean, and the part of PNTPort/PsiChi/SmoothedDirichlet.lean adapted from
+      MediumPNT.lean.
     license: "Apache-2.0"
     author_endorsement: "not-contacted"
 
@@ -130,7 +136,8 @@ automation:
   spend_usd: "subscription-based"
   notes: >-
     Steve Hubbard directed the project and decided what to publish; AI agents wrote the lab's own
-    Lean code and the statements, and ported the 16 StrongPNT files, whose code is by the
+    Lean code and the statements, and ported the 16 StrongPNT files, the two Perron files and the
+    other copied or adapted pieces named in PORTING.md, whose code is by the
     PrimeNumberTheoremAnd contributors. Cited literature results that the lab states without
     proof elsewhere were removed from this repository copy, so no file here contains sorry outside
     the Challenge file. Binary Goldbach is open. No human expert has reviewed the mathematics.
