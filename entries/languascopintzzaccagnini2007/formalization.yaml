@@ -96,24 +96,6 @@ sources:
       with |t| + 2; the entry uses the source's |t| + 3.
     license: "unknown"
     author_endorsement: "not-contacted"
-  - title: "PrimeNumberTheoremAnd"
-    authors:
-      - "Arend Mellendijk"
-      - "the PrimeNumberTheoremAnd project contributors"
-    id: "https://github.com/AlexKontorovich/PrimeNumberTheoremAnd"
-    type: "formalization"
-    location: "commit c39a751132c88b6e8080b74c74023fd95b3d8be0"
-    relationship: "other"
-    note: >-
-      Sixteen files under LeanLab/PNTPort/StrongPNT, the zero-free region for zeta, Mellin and
-      residue calculus and the prime number theorem with classical error term, and four files
-      under LeanLab/PNTSieve, the Selberg sieve and its bounds by Arend Mellendijk, are ported
-      from this Apache-2.0 project with small fixes for Mathlib v4.35.0-rc3, listed in
-      PORTING.md; each file carries a notice. Auxiliary.lean keeps the copyright line of Michael Stoll
-      and Tactic/AdditiveCombination.lean that of Abby J. Goldberg, authors Abby J. Goldberg, Mario
-      Carneiro and Heather Macbeth.
-    license: "Apache-2.0"
-    author_endorsement: "not-contacted"
 
 related_formalizations:
   - id: "https://github.com/sthubbar/goldbach-lean/tree/main/entries/linnik1951"
@@ -122,6 +104,19 @@ related_formalizations:
   - id: "https://github.com/sthubbar/goldbach-lean/tree/main/entries/gallagher1975"
     relationship: "other"
     note: "Registered entry of this repository: Gallagher 1975 Theorems 1 and 2 for base 2, two primes and a bounded number of powers of two without GRH."
+  - id: "https://github.com/AlexKontorovich/PrimeNumberTheoremAnd"
+    relationship: "adapts"
+    note: >-
+      Title: PrimeNumberTheoremAnd, by Arend Mellendijk and the PrimeNumberTheoremAnd project
+      contributors, commit c39a751132c88b6e8080b74c74023fd95b3d8be0, licence Apache-2.0; the
+      authors have not been contacted.
+      Sixteen files under LeanLab/PNTPort/StrongPNT, the zero-free region for zeta, Mellin and
+      residue calculus and the prime number theorem with classical error term, and four files
+      under LeanLab/PNTSieve, the Selberg sieve and its bounds by Arend Mellendijk, are ported
+      from this Apache-2.0 project with small fixes for Mathlib v4.35.0-rc3, listed in
+      PORTING.md; each file carries a notice. Auxiliary.lean keeps the copyright line of Michael Stoll
+      and Tactic/AdditiveCombination.lean that of Abby J. Goldberg, authors Abby J. Goldberg, Mario
+      Carneiro and Heather Macbeth.
 
 status:
   scope: >-

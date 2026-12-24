@@ -75,41 +75,6 @@ sources:
       VI to prove Karacuba's Lemma 2 for n >= 12.
     license: "unknown"
     author_endorsement: "not-contacted"
-  - title: "PrimeNumberTheoremAnd"
-    authors:
-      - "the PrimeNumberTheoremAnd project contributors"
-      - "Arend Mellendijk"
-    id: "https://github.com/AlexKontorovich/PrimeNumberTheoremAnd"
-    type: "formalization"
-    location: "commit c39a751132c88b6e8080b74c74023fd95b3d8be0, files under LeanLab/PNTPort/StrongPNT/ and LeanLab/PNTSieve/"
-    relationship: "other"
-    note: >-
-      Sixteen files under LeanLab/PNTPort/StrongPNT, written by the PrimeNumberTheoremAnd
-      contributors, among them the tactic file AdditiveCombination.lean by Abby J. Goldberg, Mario
-      Carneiro and Heather Macbeth, and five files under LeanLab/PNTSieve, the Selberg sieve and
-      the Brun-Titchmarsh inequality, written by Arend Mellendijk, are ported from this Apache-2.0
-      project with small fixes for Mathlib v4.35.0-rc3, listed in THIRD_PARTY.md and in
-      entries/helfgottmajor/PORTING.md; each file carries a notice. Bridge.lean and
-      BrunTitchmarshAP.lean are lab-written. LeanLab/PNTPort/PsiChi/SmoothedDirichlet.lean is
-      adapted from the ported MediumPNT file. These files sit in the import closure of the lab
-      modules this entry carries.
-    license: "Apache-2.0"
-    author_endorsement: "not-contacted"
-  - title: "Prove2Me submission ExponentialSums.vdC_second_derivative"
-    authors:
-      - "Jason Hickey"
-    id: "https://beta.prove2.me"
-    type: "formalization"
-    location: "theorem ExponentialSums.vdC_second_derivative, id 1038fb61-45dc-46e6-9a1c-862d2aa8430c, accepted 2026-09-21; ported as LeanLab/BakerHarmanPintz1997/PortedVanDerCorput.lean"
-    relationship: "other"
-    note: >-
-      Van der Corput's second derivative test and the Kusmin-Landau inequality, written by Jason
-      Hickey with Claude, Apache-2.0 per the Prove2Me terms, ported with namespace isolation and
-      fixes for Lean v4.35.0; the file keeps its copyright and licence lines. Its part on
-      interval and iterated differencing is by Shuze Chen, from openai/math, commit 1581d4c,
-      Apache-2.0.
-    license: "Apache-2.0"
-    author_endorsement: "not-contacted"
 
 related_formalizations:
   - id: "https://github.com/leanprover-community/mathlib4/tree/v4.35.0-rc3"
@@ -117,6 +82,33 @@ related_formalizations:
     note: >-
       Real powers, iterated derivatives, Taylor's theorem, finite sums and the complex
       exponential are Mathlib's, at v4.35.0-rc3.
+  - id: "https://github.com/AlexKontorovich/PrimeNumberTheoremAnd"
+    relationship: "adapts"
+    note: >-
+      Sixteen files under LeanLab/PNTPort/StrongPNT, written by the PrimeNumberTheoremAnd
+      contributors, among them the tactic file AdditiveCombination.lean by Abby J. Goldberg,
+      Mario Carneiro and Heather Macbeth, and five files under LeanLab/PNTSieve, the Selberg
+      sieve and the Brun-Titchmarsh inequality, written by Arend Mellendijk, are ported from
+      this Apache-2.0 project with small fixes for Mathlib v4.35.0-rc3, listed in THIRD_PARTY.md
+      and in entries/helfgottmajor/PORTING.md; each file carries a notice. Bridge.lean and
+      BrunTitchmarshAP.lean are lab-written. LeanLab/PNTPort/PsiChi/SmoothedDirichlet.lean is
+      adapted from the ported MediumPNT file. These files sit in the import closure of the lab
+      modules this entry carries. Title: PrimeNumberTheoremAnd. Authors: the
+      PrimeNumberTheoremAnd project contributors, Arend Mellendijk. Location: commit
+      c39a751132c88b6e8080b74c74023fd95b3d8be0, files under LeanLab/PNTPort/StrongPNT/ and
+      LeanLab/PNTSieve/. Licence: Apache-2.0. Author endorsement: not-contacted.
+  - id: "https://beta.prove2.me"
+    relationship: "adapts"
+    note: >-
+      Van der Corput's second derivative test and the Kusmin-Landau inequality, written by Jason
+      Hickey with Claude, Apache-2.0 per the Prove2Me terms, ported with namespace isolation and
+      fixes for Lean v4.35.0; the file keeps its copyright and licence lines. Its part on
+      interval and iterated differencing is by Shuze Chen, from openai/math, commit 1581d4c,
+      Apache-2.0. Title: Prove2Me submission ExponentialSums.vdC_second_derivative. Authors:
+      Jason Hickey. Location: theorem ExponentialSums.vdC_second_derivative, id
+      1038fb61-45dc-46e6-9a1c-862d2aa8430c, accepted 2026-09-21; ported as
+      LeanLab/BakerHarmanPintz1997/PortedVanDerCorput.lean. Licence: Apache-2.0. Author
+      endorsement: not-contacted.
 
 status:
   scope: >-

@@ -55,23 +55,18 @@ sources:
       form is a direct consequence. The author cannot be contacted.
     license: "unknown"
     author_endorsement: "not-contacted"
-  - title: "PrimeNumberTheoremAnd"
-    authors:
-      - "Arend Mellendijk"
-      - "the PrimeNumberTheoremAnd project contributors"
-    id: "https://github.com/AlexKontorovich/PrimeNumberTheoremAnd"
-    type: "formalization"
-    location: "commit c39a751132c88b6e8080b74c74023fd95b3d8be0, PrimeNumberTheoremAnd/Mathlib/NumberTheory/Sieve"
-    relationship: "other"
-    note: >-
-      Four files under LeanLab/PNTSieve, the Selberg sieve by Arend Mellendijk, are ported from
-      this Apache-2.0 project, with their declarations moved into LeanLab namespaces and small
-      fixes for Mathlib v4.35.0, listed in PORTING.md; each file keeps its copyright line and
-      carries a notice of the port.
-    license: "Apache-2.0"
-    author_endorsement: "not-contacted"
 
-related_formalizations: []
+related_formalizations:
+  - id: "https://github.com/AlexKontorovich/PrimeNumberTheoremAnd"
+    relationship: "adapts"
+    note: >-
+      PrimeNumberTheoremAnd, by Arend Mellendijk and the PrimeNumberTheoremAnd project
+      contributors, Apache-2.0, commit c39a751132c88b6e8080b74c74023fd95b3d8be0,
+      PrimeNumberTheoremAnd/Mathlib/NumberTheory/Sieve. Four files under LeanLab/PNTSieve,
+      AuxResults.lean, Basic.lean, Selberg.lean and SelbergBounds.lean, the Selberg sieve by
+      Arend Mellendijk, are ported from this Apache-2.0 project, with their declarations moved
+      into LeanLab namespaces and small fixes for Mathlib v4.35.0, listed in PORTING.md; each
+      file keeps its copyright line and carries a notice of the port.
 
 status:
   scope: >-

@@ -54,14 +54,13 @@ sources:
       formalization.
     license: "unknown"
     author_endorsement: "not-contacted"
-  - title: "PrimeNumberTheoremAnd"
-    authors:
-      - "the PrimeNumberTheoremAnd project contributors"
-    id: "https://github.com/AlexKontorovich/PrimeNumberTheoremAnd"
-    type: "formalization"
-    location: "commit c39a751132c88b6e8080b74c74023fd95b3d8be0"
-    relationship: "other"
+
+related_formalizations:
+  - id: "https://github.com/AlexKontorovich/PrimeNumberTheoremAnd"
+    relationship: "adapts"
     note: >-
+      PrimeNumberTheoremAnd, by the PrimeNumberTheoremAnd project contributors, commit
+      c39a751132c88b6e8080b74c74023fd95b3d8be0, licence Apache-2.0, authors not contacted.
       Sixteen files under LeanLab/PNTPort/StrongPNT, the zero-free region for zeta and the prime
       number theorem with classical error term, and the narrow ports under LeanLab/PNTPort/Perron
       come from this Apache-2.0 project, written by its contributors, with small fixes for Mathlib
@@ -72,10 +71,6 @@ sources:
       Goldberg, authors Abby J. Goldberg, Mario Carneiro and Heather Macbeth. The file
       LeanLab/PNTPort/PsiChi/SmoothedDirichlet.lean also holds a part adapted from the
       ported MediumPNT.lean.
-    license: "Apache-2.0"
-    author_endorsement: "not-contacted"
-
-related_formalizations:
   - id: "https://github.com/sthubbar/goldbach-lean/tree/main/entries/bombierivinogradov1965"
     relationship: "registered entry of this repository whose Bombieri-Vinogradov theorem the residual estimate here uses"
     note: "The maximal form used here is in LeanLab/PNTPort/BVMax, built on LeanLab/PNTPort/BV."

@@ -62,56 +62,47 @@ sources:
       despite the folder name.
     license: "unknown"
     author_endorsement: "not-contacted"
-  - title: "PrimeNumberTheoremAnd"
-    authors:
-      - "the PrimeNumberTheoremAnd project contributors"
-    id: "https://github.com/AlexKontorovich/PrimeNumberTheoremAnd"
-    type: "formalization"
-    location: "commit c39a751132c88b6e8080b74c74023fd95b3d8be0, files under LeanLab/PNTPort/StrongPNT/ and LeanLab/PNTPort/Perron/Sinc.lean and Cauchy.lean"
-    relationship: "other"
-    note: >-
-      The files under LeanLab/PNTPort/StrongPNT, Mellin and residue calculus on rectangles,
-      bounds for zeta, the conjugation symmetry of zeta and the strong prime number theorem,
-      and the narrow ports LeanLab/PNTPort/Perron/Sinc.lean and Cauchy.lean, are ported from
-      this Apache-2.0 project, written by its contributors; each file carries a notice. They
-      are the files of the Gallagher 1975 and Estermann 1938 entries of this repository, with
-      the same changes. Auxiliary.lean keeps its upstream line, Copyright (c) 2024 Michael Stoll,
-      and Tactic/AdditiveCombination.lean keeps its upstream line, Copyright (c) 2022 Abby J.
-      Goldberg, authors Abby J. Goldberg, Mario Carneiro and Heather Macbeth.
-    license: "Apache-2.0"
-    author_endorsement: "not-contacted"
-  - title: "formal-math, zeta23 RvM ReZeroCount and GammaFacts"
-    authors:
-      - "Anthropic, PBC"
-    id: "https://github.com/anthropics/formal-math"
-    type: "formalization"
-    location: "commit e1a4e6508154ea59f030480661590a9fe3018011, zeta23/Zeta23/RvM/ReZeroCount.lean, ported as LeanLab/Ported/Zeta23/RvM/ReZeroCount.lean; zeta23/Zeta23/GammaFacts/Series.lean and StirlingVert.lean, ported or adapted in two sections of LeanLab/Routes/Decomp1551b.lean"
-    relationship: "other"
-    note: >-
-      A narrow port that keeps one lemma, finite_zeros_closedBall, the finiteness of the zeros
-      of a nonzero analytic function in a closed ball. Copyright 2026 Anthropic, PBC, Apache-2.0;
-      the file carries its notice. The two sections of Decomp1551b.lean, the digamma series and
-      the harmonic logarithm limit, have the same copyright and license and carry their notices.
-    license: "Apache-2.0"
-    author_endorsement: "not-contacted"
-  - title: "Prove2Me submission ExponentialSums.vdC_second_derivative, with a part from openai/math"
-    authors:
-      - "Jason Hickey"
-      - "Shuze Chen"
-    id: "https://beta.prove2.me"
-    type: "formalization"
-    location: "Prove2Me id 1038fb61-45dc-46e6-9a1c-862d2aa8430c, and openai/math commit 1581d4c; ported as LeanLab/BakerHarmanPintz1997/PortedVanDerCorput.lean"
-    relationship: "other"
-    note: >-
-      The Kusmin-Landau inequality and van der Corput's second derivative test, Copyright 2026
-      Jason Hickey, authors Jason Hickey with Claude, Apache-2.0, ported with a separate
-      namespace. The part on interval and iterated differencing is by Shuze Chen, from openai/math,
-      commit 1581d4c, Apache-2.0. The file carries its notice. It is the file of the Song 2020 entry of this
-      repository.
-    license: "Apache-2.0"
-    author_endorsement: "not-contacted"
 
 related_formalizations:
+  - id: "https://github.com/AlexKontorovich/PrimeNumberTheoremAnd"
+    relationship: "adapts"
+    note: >-
+      PrimeNumberTheoremAnd, by the PrimeNumberTheoremAnd project contributors. Source: commit
+      c39a751132c88b6e8080b74c74023fd95b3d8be0, files under LeanLab/PNTPort/StrongPNT/ and
+      LeanLab/PNTPort/Perron/Sinc.lean and Cauchy.lean. The files under
+      LeanLab/PNTPort/StrongPNT, Mellin and residue calculus on rectangles, bounds for zeta, the
+      conjugation symmetry of zeta and the strong prime number theorem, and the narrow ports
+      LeanLab/PNTPort/Perron/Sinc.lean and Cauchy.lean, are ported from this Apache-2.0 project,
+      written by its contributors; each file carries a notice. They are the files of the
+      Gallagher 1975 and Estermann 1938 entries of this repository, with the same changes.
+      Auxiliary.lean keeps its upstream line, Copyright (c) 2024 Michael Stoll, and
+      Tactic/AdditiveCombination.lean keeps its upstream line, Copyright (c) 2022 Abby J.
+      Goldberg, authors Abby J. Goldberg, Mario Carneiro and Heather Macbeth. Licence:
+      Apache-2.0. Author endorsement: not-contacted.
+  - id: "https://github.com/anthropics/formal-math"
+    relationship: "adapts"
+    note: >-
+      formal-math, zeta23 RvM ReZeroCount and GammaFacts, by Anthropic, PBC. Source: commit
+      e1a4e6508154ea59f030480661590a9fe3018011, zeta23/Zeta23/RvM/ReZeroCount.lean, ported as
+      LeanLab/Ported/Zeta23/RvM/ReZeroCount.lean; zeta23/Zeta23/GammaFacts/Series.lean and
+      StirlingVert.lean, ported or adapted in two sections of LeanLab/Routes/Decomp1551b.lean. A
+      narrow port that keeps one lemma, finite_zeros_closedBall, the finiteness of the zeros of
+      a nonzero analytic function in a closed ball. Copyright 2026 Anthropic, PBC, Apache-2.0;
+      the file carries its notice. The two sections of Decomp1551b.lean, the digamma series and
+      the harmonic logarithm limit, have the same copyright and license and carry their notices.
+      Licence: Apache-2.0. Author endorsement: not-contacted.
+  - id: "https://beta.prove2.me"
+    relationship: "adapts"
+    note: >-
+      Prove2Me submission ExponentialSums.vdC_second_derivative, with a part from openai/math,
+      by Jason Hickey, Shuze Chen. Source: Prove2Me id 1038fb61-45dc-46e6-9a1c-862d2aa8430c, and
+      openai/math commit 1581d4c; ported as
+      LeanLab/BakerHarmanPintz1997/PortedVanDerCorput.lean. The Kusmin-Landau inequality and van
+      der Corput's second derivative test, Copyright 2026 Jason Hickey, authors Jason Hickey
+      with Claude, Apache-2.0, ported with a separate namespace. The part on interval and
+      iterated differencing is by Shuze Chen, from openai/math, commit 1581d4c, Apache-2.0. The
+      file carries its notice. It is the file of the Song 2020 entry of this repository.
+      Licence: Apache-2.0. Author endorsement: not-contacted.
   - id: "https://github.com/sthubbar/goldbach-lean/tree/main/entries/hardylittlewood1923"
     relationship: "same lab library, the zero hypothesis of Hardy and Littlewood for sums of r >= 3 primes"
     note: >-

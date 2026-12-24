@@ -57,7 +57,7 @@ sources:
     id: "doi:10.1007/BF01390190"
     type: "article"
     location: "Inventiones Mathematicae 29, 1975, pages 125-142: Lemmas 1 and 2"
-    relationship: "background"
+    relationship: "adapts"
     note: >-
       Gallagher's Lemmas 1 and 2 for g = 2, on the large values of the exponential sum over
       powers of 2, are proved in LeanLab/Linnik/Gallagher1975Lemma1.lean and
@@ -66,28 +66,22 @@ sources:
       gallagher1975 entry of this repository, not this one.
     license: "unknown"
     author_endorsement: "not-contacted"
-  - title: "PrimeNumberTheoremAnd"
-    authors:
-      - "Arend Mellendijk"
-      - "the PrimeNumberTheoremAnd project contributors"
-    id: "https://github.com/AlexKontorovich/PrimeNumberTheoremAnd"
-    type: "formalization"
-    location: "commit c39a751132c88b6e8080b74c74023fd95b3d8be0"
-    relationship: "other"
-    note: >-
-      Sixteen files under LeanLab/PNTPort/StrongPNT, the zero-free region for zeta, Mellin and
-      residue calculus and the prime number theorem with classical error term, four files under
-      LeanLab/PNTSieve, the Selberg sieve and its bounds by Arend Mellendijk, and the narrow
-      ports LeanLab/PNTPort/Perron/Sinc.lean, Cauchy.lean and Cutoff.lean, are ported from this
-      Apache-2.0 project with small fixes for Mathlib v4.35.0-rc3, listed in PORTING.md; each
-      file carries a notice.
-    license: "Apache-2.0"
-    author_endorsement: "not-contacted"
 
 related_formalizations:
   - id: "https://github.com/sthubbar/goldbach-lean/tree/main/entries/gallagher1975"
     relationship: "registered entry of this repository with the unconditional result"
     note: "Gallagher 1975 Theorems 1 and 2 for base 2, which give two primes and a bounded number of powers of 2 without GRH."
+  - id: "https://github.com/AlexKontorovich/PrimeNumberTheoremAnd"
+    relationship: "adapts"
+    note: >-
+      PrimeNumberTheoremAnd, by Arend Mellendijk and the PrimeNumberTheoremAnd project
+      contributors, commit c39a751132c88b6e8080b74c74023fd95b3d8be0, Apache-2.0, authors not
+      contacted. Sixteen files under LeanLab/PNTPort/StrongPNT, the zero-free region for zeta, Mellin and
+      residue calculus and the prime number theorem with classical error term, four files
+      under LeanLab/PNTSieve, the Selberg sieve and its bounds by Arend Mellendijk, and the
+      narrow ports LeanLab/PNTPort/Perron/Sinc.lean, Cauchy.lean and Cutoff.lean, are ported
+      from this Apache-2.0 project with small fixes for Mathlib v4.35.0-rc3, listed in
+      PORTING.md; each file carries a notice.
 
 status:
   scope: >-
@@ -160,8 +154,9 @@ fidelity:
     log2(N)^(k-2) and (1-eta)^(k-2), the display of page 168 with the exponent of the geometric
     factor lowered from k-1 to k-2 as page 154 prints it, which is equivalent because eta is
     fixed and C is existential; page 154 prints log2(N)^(k-1), apparently a misprint, and that
-    display is the third statement, which is weaker. The error is not o of the main term for fixed k; it is small
-    against the main term when k is large. The printed constant c0 is taken as 1. The proof uses
+    display is the third statement, which is weaker. The page-168 estimate gives an upper bound
+    for the relative error that decays geometrically in k; for fixed k it leaves open whether
+    the relative error tends to zero as N grows. The printed constant c0 is taken as 1. The proof uses
     for the mixed integral of page 160 the bound C N log^7 N / sqrt of q tau, with
     tau = N^{1/7}, where display 5.5 prints log^6 N; the printed display appears to drop a
     factor q over phi of q, and the lab could not derive the power 6. The local expansion of

@@ -69,24 +69,6 @@ sources:
       assumed.
     license: "unknown"
     author_endorsement: "not-contacted"
-  - title: "PrimeNumberTheoremAnd"
-    authors:
-      - "the PrimeNumberTheoremAnd project contributors"
-    id: "https://github.com/AlexKontorovich/PrimeNumberTheoremAnd"
-    type: "formalization"
-    location: "commit c39a751132c88b6e8080b74c74023fd95b3d8be0"
-    relationship: "other"
-    note: >-
-      Sixteen files under LeanLab/PNTPort/StrongPNT, the zero-free region for zeta and the prime
-      number theorem with classical error term, are ported from this Apache-2.0 project with
-      small fixes for Mathlib v4.35.0-rc3, listed in PORTING.md; each file carries a notice.
-      Auxiliary.lean keeps the copyright line of Michael Stoll and Tactic/AdditiveCombination.lean
-      that of Abby J. Goldberg, authors Abby J. Goldberg, Mario Carneiro and Heather Macbeth. Also
-      from this project are LeanLab/PNTPort/Perron/Sinc.lean and Cauchy.lean, one lemma copied into
-      Perron/Cutoff.lean, and the part of PNTPort/PsiChi/SmoothedDirichlet.lean adapted from
-      MediumPNT.lean.
-    license: "Apache-2.0"
-    author_endorsement: "not-contacted"
 
 related_formalizations:
   - id: "https://github.com/sthubbar/goldbach-lean/tree/main/entries/bombierivinogradov1965"
@@ -95,6 +77,19 @@ related_formalizations:
   - id: "https://github.com/sthubbar/goldbach-lean/tree/main/entries/heathbrown1985"
     relationship: "registered entry of this repository whose Vaughan identity and Siegel-Walfisz files are reused here"
     note: "Heath-Brown 1985 includes three primes in progressions for moduli up to a power of log N; Tolev's Theorem averages over much larger moduli."
+  - id: "https://github.com/AlexKontorovich/PrimeNumberTheoremAnd"
+    relationship: "adapts"
+    note: >-
+      PrimeNumberTheoremAnd, by the PrimeNumberTheoremAnd project contributors, commit
+      c39a751132c88b6e8080b74c74023fd95b3d8be0, licence Apache-2.0, authors not contacted.
+      Sixteen files under LeanLab/PNTPort/StrongPNT, the zero-free region for zeta and the prime
+      number theorem with classical error term, are ported from this Apache-2.0 project with
+      small fixes for Mathlib v4.35.0-rc3, listed in PORTING.md; each file carries a notice.
+      Auxiliary.lean keeps the copyright line of Michael Stoll and Tactic/AdditiveCombination.lean
+      that of Abby J. Goldberg, authors Abby J. Goldberg, Mario Carneiro and Heather Macbeth. Also
+      from this project are LeanLab/PNTPort/Perron/Sinc.lean and Cauchy.lean, one lemma copied into
+      Perron/Cutoff.lean, and the part of PNTPort/PsiChi/SmoothedDirichlet.lean adapted from
+      MediumPNT.lean.
 
 status:
   scope: >-

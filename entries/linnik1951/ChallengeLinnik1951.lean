@@ -16,12 +16,14 @@ Dirichlet L-functions. Three statements are compared.
   `k` powers of two differs from the singular sum by at most
   `5 C N (log₂ N)^(k-2) (1 - η)^(k-2)`, the singular series is at least one at even integers
   at least two, and the singular sum is at least `c₃ N (log₂ N)^(k-2)`. The constants
-  `C`, `η`, `c₃` do not depend on `k`. The error is not `o` of the main term for fixed `k`;
-  its ratio to the lower bound of the main term becomes small as `k` grows.
+  `C`, `η`, `c₃` do not depend on `k`. The page-168 estimate gives an upper
+  bound for the relative error that decays geometrically in `k`; for fixed `k` it leaves open
+  whether the relative error tends to zero as `N` grows.
 * The error bound exactly as printed on page 154, with `(log₂ N)^(k-1)`. Page 168 prints the
   exponent `k-2`, so `k-1` appears to be a misprint. This bound is weaker than the previous one
-  and follows from it. It exceeds the main term by a factor of order `log N`, so on its own it
-  does not show that any representation exists.
+  and follows from it. With the same constants, the two displayed error
+  bounds differ by a factor `log₂ N`, and this one on its own does not show that any
+  representation exists.
 
 The constants and the thresholds are not made explicit.
 

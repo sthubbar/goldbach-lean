@@ -100,20 +100,6 @@ sources:
       bound and does not prove it.
     license: "unknown"
     author_endorsement: "not-contacted"
-  - title: "PrimeNumberTheoremAnd"
-    authors:
-      - "Arend Mellendijk"
-      - "the PrimeNumberTheoremAnd project contributors"
-    id: "https://github.com/AlexKontorovich/PrimeNumberTheoremAnd"
-    type: "formalization"
-    location: "commit c39a751132c88b6e8080b74c74023fd95b3d8be0"
-    relationship: "other"
-    note: >-
-      The five files under LeanLab/PNTSieve, the Selberg sieve and the Brun-Titchmarsh theorem by
-      Arend Mellendijk, are ported from this Apache-2.0 project to Mathlib v4.35.0; PORTING.md
-      gives the details. Each file keeps its copyright line and carries a notice of the port.
-    license: "Apache-2.0"
-    author_endorsement: "not-contacted"
 
 related_formalizations:
   - title: "Goldbach numbers in intervals of length 4.45 log² x under the Riemann hypothesis"
@@ -129,6 +115,15 @@ related_formalizations:
       RH, without Lean: 9696 by Cully-Hugill and Dudek, arXiv 2206.00433, and 123 by Chirre
       and Hagen, arXiv 2512.23534. A search of the Palomar registry, recent.json of 2026-12-11,
       and of the web found no other Lean formalization of Goldbach numbers in short intervals.
+  - id: "https://github.com/AlexKontorovich/PrimeNumberTheoremAnd"
+    relationship: "adapts"
+    note: >-
+      PrimeNumberTheoremAnd, by Arend Mellendijk and the PrimeNumberTheoremAnd project
+      contributors, at commit c39a751132c88b6e8080b74c74023fd95b3d8be0, licence Apache-2.0.
+      The five files under LeanLab/PNTSieve, the Selberg sieve and the Brun-Titchmarsh theorem by
+      Arend Mellendijk, are ported from this Apache-2.0 project to Mathlib v4.35.0; PORTING.md
+      gives the details. Each file keeps its copyright line and carries a notice of the port.
+      The authors have not been contacted.
 
 status:
   scope: >-

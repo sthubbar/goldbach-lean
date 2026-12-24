@@ -270,8 +270,9 @@ def Nonexceptional131 (Cstar : ℕ) (E : Finset ℕ) (n : ℕ) : Prop :=
 
 /-- Corollary 4.2 of the paper for the binary integral on a window `W X` of even `n`: for every
 `η > 0` there are constants, and for every large `X` an admissible `P` and an exceptional set
-`E`, such that `|R_M(n) - n 𝔖(n)| ≤ η n 𝔖(n)` for the `n` of the window not divisible by the
-moduli of `E`, and `|R_M(n)| ≤ A n 𝔖(n)` for all `n` of the window. -/
+`E`, such that `|R_M(n) - n 𝔖(n)| ≤ η n 𝔖(n)` for the `n` of the window such that no modulus
+in `E` divides `C* n`, where `C* = Cstar` is a fixed positive integer for the tolerance `η`,
+and `|R_M(n)| ≤ A n 𝔖(n)` for all `n` of the window. -/
 def Cor42OnWindow131 (W : ℕ → Finset ℕ) : Prop :=
   ∀ η : ℝ, 0 < η →
     ∃ (K₁ Cstar : ℕ) (c A : ℝ), 0 < Cstar ∧ 0 < c ∧ 0 ≤ A ∧ ∃ X₀ : ℕ, ∀ X : ℕ, X₀ ≤ X →

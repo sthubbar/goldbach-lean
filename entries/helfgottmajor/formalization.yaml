@@ -62,25 +62,6 @@ sources:
       is an earlier version of the book, of January 2015, and is not the text cited.
     license: "unknown"
     author_endorsement: "not-contacted"
-  - title: "PrimeNumberTheoremAnd"
-    authors:
-      - "the PrimeNumberTheoremAnd project contributors"
-      - "Arend Mellendijk"
-    id: "https://github.com/AlexKontorovich/PrimeNumberTheoremAnd"
-    type: "formalization"
-    location: "commit c39a751132c88b6e8080b74c74023fd95b3d8be0, files under LeanLab/PNTPort/StrongPNT/ and LeanLab/PNTSieve/"
-    relationship: "other"
-    note: >-
-      Fifteen files under LeanLab/PNTPort/StrongPNT, Mellin and residue calculus on
-      rectangles, bounds for zeta, the conjugation symmetry of zeta and the strong prime number
-      theorem, written by the PrimeNumberTheoremAnd contributors, and five files under
-      LeanLab/PNTSieve, the Selberg sieve and the Brun-Titchmarsh inequality, written by Arend
-      Mellendijk, are ported from this Apache-2.0 project with small fixes for Mathlib
-      v4.35.0-rc3, listed in PORTING.md; each file carries a notice. Bridge.lean,
-      Tactic/LinearCombinationPrime.lean, a re-export of Mathlib's, and BrunTitchmarshAP.lean
-      in those folders are lab-written.
-    license: "Apache-2.0"
-    author_endorsement: "not-contacted"
 
 related_formalizations:
   - id: "https://github.com/leanprover-community/mathlib4/tree/v4.35.0-rc3"
@@ -94,6 +75,20 @@ related_formalizations:
   - id: "https://github.com/sthubbar/goldbach-lean/tree/main/entries/helfgottplatt2013"
     relationship: "registered entry of this repository on the numerical verification of ternary Goldbach"
     note: "Proth's criterion and Theorem 4.1 of Helfgott and Platt 2013, ternary Goldbach up to 8.875 · 10^30 from the paper's computations as hypotheses."
+  - id: "https://github.com/AlexKontorovich/PrimeNumberTheoremAnd"
+    relationship: "adapts"
+    note: >-
+      Fifteen files under LeanLab/PNTPort/StrongPNT, Mellin and residue calculus on
+      rectangles, bounds for zeta, the conjugation symmetry of zeta and the strong prime number
+      theorem, written by the PrimeNumberTheoremAnd contributors, and five files under
+      LeanLab/PNTSieve, the Selberg sieve and the Brun-Titchmarsh inequality, written by Arend
+      Mellendijk, are ported from this Apache-2.0 project with small fixes for Mathlib
+      v4.35.0-rc3, listed in PORTING.md; each file carries a notice. Bridge.lean,
+      Tactic/LinearCombinationPrime.lean, a re-export of Mathlib's, and BrunTitchmarshAP.lean
+      in those folders are lab-written.
+      Commit c39a751132c88b6e8080b74c74023fd95b3d8be0, files under LeanLab/PNTPort/StrongPNT/ and
+      LeanLab/PNTSieve/. Credits: the PrimeNumberTheoremAnd project contributors and Arend
+      Mellendijk. Licence: Apache-2.0. Author endorsement: not contacted.
 
 status:
   scope: >-

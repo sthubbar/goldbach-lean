@@ -61,23 +61,18 @@ sources:
       about this formalization.
     license: "unknown"
     author_endorsement: "not-contacted"
-  - title: "PrimeNumberTheoremAnd"
-    authors:
-      - "the PrimeNumberTheoremAnd project contributors"
-      - "Arend Mellendijk"
-    id: "https://github.com/AlexKontorovich/PrimeNumberTheoremAnd"
-    type: "formalization"
-    location: "commit c39a751132c88b6e8080b74c74023fd95b3d8be0, files under LeanLab/PNTSieve/"
-    relationship: "other"
+
+related_formalizations:
+  - id: "https://github.com/AlexKontorovich/PrimeNumberTheoremAnd"
+    relationship: "adapts"
     note: >-
       Four files under LeanLab/PNTSieve, AuxResults.lean, Basic.lean, Selberg.lean and
       SelbergBounds.lean, the Selberg sieve written by Arend Mellendijk, are ported from this
       Apache-2.0 project with small fixes for Mathlib v4.35.0-rc3, as in the registered
       helfgottmajor entry; each file carries its copyright notice. See THIRD_PARTY.md.
-    license: "Apache-2.0"
-    author_endorsement: "not-contacted"
-
-related_formalizations:
+      Source commit c39a751132c88b6e8080b74c74023fd95b3d8be0, files under LeanLab/PNTSieve/.
+      Credit: the PrimeNumberTheoremAnd project contributors and Arend Mellendijk.
+      Licence: Apache-2.0. Upstream authors not contacted.
   - id: "https://github.com/leanprover-community/mathlib4/tree/v4.35.0-rc3"
     relationship: "library used"
     note: >-

@@ -84,40 +84,27 @@ sources:
       statement is proved here, not assumed.
     license: "unknown"
     author_endorsement: "not-contacted"
-  - title: "PrimeNumberTheoremAnd"
-    authors:
-      - "Arend Mellendijk"
-      - "the PrimeNumberTheoremAnd project contributors"
-    id: "https://github.com/AlexKontorovich/PrimeNumberTheoremAnd"
-    type: "formalization"
-    location: "commit c39a751132c88b6e8080b74c74023fd95b3d8be0"
-    relationship: "other"
-    note: >-
-      Sixteen files under LeanLab/PNTPort/StrongPNT, the zero-free region for zeta and the prime
-      number theorem with classical error term, and five files under LeanLab/PNTSieve, the
-      Selberg sieve and the Brun-Titchmarsh inequality by Arend Mellendijk, are ported from this
-      Apache-2.0 project with small fixes for Mathlib v4.35.0-rc3, listed in PORTING.md; each
-      file carries a notice.
-    license: "Apache-2.0"
-    author_endorsement: "not-contacted"
-  - title: "zeta-23-lean"
-    authors:
-      - "Anthropic PBC"
-    id: "https://github.com/anthropics/zeta-23-lean"
-    type: "formalization"
-    location: "commit 16a5ce41304fcdaea4e0be7c132e1c361dc26da5, zeta23/Zeta23/MV"
-    relationship: "other"
-    note: >-
-      The matrix proof skeleton of LeanLab/Linnik/HilbertCosecant.lean is adapted from the files
-      Quadratic, EigenIdentity, Eigen and Duality of this Apache-2.0 project; the file keeps its
-      copyright and license notice.
-    license: "Apache-2.0"
-    author_endorsement: "not-contacted"
 
 related_formalizations:
   - id: "https://github.com/sthubbar/goldbach-lean/tree/main/entries/romanov1934"
     relationship: "registered entry of this repository on the integers p + 2^k, which Gallagher's theorems refine"
     note: "Romanov's theorem with Erdős' complement; its second moment method gives Lemma 12 here, in LeanLab/Romanov/GallagherBridge.lean."
+  - id: "https://github.com/AlexKontorovich/PrimeNumberTheoremAnd"
+    relationship: "adapts"
+    note: >-
+      PrimeNumberTheoremAnd, by Arend Mellendijk, the PrimeNumberTheoremAnd project contributors, commit c39a751132c88b6e8080b74c74023fd95b3d8be0. Licence: Apache-2.0. Author endorsement: not-contacted.
+      Sixteen files under LeanLab/PNTPort/StrongPNT, the zero-free region for zeta and the prime
+      number theorem with classical error term, and five files under LeanLab/PNTSieve, the
+      Selberg sieve and the Brun-Titchmarsh inequality by Arend Mellendijk, are ported from this
+      Apache-2.0 project with small fixes for Mathlib v4.35.0-rc3, listed in PORTING.md; each
+      file carries a notice.
+  - id: "https://github.com/anthropics/zeta-23-lean"
+    relationship: "adapts"
+    note: >-
+      zeta-23-lean, by Anthropic PBC, commit 16a5ce41304fcdaea4e0be7c132e1c361dc26da5, zeta23/Zeta23/MV. Licence: Apache-2.0. Author endorsement: not-contacted.
+      The matrix proof skeleton of LeanLab/Linnik/HilbertCosecant.lean is adapted from the files
+      Quadratic, EigenIdentity, Eigen and Duality of this Apache-2.0 project; the file keeps its
+      copyright and license notice.
 
 status:
   scope: >-
