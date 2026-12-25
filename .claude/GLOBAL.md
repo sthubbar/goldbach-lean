@@ -74,7 +74,7 @@ Never delete a file, email, row or anything else; move it to an `old/` folder be
 
 When a permission check refuses an action, don't retry it or route around it. Tell Steve at once, in chat, with this exact line filled in, and again at the top of your final message:
 
-🔴 **Try again**, or do it by hand: [<task shortname, or session>] could not <action>. Mode: <Skip, Auto or Manual>.
+$\color{#c62828}{\text{●}}$ **Try again**, or do it by hand: [<task shortname, or session>] could not <action>. Mode: <Skip, Auto or Manual>.
 
 Fill <mode> from this run's own transcript, never from memory: `grep -o '"permissionMode":"[^"]*"' "$(ls -t /sessions/*/mnt/.claude/projects/*/*.jsonl | head -1)" | tail -1`. Write bypassPermissions as Skip, auto as Auto, default as Manual.
 
