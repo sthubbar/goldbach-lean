@@ -66,6 +66,10 @@ Never delete a file, email, row or anything else; move it to an `old/` folder be
 
 **Steve live 2026-12-03.** A worktree shares its clone's config: never run `git remote` or `git config` in lean-lab or a lean-lab-* folder. Test a failing fetch in a throwaway clone or with `git -c remote.origin.url=... fetch`. Detail: Lean Lab PLAYBOOK.
 
+## Printed rules and practised rules
+
+**Steve live 2026-12-24.** A printed rule and an enforced rule are different facts. When advice rests on an outside rule, give four things: what is written, what happens in practice with evidence, the cheapest way to find out, and what it costs if we are wrong. Then recommend the path that reaches the goal. Never drop an option only because a page says no. Mark guesses as guesses. Forms and applications stay truthful, and safety stops and permission refusals stay final.
+
 ## Permission refusals
 
 When a permission check refuses an action, don't retry it or route around it. Tell Steve at once, in chat, with this exact line filled in, and again at the top of your final message:
@@ -84,7 +88,7 @@ Fill <mode> from this run's own transcript, never from memory: `grep -o '"permis
 
 **NO QUEUE NUMBERS, Steve directive 2026-10-31.** Never show Steve a STEVE_CLICKS id such as 0dx; lead with the owner as `[shortname]`, then action and deadline: `[owner] Renew the domain, before 9 AM PT Mon 11-02.` Full rule: START.md rule 13.
 
-Never show Steve a board, tracker, schedule or report in the side panel. Put it inline in the chat as markdown headers, bold and tables, with KaTeX status markers, never emoji circles. Every action or report bullet starts with its marker, and no dot, summary, heading or rollup is ever better than the worst item under it, Steve live 2026-11-23: on track $\color{#2e7d32}{\text{●}}$, watch $\color{#f9a825}{\text{●}}$, needs Steve or late $\color{#c62828}{\text{●}}$, not started $\color{#9e9e9e}{\text{●}}$, highlight $\color{#c62828}{\blacklozenge}$.
+Never show Steve a board, tracker, schedule or report in the side panel. Put it inline in the chat as markdown headers, bold and tables, with KaTeX status markers, never emoji circles. Every action or report bullet starts with its marker, and no dot, summary, heading or rollup is ever better than the worst item under it, Steve live 2026-11-23: on track $\color{#2e7d32}{\text{●}}$, watch $\color{#f9a825}{\text{●}}$, needs Steve or late $\color{#c62828}{\text{●}}$, not started $\color{#1e88e5}{\text{●}}$, highlight $\color{#c62828}{\blacklozenge}$.
 
 ## No GitHub login pop-ups (ALWAYS FOLLOW), Steve live 12-22, said many times
 Never give Steve a command or script that can open a GitHub login window. Every script that runs git on his PC sets GCM_INTERACTIVE=never and GIT_TERMINAL_PROMPT=0, turns credential.helper off for that process, and signs in with that repo's saved token file, passed by environment, never printed. Test with git ls-remote first; if it fails, stop with a plain message. Telling him to cancel it is no fix.
