@@ -25,6 +25,10 @@ The target theorems are:
 * `LeanLab.AlmostPrimeSums.Decomp1544c.togashiUchiyama_theorem`: the same conclusion from
   Lemma 4 for every `ε > 0`.
 
+Since `ε` is bound outside the implication, `togashiUchiyama_of_lemma4` is classically equivalent
+to `togashiUchiyama_theorem`; its statement does not certify that Lemma 4 at any particular `ε`
+suffices.
+
 The printed Lemma 4 has an `O(φ(N)(log log N)²/log³ N)` error term; the `ε` form is weaker, so
 the printed lemma implies `LowerSieveInput Ttwin ε` for every `ε > 0`. The coprimality of `n`
 and `N` is the extra information of the paper's Section 5. Lean names keep the namespaces of

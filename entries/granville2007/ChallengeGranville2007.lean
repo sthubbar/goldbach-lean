@@ -7,13 +7,17 @@ public import Mathlib
 
 A. Granville, *Refinements of Goldbach's conjecture, and the generalized Riemann hypothesis*,
 Funct. Approx. Comment. Math. 37 (2007) 159–173, Theorem 1A, with the Corrigendum, ibid. 38
-(2008) 235–237. Write `G(n) = Σ_{m₁ + m₂ = n} Λ(m₁) Λ(m₂)` for the number of representations of
-`n` as a sum of two prime powers, each weighted by the logarithms of its primes, and `J(n)` for
-the singular series prediction. Granville's Theorem 1A states that RH holds iff
-`Σ_{n ≤ x} (G(n) − J(n)) ≪ x^{3/2+o(1)}`. Since `Σ_{n ≤ x} J(n) = x²/2 + O(x log x)`
-unconditionally, this is equivalent to the form formalized here:
-`Σ_{n ≤ N} G(n) = N²/2 + O(N^{3/2+ε})` for every `ε > 0`, as noted by Bhowmik and Halupczok,
-arXiv 1809.06920, Section 4, (10) and (11).
+(2008) 235-237. Granville's Theorem 1A states that RH holds iff
+`Σ_{2N ≤ x} (G(2N) − J(2N)) ≪ x^{3/2+o(1)}`, where `G(2N)` is the sum of `log p log q` over
+primes `p + q = 2N` and `J` is the singular series prediction. The main term of
+`Σ_{2N ≤ x} J(2N)`, a sum over even integers, is `x²/2`, with error `O(x log x)` (paper (5.3)).
+Granville states the `J`-free form himself, over primes and even integers, as (5.2); see also
+Bhowmik and Halupczok, arXiv 1809.06920, Section 4, (10) and (11).
+
+The form formalized here differs: `G(n) = Σ_{m₁ + m₂ = n} Λ(m₁) Λ(m₂)` counts prime powers too,
+and `Σ_{n ≤ N} G(n) = N²/2 + O(N^{3/2+ε})`, for every `ε > 0`, runs over all `n ≤ N`. Prime
+powers add `O(N^{3/2})` and odd `n` add `O(N log N)`, so the forms are equivalent (hand estimate,
+not formalized).
 
 The target theorems, each proved in the solution with no hypothesis, are:
 * `avgRH_of_RH`: the Riemann hypothesis implies the average asymptotic;

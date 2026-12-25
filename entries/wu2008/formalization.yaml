@@ -37,10 +37,14 @@ sources:
     relationship: "adapts"
     note: >-
       Formalizes Lemma 2.2, inequality (2.2), p. 371, with three declared changes: the range of
-      Y11 extended to the one the proof's Buchstab step produces; the sieve sets of Y9, Y10, Y11
-      read as P(N p1 p2), P(N p1), P(N p1), the sets the proof uses, where the print has P(N p1),
-      P(N), P(N) and the sums would vanish; and P(z) read with p < z. The author has not been
-      contacted about this formalization.
+      Y11 extended to the one the proof's Buchstab step produces; changed sieve sets in Y9, Y10,
+      Y11; and P(z) read with p < z. Y9 sifts by P(N p1 p2) where the print has P(N p1). With the
+      printed set, p2, which divides every member, is sifted out when p1 p2^3 < N, both in Y9 and in
+      the triple sum of the printed Buchstab step for S3 (p. 372), so for those (p1, p2) that step
+      bounds S(A_{p1 p2}; P(N p1), p2) by 0 and fails whenever that count is positive; elsewhere the
+      two sets give the same count. This Y9 is at least as large as the printed one. Y10 and Y11 sift
+      by P(N p1) where the print has P(N); with P(N) those two sums are identically 0. The author
+      has not been contacted about this formalization.
     license: "unknown"
     author_endorsement: "not-contacted"
   - title: "Chen's double sieve, Goldbach's conjecture and the twin prime problem"
@@ -75,7 +79,7 @@ status:
   scope: >-
     Formalized: inequality (2.2) of Wu 2008 Lemma 2.2 as an exact inequality between finite
     counts, for every N > 1, with Y11 over the repaired range and an explicit error term,
-    lemma22_sum; the same for Wu's sequence A = {N - p : p < N prime, p not dividing N} with the
+    lemma22_sum; the same for Wu's sequence restricted to p not dividing N, A = {N - p : p < N prime, p not dividing N} with the
     error bounded by 4N/(N^{kappa1}-1), lemma22_wuA; and the admissibility of Wu's own
     kappa1 = 1/13.27, kappa2 = 1/8.24, wu_admissible. Version 2: Li 2024 Lemma 3.1, the same
     inequality for A = {N - p} at Li's kappa1 = 1/11.49, kappa2 = 1/6.18 with S15 over the
@@ -116,10 +120,17 @@ automation:
 fidelity:
   divergences: >-
     Y11 runs over N^{kappa2} <= p4 < N^{1/2-3 kappa1} instead of the printed
-    p4 < N^{1/2-2 kappa1}/p3; this is the point of the entry. Y9 sifts by P(N p1 p2) at level
-    (N/p1p2)^{1/2}, Y10 and Y11 by P(N p1) at level p2, the intended sets; with the printed sets
-    the three sums are identically 0. P(z) is the product of primes p < z, not p <= z.
-    Wu's O(N^{1-kappa1}) is replaced by the exact count 4 Esq and, for Wu's A, by 4N/(N^{kappa1}-1).
+    p4 < N^{1/2-2 kappa1}/p3; this is the point of the entry. Y9 sifts by P(N p1 p2) where
+    the print has P(N p1), at level (N/p1p2)^{1/2}. With the
+    printed set, p2, which divides every member, is sifted out when p1 p2^3 < N, both in Y9 and in
+    the triple sum of the printed Buchstab step for S3 (p. 372), so for those (p1, p2) that step
+    bounds S(A_{p1 p2}; P(N p1), p2) by 0 and fails whenever that count is positive; elsewhere the
+    two sets give the same count. This Y9 is at least
+    as large as the printed one. Y10 and Y11 sift by P(N p1) at level p2 where the print has P(N);
+    with P(N) those two sums are identically 0. A is taken as {N - p : p < N prime, p not dividing
+    N}; Wu's A is {N - p : p <= N}. lemma22_wuA and lemma31_repaired are stated for this restricted
+    set. P(z) is the product of primes p < z, not p <= z.
+    Wu's O(N^{1-kappa1}) is replaced by the exact count 4 Esq and, for the restricted A, by 4N/(N^{kappa1}-1).
     The last hypothesis 3 kappa1 - kappa2 < 1/6 is weakened to <=. The inequality is stated for
     all N > 1 rather than for large N. D_{1,2} counts a in A with Omega(a) <= 2.
     A configuration where the printed pointwise form fails, exponents 0.08, 0.09, 0.12, 0.25, is
@@ -127,7 +138,7 @@ fidelity:
     in a private repository, not part of this entry. Li 2024 Lemma 3.1 has the same divergences
     as Wu's Lemma 2.2: its
     S15 runs over the repaired range N^{kappa2} <= p4 < N^{1/2-3 kappa1}, kappa1 = 1/11.49,
-    instead of the printed one, and it is stated for Wu's A = {N - p} with the explicit error.
+    instead of the printed one, and it is stated for the restricted A with the explicit error.
 
 review:
   status: "self-assessed"

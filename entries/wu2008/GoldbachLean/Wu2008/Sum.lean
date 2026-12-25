@@ -13,7 +13,11 @@ for any finite set A of integers 0 < a < N coprime to N, as Wu's A = {N − p} i
 and any κ₁, κ₂ under Wu's hypotheses, `WuReal.Admissible`. The Υ are Wu's sieve sums as read on
 ar5iv 0709.3764 on 2026-10-20, with S(A_d; P(D), y) = #{a ∈ A : d | a, no prime q < y with q ∤ D
 divides a}, the lab's `WuSieve.S`, and the intended sieve sets: Υ₉ at P(Np₁p₂), Υ₁₀ and Υ₁₁ at P(Np₁);
-Wu prints P(Np₁) and P(N), under which those sums vanish, see STATEMENTS.md U-5411.
+Wu prints P(Np₁) for Υ₉. With the printed set, p₂, which divides every member, is sifted out
+when p₁ p₂³ < N, both in Υ₉ and in the triple sum of the printed Buchstab step for S₃ (p. 372), so
+for those (p₁, p₂) that step bounds S(A_{p₁p₂}; P(Np₁), p₂) by 0 and fails whenever that count is
+positive; elsewhere the two sets give the same count. Wu prints P(N) for Υ₁₀ and Υ₁₁, under which
+those two sums vanish, see STATEMENTS.md U-5411.
 D₁₂ = #{a ∈ A : Ω(a) ≤ 2}. E = #{a ∈ A : a sifted at N^κ₁, a not squarefree} is Wu's O(N^{1−κ₁}).
 Wu's P(z) uses p ≤ z; we read p < z as the lab does for Lemma 2.1, a cosmetic boundary.
 Proof: swap each sum with the sum over a, then for each a either a is not sifted at N^κ₁, when

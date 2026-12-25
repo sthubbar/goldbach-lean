@@ -101,8 +101,9 @@ status:
     EGS_im_eq_zero, logDeriv_zeta_neg_one_im and Z1_im_eq_zero, E(N), zeta'/zeta at -1 and the
     zero sum are real; zeroSum_summable, the zero sum converges absolutely; trivSum_bounds, the
     trivial zero sum lies between 0 and pi^2/3; and gs_theorem1_full_at_two, the identity at
-    N = 2 and r = 1/2, a non-vacuity check. Not formalized here: the paper's Theorems 2 to 7,
-    its Corollary 2 and its lemmas as separate statements. Binary Goldbach remains open.
+    N = 2 and r = 1/2, a non-vacuity check. Not formalized here: the paper's Theorems 2 to 8, its Corollaries 1 and 2 and its lemmas as
+    separate statements, in the sense that none is a compared theorem of this entry; the lab
+    library file OddSumPNT.lean does prove the first line of Theorem 7, as gs_theorem7_odd_proved. Binary Goldbach remains open.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
@@ -152,7 +153,7 @@ fidelity:
 review:
   status: "self-assessed"
   reviewers:
-    - "AI statement auditor: a separate instance of Claude Opus 5.5 (claude-opus-5-5), Anthropic; not a human reviewer"
+    - "AI statement auditors (two audits): separate instances of Claude Opus 5.5 (claude-opus-5-5), Anthropic; not human reviewers"
   notes: >-
     Status is self-assessed: every check below was done by AI agents of the same model that
     wrote the Lean code, so it is not an independent review and not a human expert review. Three
@@ -169,8 +170,8 @@ review:
     two nits, that r is an argument of EGS and that the identity is stated in complex numbers;
     the packaging agent addressed both by adding the derived results EGS_indep_r,
     EGS_im_eq_zero, logDeriv_zeta_neg_one_im, Z1_im_eq_zero and gs_theorem1_full_real, and
-    described them in the docstrings and the fidelity section. Those added theorems were not
-    reviewed by that first audit; a second fresh AI statement audit, Claude, on 2026-10-22, read the
+    described them in the docstrings and the fidelity section. Third, because those added
+    theorems were not reviewed by that audit, a second fresh AI statement audit, Claude, on 2026-10-22, read the
     paper's Theorem 1, equations 11 to 13, independently and checked every Challenge definition and
     compared theorem including the added ones, verdict a match, and its labelling fixes were applied. No human expert and no author of the source has reviewed
     the entry.

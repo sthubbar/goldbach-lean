@@ -17,10 +17,12 @@ project:
     times the singular series truncated at log X to the B, up to a relative error K times log X
     to the -1 + delta, for all but at most C H / log X to the A of the n in H2 with X < n <= X + H.
     It is proved on the range X to the 7/18 + eps <= H <= X to the 1 - eps that the proof on
-    page 16 writes after display 55, and on the printed range X to the 7/18 + eps <= H <= X when
-    eps is at most 5/18. The Lean proves itself the steps from display 33 to Theorem 1: the
+    page 16 writes after display 55 (this range is empty for eps above 11/36, where the statement
+    says nothing), and on the printed range X to the 7/18 + eps <= H <= X when eps is at most
+    5/18. Every representation has n < X + Y, so for H above Y the theorem gives nothing beyond
+    the case H = Y; this holds for the printed range too, as in the paper. The Lean proves itself the steps from display 33 to Theorem 1: the
     Chebyshev step from display 33 to display 53, the lower bound for the singular series from
-    displays 48 and 49 with Lemma 3.8, the residual estimate of Proposition 2 on pages 16 and 17,
+    displays 48 and 49 with Lemma 3.8, the residual estimate of Proposition 2 on pages 16 to 18,
     and the circle method assembly of displays 53 to 55. Neither Proposition 1 nor the paper's
     verification of its hypotheses on page 15 is proved here.
     Binary Goldbach and the conjecture that every large n in H2 that is not a square is a prime
@@ -44,7 +46,7 @@ sources:
       - "J. Y. Liu"
     id: "arXiv:0801.0130"
     type: "article"
-    location: "arXiv 0801.0130 v1, 30 December 2007, Theorem 1 on page 2, display 9; Proposition 1 on page 8, display 33; Section 4, pages 13 to 17"
+    location: "arXiv 0801.0130 v1, 30 December 2007, Theorem 1 on page 2, display 9; Proposition 1 on page 8, display 33; Section 4, pages 15 to 18"
     relationship: "formalizes"
     note: >-
       Formalizes Theorem 1, display 9, on the range written on page 16, following the paper's

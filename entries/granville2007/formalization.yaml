@@ -7,13 +7,14 @@ project:
     A sorry-free Lean 4 proof of a form equivalent to Theorem 1A of A. Granville, Refinements of Goldbach's conjecture,
     and the generalized Riemann hypothesis, Funct. Approx. Comment. Math. 37 (2007): with
     G(n) the sum over m1 + m2 = n of Lambda(m1) Lambda(m2), Mathlib's RiemannHypothesis holds if
-    and only if the sum of G(n) over n <= N is N^2/2 + O(N^{3/2+eps}) for every eps > 0. Both
+    and only if the sum of G(n) over n <= N is N^2/2 + O(N^{3/2+eps}) for every eps > 0. The paper
+    itself counts primes only and sums over even integers. Both
     directions are proved with no hypothesis: RH implies the asymptotic through the von Koch
     bound for psi(x) - x, and the asymptotic implies RH by the route reconstructed in part by
     Bhowmik, Halupczok, Matsumoto, Suzuki (arXiv 1704.06103) and completed by Bhowmik and Ruzsa
     (arXiv 1711.06442). Binary Goldbach is not claimed. Lean
-    code written by an AI agent; the statements were checked against the literature by an AI
-    reviewer and are offered for human audit.
+    code written by an AI agent; the statements were checked against the literature by AI
+    reviewers and are offered for human audit.
   authors:
     - "Steve Hubbard"
   license: "Apache-2.0"
@@ -33,13 +34,16 @@ sources:
     location: "Functiones et Approximatio Commentarii Mathematici 37 (2007) 159-173, Theorem 1A; Corrigendum, ibid. 38 (2008) 235-237"
     relationship: "formalizes"
     note: >-
-      Formalizes a form equivalent to Theorem 1A. Granville states that RH holds iff the sum of
-      G(n) - J(n) over n <= x is << x^{3/2+o(1)}; since the sum of J(n) over n <= x is
-      x^2/2 + O(x log x) unconditionally, this is equivalent to the form formalized here, the
-      sum of G(n) over n <= N is N^2/2 + O(N^{3/2+eps}) for every eps > 0. The Project Euclid text was not
-      reachable by the agents, which met a bot challenge; the statement was taken from the
-      quotations in arXiv 1704.06103, (1.1), arXiv 1809.06920, Theorem 2 and Section 4, (10) and (11),
-      and arXiv 2405.04315. The author has not been contacted about this formalization.
+      Formalizes a form equivalent to Theorem 1A. The paper states that RH holds iff the sum over
+      2N <= x of G(2N) - J(2N) is << x^{3/2+o(1)}, where G(2N) is the sum of log p log q over
+      primes p + q = 2N. The sum of J(2N) over 2N <= x, over even integers, is x^2/2 + O(x log x)
+      (paper (5.3)). Granville states the J-free form himself, over primes and even integers, as
+      (5.2). This entry uses Lambda over all n <= N; see fidelity.divergences. The agents that
+      wrote and first audited the entry could not reach the Project Euclid text, which met a bot
+      challenge, and took the statement from the quotations in arXiv 1704.06103, (1.1), arXiv
+      1809.06920, Theorem 2 and Section 4, (10) and (11), and arXiv 2405.04315. A later AI wording
+      check, on 2026-12-24, compared these sentences with a copy of the paper. The author has not
+      been contacted about this formalization.
     license: "unknown"
     author_endorsement: "not-contacted"
   - title: "Goldbach representations in arithmetic progressions and zeros of Dirichlet L-functions"
@@ -126,9 +130,12 @@ automation:
 
 fidelity:
   divergences: >-
-    Granville states the average of G(n) - J(n), with J(n) the singular series prediction; this
-    entry states the equivalent G(n) form, as Bhowmik and Halupczok do in arXiv 1809.06920,
-    Section 4, (10) and (11). The sum runs over
+    Granville states the average of G(2N) - J(2N), with J the singular series prediction; this
+    entry states an equivalent G(n) form without J. Granville states the J-free form himself,
+    over primes and even integers, as (5.2); see also Bhowmik and Halupczok, arXiv 1809.06920,
+    Section 4, (10) and (11). The paper counts primes only and sums over even integers; this
+    entry uses Lambda over all n <= N. Prime powers add O(N^{3/2}) and odd n add O(N log N), so
+    the forms are equivalent (hand estimate, not formalized). The sum runs over
     integers N >= 1, sum over n in range (N + 1), and O(N^{3/2+eps}) is read as: for each
     eps > 0 some constant K with the bound for every N >= 1. RH is Mathlib's RiemannHypothesis.
 
@@ -139,7 +146,7 @@ review:
   notes: >-
     Statements audited by two separate AI agents against the quotations of Theorem 1A in
     arXiv 1704.06103 and arXiv 1809.06920: definitions correct, wording fixes applied.
-    Granville's own text was not reachable. Lean kernel and Comparator
+    Granville's own text was not reachable to them. Lean kernel and Comparator
     checks pass. Not reviewed by a human expert or by the author.
 
 alignment:

@@ -17,11 +17,16 @@ Readings, all stated explicitly in the definitions below:
 * `S A e D y` is Wu's S(A_e; P(D), y): the members of `A` divisible by `e` with no prime factor
   `q < y` that is coprime to `D`. Wu's P(z) uses p ≤ z; the strict `<` used here is the one the
   proof needs, a boundary convention.
-* Υ₉ sifts by P(N p₁ p₂) at level (N/p₁p₂)^{1/2}, and Υ₁₀, Υ₁₁ by P(N p₁) at level p₂. Wu prints
-  P(N p₁) for Υ₉ and P(N) for Υ₁₀, Υ₁₁; with those printed sets the three sums vanish identically.
+* Υ₉ sifts by P(N p₁ p₂) where the print has P(N p₁), at level (N/p₁p₂)^{1/2}. With the printed
+  set, p₂, which divides every member, is sifted out when p₁ p₂³ < N, both in Υ₉ and in the triple
+  sum of the printed Buchstab step for S₃ (p. 372), so for those (p₁, p₂) that step bounds
+  S(A_{p₁p₂}; P(N p₁), p₂) by 0 and fails whenever that count is positive; elsewhere the two sets
+  give the same count. This Υ₉ is at least as large as the printed one.
+* Υ₁₀ and Υ₁₁ sift by P(N p₁) at level p₂ where the print has P(N); with P(N) those two sums are
+  identically 0.
 * Wu's O(N^{1−κ₁}) is made explicit: `lemma22_sum` has the exact error `4 * Esq`, the count of
   non-squarefree sifted members, and `lemma22_wuA` bounds it by `4 N/(N^κ₁ − 1)` for Wu's
-  sequence A = {N − p}.
+  sequence restricted to p ∤ N.
 * The statement holds for every N > 1, not only for large N, and for any κ₁, κ₂ satisfying Wu's
   hypotheses, `Admissible`, with the last one weakened from `<` to `≤`.
 -/
@@ -148,10 +153,10 @@ theorem lemma22_sum (hA : Admissible k1 k2) (hN : 1 < N)
       ≤ 4 * D12 A + 4 * Esq A N k1 := by
   sorry
 
-/-- Wu's sequence `A = {N − p : p < N prime, p ∤ N}`. -/
+/-- Wu's sequence restricted to p ∤ N: `A = {N − p : p < N prime, p ∤ N}`. -/
 def wuA : Finset ℕ := ((range N).filter (fun p => p.Prime ∧ ¬ p ∣ N)).image (fun p => N - p)
 
-/-- **(2.2) for Wu's own sequence `A = {N − p}`, with Υ₁₁ repaired and the error explicit:**
+/-- **(2.2) for Wu's sequence restricted to p ∤ N, with Υ₁₁ repaired and the error explicit:**
 Wu's `O(N^{1−κ₁})` is at most `4N/(N^κ₁ − 1)`. -/
 theorem lemma22_wuA (hA : Admissible k1 k2) (hN : 1 < N) (hNk : 1 < (N : ℝ) ^ k1) :
     (3 * Y1 (wuA N) N k1 + Y2 (wuA N) N k2 + Y5 (wuA N) N k1 k2 + Y6 (wuA N) N k1 k2 : ℝ)
@@ -179,7 +184,8 @@ def lk2 : ℝ := 100 / 618
 theorem li_admissible : Admissible lk1 lk2 := by
   sorry
 
-/-- **Li 2024, Lemma 3.1, with S₁₅'s range repaired**, for A = {N − p}, explicit error. -/
+/-- **Li 2024, Lemma 3.1, with S₁₅'s range repaired**, for A = {N − p} restricted to p ∤ N, explicit
+error. -/
 theorem lemma31_repaired (N : ℕ) (hN : 1 < N) (hNk : 1 < (N : ℝ) ^ lk1) :
     (3 * Y1 (wuA N) N lk1 + Y2 (wuA N) N lk2 + Y5 (wuA N) N lk1 lk2 + Y6 (wuA N) N lk1 lk2 : ℝ)
       - Y3 (wuA N) N lk1 - Y4 (wuA N) N lk1 - 2 * Y7 (wuA N) N lk1 - Y8 (wuA N) N lk1

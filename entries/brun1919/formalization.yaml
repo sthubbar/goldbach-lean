@@ -78,7 +78,9 @@ status:
     1/p over the primes p with p + h prime for every even h other than 0, brun_gap; the bound for
     the number of such p below N with one absolute constant times the product over p dividing h
     of 1 + 1/p, gapUpper_uniform; and its average over even gaps up to H, sum_gapCount_le. Not
-    formalized: Brun's own sieve and his weaker bound with log log x; the twin prime conjecture
+    formalized: Brun's own sieve and his weaker bound with log log x; his upper bound for the number of Goldbach
+    decompositions of 2x and its consequence, as compared theorems (LeanLab/SchnirelmannGoldbach/S1
+    proves a Selberg sieve upper bound of this kind as support for the gap bounds); the twin prime conjecture
     and binary Goldbach remain open.
   sorry_count: 0
   sorry_in_definitions: 0
@@ -109,7 +111,8 @@ fidelity:
   divergences: >-
     Convergence is stated as Summable over the reals of the twin prime indicator times
     1/p + 1/[p + 2], as in lean-eval; since the terms are nonnegative this is convergence of the
-    series. The twin prime count bound is C N over log^2 N with an explicit C, stronger than
+    series. The twin prime count bound is C N over log^2 N for some constant C (an explicit one follows from
+    gapUpper_uniform at h = 2), stronger than
     Brun's 1919 bound, and is proved by the Selberg sieve rather than Brun's sieve. The gap
     results go beyond the paper.
 

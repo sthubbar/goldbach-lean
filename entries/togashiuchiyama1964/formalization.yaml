@@ -48,6 +48,9 @@ sources:
       printed Lemma 4 implies LowerSieveInput Ttwin epsilon for every epsilon > 0. The root
       theorem togashiUchiyama_of_lemma4 lets the prover choose epsilon, with 0 < epsilon <
       1/30, and the wrapper togashiUchiyama_theorem takes Lemma 4 for every epsilon > 0.
+      Since epsilon is bound outside the implication, togashiUchiyama_of_lemma4 is classically
+      equivalent to togashiUchiyama_theorem; its statement does not certify that Lemma 4 at
+      any particular epsilon suffices.
       Second, the conclusion adds that n is coprime to N, which the Theorem of page 60 does
       not state and Section 5 provides. Third, the hypothesis is satisfiable in principle: the
       printed Lemma 4 implies it for every epsilon > 0. It does not give the conclusion

@@ -21,7 +21,7 @@ Theorems C to I. Two elementary steps turn them into the bounds Section 9 needs:
 
 Section 9 then feeds these into the basic inequality 9.4 and closes eight cases.
 
-This file states five theorems.
+This file states three theorems.
 
 * `Greedy117.theoremK_ordered_integral`: Theorem K, the saturation part, display 4.41, with the paper's
   objective `∑ (e^{B d_j} - e^{C d_j})`, its cost in the integral form of display 8.11, the ordered
@@ -33,8 +33,10 @@ This file states five theorems.
   last active coordinate satisfies the residual equation 4.42.
 * `Density117.excess_bound_of_720`: Theorem J, the bound 4.36 with error term zero, from
   the estimate 7.20 taken as a hypothesis, under `ξ + ε ≤ Δ²`, `Δ = ψ - ξ`.
-* `basic_ineq` and `case8`, the basic inequality 9.4 and Case 8 of Section 9, are proved in the
-  solution files but are not part of this comparison.
+
+Two further theorems, `basic_ineq` and `case8` (the basic inequality 9.4 and Case 8 of
+Section 9), are proved in the solution files but are not stated in this file and are not part of
+this comparison.
 
 The analytic estimate 7.20, the existence of a maximiser and the zero density inputs of
 Theorems C to I are not proved here; Theorem 1 of the paper is not claimed.
