@@ -91,6 +91,13 @@ related_formalizations:
       the web found no earlier Lean formalization of Theorem 1 of Goldston and Suriajaya or of an
       explicit formula for the sum of psi_2. PrimeNumberTheoremAnd has a Weil type explicit
       formula in IEANTN/Kadiri.lean, for a different purpose, and a numerical Goldbach file.
+  - id: "https://github.com/sthubbar/goldbach-lean/tree/main/entries/heathbrown1985"
+    relationship: "shares ported or lab files"
+    note: >-
+      The ported StrongPNT files and the lab file StrongPNT/Bridge.lean are the same files
+      as in this entry. Source: entry heathbrown1985 of this repository, by Steve Hubbard
+      with AI agents, licence Apache-2.0; ported third party files keep their own notices.
+      Details are in PORTING.md.
 
 status:
   scope: >-

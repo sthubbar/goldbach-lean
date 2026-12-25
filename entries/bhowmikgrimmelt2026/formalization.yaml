@@ -140,6 +140,69 @@ related_formalizations:
       from a zero-free half plane Re s > Theta. Independent work; no code from it is used here.
       A search of the web and of the Palomar registry listing on 2026-11-22 found no earlier
       Lean formalization of a conditional bound for the binary Goldbach exceptional set.
+  - id: "https://github.com/sthubbar/goldbach-lean/tree/main/entries/alsetrishao2024"
+    relationship: "source of copied files"
+    note: >-
+      57 files under LeanLab were copied from this entry. Source: entry alsetrishao2024 of
+      this repository, by Steve Hubbard with AI agents, licence Apache-2.0; ported third
+      party files keep their own notices. Details are in PORTING.md.
+  - id: "https://github.com/sthubbar/goldbach-lean/tree/main/entries/dudek2014"
+    relationship: "source of copied files"
+    note: >-
+      42 files under LeanLab were copied from this entry. Source: entry dudek2014 of this
+      repository, by Steve Hubbard with AI agents, licence Apache-2.0; ported third party
+      files keep their own notices. Details are in PORTING.md.
+  - id: "https://github.com/sthubbar/goldbach-lean/tree/main/entries/kadirilumley2014"
+    relationship: "source of copied files"
+    note: >-
+      31 files under LeanLab were copied from this entry. Source: entry kadirilumley2014 of
+      this repository, by Steve Hubbard with AI agents, licence Apache-2.0; ported third
+      party files keep their own notices. Details are in PORTING.md.
+  - id: "https://github.com/sthubbar/goldbach-lean/tree/main/entries/gallagher1975"
+    relationship: "source of copied files"
+    note: >-
+      27 files under LeanLab were copied from this entry. Source: entry gallagher1975 of
+      this repository, by Steve Hubbard with AI agents, licence Apache-2.0; ported third
+      party files keep their own notices. Details are in PORTING.md.
+  - id: "https://github.com/sthubbar/goldbach-lean/tree/main/entries/goldbachintervalsrh445"
+    relationship: "source of copied files"
+    note: >-
+      15 files under LeanLab were copied from this entry. Source: entry
+      goldbachintervalsrh445 of this repository, by Steve Hubbard with AI agents, licence
+      Apache-2.0; ported third party files keep their own notices. Details are in
+      PORTING.md.
+  - id: "https://github.com/sthubbar/goldbach-lean/tree/main/entries/bombierivinogradov1965"
+    relationship: "source of copied files"
+    note: >-
+      6 files under LeanLab were copied from this entry. Source: entry
+      bombierivinogradov1965 of this repository, by Steve Hubbard with AI agents, licence
+      Apache-2.0; ported third party files keep their own notices. Details are in
+      PORTING.md.
+  - id: "https://github.com/sthubbar/goldbach-lean/tree/main/entries/linnik1951"
+    relationship: "source of copied files"
+    note: >-
+      5 files under LeanLab were copied from this entry. Source: entry linnik1951 of this
+      repository, by Steve Hubbard with AI agents, licence Apache-2.0; ported third party
+      files keep their own notices. Details are in PORTING.md.
+  - id: "https://github.com/sthubbar/goldbach-lean/tree/main/entries/bordignonstarichkova2024grh"
+    relationship: "source of copied files"
+    note: >-
+      4 files under LeanLab were copied from this entry. Source: entry
+      bordignonstarichkova2024grh of this repository, by Steve Hubbard with AI agents,
+      licence Apache-2.0; ported third party files keep their own notices. Details are in
+      PORTING.md.
+  - id: "https://github.com/sthubbar/goldbach-lean/tree/main/entries/song2020"
+    relationship: "source of copied files"
+    note: >-
+      1 files under LeanLab were copied from this entry. Source: entry song2020 of this
+      repository, by Steve Hubbard with AI agents, licence Apache-2.0; ported third party
+      files keep their own notices. Details are in PORTING.md.
+  - id: "https://github.com/leanprover-community/mathlib4"
+    relationship: "adapts"
+    note: >-
+      One local lemma in LeanLab/Routes/Decomp1551a.lean adapts
+      Mathlib/NumberTheory/LSeries/RiemannZetaLogDeriv.lean, Copyright 2026 Terence Tao,
+      licence Apache-2.0, as the repository NOTICE says.
 
 status:
   scope: >-

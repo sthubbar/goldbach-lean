@@ -73,6 +73,12 @@ related_formalizations:
       akeno_thm2_1_assembled proves the older weaker form with D^2/q; the compared theorem
       akeno_thm2_1_printed reuses that proof term up to the final weakening step and states the
       printed bound with D/q.
+  - id: "https://github.com/sthubbar/goldbach-lean/tree/main/entries/helfgottmajor"
+    relationship: "source of copied files"
+    note: >-
+      Files under LeanLab were copied from this entry. Source: entry helfgottmajor of this
+      repository, by Steve Hubbard with AI agents, licence Apache-2.0; ported third party
+      files keep their own notices. Details are in PORTING.md.
 
 status:
   scope: >-

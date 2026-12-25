@@ -137,7 +137,7 @@ fidelity:
 review:
   status: "self-assessed"
   reviewers:
-    - "none"
+    - "AI statement-audit subagent"
   notes: >-
     Statements audited against the paper, EMS scan pages 45-46, by a separate AI subagent: every
     definition and theorem faithful, none vacuous. Lean kernel and Comparator checks pass. Not

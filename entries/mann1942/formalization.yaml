@@ -53,7 +53,14 @@ sources:
     license: "unknown"
     author_endorsement: "not-contacted"
 
-related_formalizations: []
+related_formalizations:
+  - id: "https://github.com/sthubbar/goldbach-lean/tree/main/entries/heathbrown1985"
+    relationship: "shares ported or lab files"
+    note: >-
+      LeanLab/Common/Goldbach.lean and SchnirelmannConstant/Defs.lean are identical to the
+      copies in this entry. Source: entry heathbrown1985 of this repository, by Steve
+      Hubbard with AI agents, licence Apache-2.0; ported third party files keep their own
+      notices. Details are in PORTING.md.
 
 status:
   scope: >-

@@ -89,6 +89,13 @@ related_formalizations:
       Commit c39a751132c88b6e8080b74c74023fd95b3d8be0, files under LeanLab/PNTPort/StrongPNT/ and
       LeanLab/PNTSieve/. Credits: the PrimeNumberTheoremAnd project contributors and Arend
       Mellendijk. Licence: Apache-2.0. Author endorsement: not contacted.
+  - id: "https://github.com/sthubbar/goldbach-lean/tree/main/entries/gallagher1975"
+    relationship: "shares ported or lab files"
+    note: >-
+      The Selberg sieve and Brun-Titchmarsh files under LeanLab/PNTSieve are the copies in
+      this entry. Source: entry gallagher1975 of this repository, by Steve Hubbard with AI
+      agents, licence Apache-2.0; ported third party files keep their own notices. Details
+      are in PORTING.md.
 
 status:
   scope: >-

@@ -117,6 +117,13 @@ related_formalizations:
       PORTING.md; each file carries a notice. Auxiliary.lean keeps the copyright line of Michael Stoll
       and Tactic/AdditiveCombination.lean that of Abby J. Goldberg, authors Abby J. Goldberg, Mario
       Carneiro and Heather Macbeth.
+  - id: "https://github.com/sthubbar/goldbach-lean/tree/main/entries/heathbrown1985"
+    relationship: "shares ported or lab files"
+    note: >-
+      The ported StrongPNT files are the same files with the same changes as in this entry.
+      Source: entry heathbrown1985 of this repository, by Steve Hubbard with AI agents,
+      licence Apache-2.0; ported third party files keep their own notices. Details are in
+      PORTING.md.
 
 status:
   scope: >-

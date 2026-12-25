@@ -109,6 +109,28 @@ related_formalizations:
       1038fb61-45dc-46e6-9a1c-862d2aa8430c, accepted 2026-09-21; ported as
       LeanLab/BakerHarmanPintz1997/PortedVanDerCorput.lean. Licence: Apache-2.0. Author
       endorsement: not-contacted.
+  - id: "https://github.com/sthubbar/goldbach-lean/tree/main/entries/helfgottmajor"
+    relationship: "source of copied files"
+    note: >-
+      129 files under LeanLab were copied from this entry. Source: entry helfgottmajor of
+      this repository, by Steve Hubbard with AI agents, licence Apache-2.0; ported third
+      party files keep their own notices. Details are in PORTING.md.
+  - id: "https://github.com/sthubbar/goldbach-lean/tree/main/entries/song2020"
+    relationship: "shares ported or lab files"
+    note: >-
+      The port of the van der Corput file
+      LeanLab/BakerHarmanPintz1997/PortedVanDerCorput.lean is the same file as in this
+      entry. Source: entry song2020 of this repository, by Steve Hubbard with AI agents,
+      licence Apache-2.0; ported third party files keep their own notices. Details are in
+      PORTING.md.
+  - id: "https://github.com/sthubbar/goldbach-lean/tree/main/entries/bhowmikgrimmelt2026"
+    relationship: "shares ported or lab files"
+    note: >-
+      The port of the van der Corput file
+      LeanLab/BakerHarmanPintz1997/PortedVanDerCorput.lean is the same file as in this
+      entry. Source: entry bhowmikgrimmelt2026 of this repository, by Steve Hubbard with AI
+      agents, licence Apache-2.0; ported third party files keep their own notices. Details
+      are in PORTING.md.
 
 status:
   scope: >-

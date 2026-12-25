@@ -110,6 +110,25 @@ related_formalizations:
       same files as in the Goldston-Suriajaya 2021 entry of this repository.
     license: "Apache-2.0"
     author_endorsement: "not-contacted"
+  - id: "https://github.com/sthubbar/goldbach-lean/tree/main/entries/goldstonsuriajaya2021"
+    relationship: "source of copied files"
+    note: >-
+      Files under LeanLab were copied from this entry. Source: entry goldstonsuriajaya2021
+      of this repository, by Steve Hubbard with AI agents, licence Apache-2.0; ported third
+      party files keep their own notices. Details are in PORTING.md.
+  - id: "https://github.com/sthubbar/goldbach-lean/tree/main/entries/bordignonstarichkova2024grh"
+    relationship: "source of copied files"
+    note: >-
+      Files under LeanLab were copied from this entry. Source: entry
+      bordignonstarichkova2024grh of this repository, by Steve Hubbard with AI agents,
+      licence Apache-2.0; ported third party files keep their own notices. Details are in
+      PORTING.md.
+  - id: "https://github.com/sthubbar/goldbach-lean/tree/main/entries/heathbrown1985"
+    relationship: "source of copied files"
+    note: >-
+      Files under LeanLab were copied from this entry. Source: entry heathbrown1985 of this
+      repository, by Steve Hubbard with AI agents, licence Apache-2.0; ported third party
+      files keep their own notices. Details are in PORTING.md.
 
 status:
   scope: >-

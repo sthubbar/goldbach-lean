@@ -105,6 +105,75 @@ related_formalizations:
       The matrix proof skeleton of LeanLab/Linnik/HilbertCosecant.lean is adapted from the files
       Quadratic, EigenIdentity, Eigen and Duality of this Apache-2.0 project; the file keeps its
       copyright and license notice.
+  - id: "https://github.com/sthubbar/goldbach-lean/tree/main/entries/renyi1948"
+    relationship: "source of copied files"
+    note: >-
+      53 files under LeanLab were copied from this entry. Source: entry renyi1948 of this
+      repository, by Steve Hubbard with AI agents, licence Apache-2.0; ported third party
+      files keep their own notices. Details are in PORTING.md.
+  - id: "https://github.com/sthubbar/goldbach-lean/tree/main/entries/hardylittlewood1923"
+    relationship: "source of copied files"
+    note: >-
+      37 files under LeanLab were copied from this entry. Source: entry hardylittlewood1923
+      of this repository, by Steve Hubbard with AI agents, licence Apache-2.0; ported third
+      party files keep their own notices. Details are in PORTING.md.
+  - id: "https://github.com/sthubbar/goldbach-lean/tree/main/entries/goldstonsuriajaya2021"
+    relationship: "source of copied files"
+    note: >-
+      31 files under LeanLab were copied from this entry. Source: entry
+      goldstonsuriajaya2021 of this repository, by Steve Hubbard with AI agents, licence
+      Apache-2.0; ported third party files keep their own notices. Details are in
+      PORTING.md.
+  - id: "https://github.com/sthubbar/goldbach-lean/tree/main/entries/alsetrishao2024"
+    relationship: "source of copied files"
+    note: >-
+      18 files under LeanLab were copied from this entry. Source: entry alsetrishao2024 of
+      this repository, by Steve Hubbard with AI agents, licence Apache-2.0; ported third
+      party files keep their own notices. Details are in PORTING.md.
+  - id: "https://github.com/sthubbar/goldbach-lean/tree/main/entries/schnirelmann1933"
+    relationship: "source of copied files"
+    note: >-
+      19 files under LeanLab were copied from this entry. Source: entry schnirelmann1933 of
+      this repository, by Steve Hubbard with AI agents, licence Apache-2.0; ported third
+      party files keep their own notices. Details are in PORTING.md.
+  - id: "https://github.com/sthubbar/goldbach-lean/tree/main/entries/heathbrown1985"
+    relationship: "source of copied files"
+    note: >-
+      10 files under LeanLab were copied from this entry. Source: entry heathbrown1985 of
+      this repository, by Steve Hubbard with AI agents, licence Apache-2.0; ported third
+      party files keep their own notices. Details are in PORTING.md.
+  - id: "https://github.com/sthubbar/goldbach-lean/tree/main/entries/dudek2017"
+    relationship: "source of copied files"
+    note: >-
+      2 files under LeanLab were copied from this entry. Source: entry dudek2017 of this
+      repository, by Steve Hubbard with AI agents, licence Apache-2.0; ported third party
+      files keep their own notices. Details are in PORTING.md.
+  - id: "https://github.com/sthubbar/goldbach-lean/tree/main/entries/languascozaccagnini2012"
+    relationship: "source of copied files"
+    note: >-
+      1 files under LeanLab were copied from this entry. Source: entry
+      languascozaccagnini2012 of this repository, by Steve Hubbard with AI agents, licence
+      Apache-2.0; ported third party files keep their own notices. Details are in
+      PORTING.md.
+  - id: "https://github.com/sthubbar/goldbach-lean/tree/main/entries/mann1942"
+    relationship: "source of copied files"
+    note: >-
+      1 files under LeanLab were copied from this entry. Source: entry mann1942 of this
+      repository, by Steve Hubbard with AI agents, licence Apache-2.0; ported third party
+      files keep their own notices. Details are in PORTING.md.
+  - id: "https://github.com/sthubbar/goldbach-lean/tree/main/entries/brun1919"
+    relationship: "source of copied files"
+    note: >-
+      1 files under LeanLab were copied from this entry. Source: entry brun1919 of this
+      repository, by Steve Hubbard with AI agents, licence Apache-2.0; ported third party
+      files keep their own notices. Details are in PORTING.md.
+  - id: "https://github.com/sthubbar/goldbach-lean/tree/main/entries/bordignonstarichkova2024grh"
+    relationship: "source of copied files"
+    note: >-
+      1 files under LeanLab were copied from this entry. Source: entry
+      bordignonstarichkova2024grh of this repository, by Steve Hubbard with AI agents,
+      licence Apache-2.0; ported third party files keep their own notices. Details are in
+      PORTING.md.
 
 status:
   scope: >-

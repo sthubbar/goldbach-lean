@@ -70,6 +70,13 @@ related_formalizations:
       The registered entry saouter1998 formalizes Y. Saouter, Checking the odd Goldbach
       conjecture up to 10^20, Math. Comp. 67 (1998). That is a different paper from this one,
       with a different theorem: odd Goldbach below 10^20, not even Goldbach on intervals.
+  - id: "https://github.com/sthubbar/goldbach-lean/tree/main/entries/helfgottmajor"
+    relationship: "source of copied files"
+    note: >-
+      Files under LeanLab were copied from this entry. This is LeanLab/Common/Goldbach.lean.
+      Source: entry helfgottmajor of this repository, by Steve Hubbard with AI agents,
+      licence Apache-2.0; ported third party files keep their own notices. Details are in
+      PORTING.md.
 
 status:
   scope: >-

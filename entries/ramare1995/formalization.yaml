@@ -75,6 +75,19 @@ related_formalizations:
   - id: "https://github.com/leanprover-community/mathlib4/tree/v4.35.0-rc3"
     relationship: "library used"
     note: "Primality, including the Lucas test used for the certificates, is Mathlib's."
+  - id: "https://github.com/sthubbar/goldbach-lean/tree/main/entries/tchudakov1938"
+    relationship: "source of copied files"
+    note: >-
+      Files under LeanLab were copied from this entry. Source: entry tchudakov1938 of this
+      repository, by Steve Hubbard with AI agents, licence Apache-2.0; ported third party
+      files keep their own notices. Details are in PORTING.md.
+  - id: "https://github.com/sthubbar/goldbach-lean/tree/main/entries/mann1942"
+    relationship: "source of copied files"
+    note: >-
+      Files under LeanLab were copied from this entry. Source: entry mann1942 of this
+      repository, by Steve Hubbard with AI agents, licence Apache-2.0; ported third party
+      files keep their own notices. Details are in PORTING.md.
+
 status:
   scope: >-
     Theorem 1 and the Corollary conditional on three published results; Theorem 9.1

@@ -67,6 +67,13 @@ related_formalizations:
       definition of G but an unweighted sum, no zero sum, and a weaker error term.
   - id: "https://github.com/AlexKontorovich/PrimeNumberTheoremAnd"
     relationship: "source of the ported StrongPNT files"
+  - id: "https://github.com/sthubbar/goldbach-lean/tree/main/entries/heathbrown1985"
+    relationship: "source of copied files"
+    note: >-
+      Files identical to an already ported copy in this entry or in the Granville 2007 entry
+      were taken from there. Source: entry heathbrown1985 of this repository, by Steve
+      Hubbard with AI agents, licence Apache-2.0; ported third party files keep their own
+      notices. Details are in PORTING.md.
 
 status:
   scope: >-

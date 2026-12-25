@@ -46,6 +46,15 @@ sources:
     license: "unknown"
     author_endorsement: "not-contacted"
 
+related_formalizations:
+  - id: "https://github.com/sthubbar/goldbach-lean/tree/main/entries/granvillevandelunteriele1989"
+    relationship: "source of copied files"
+    note: >-
+      Files under LeanLab were copied from this entry. These are Core.lean, Sieve.lean and
+      Primes.lean, with the namespace renamed. Source: entry granvillevandelunteriele1989 of
+      this repository, by Steve Hubbard with AI agents, licence Apache-2.0; ported third
+      party files keep their own notices. Details are in PORTING.md.
+
 status:
   scope: >-
     Formalized, with no hypothesis: table4_least, for every row n, p of Table 4 with n <= 10^8,

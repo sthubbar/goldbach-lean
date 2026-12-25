@@ -181,6 +181,26 @@ related_formalizations:
       number theorem, with small fixes for Mathlib v4.35.0-rc3 listed in PORTING.md. They are
       reused as infrastructure for the zero sum estimates; none of the compared theorems is a
       statement of that project.
+  - id: "https://github.com/sthubbar/goldbach-lean/tree/main/entries/dudek2014"
+    relationship: "source of copied files"
+    note: >-
+      47 files under LeanLab were copied from this entry. Source: entry dudek2014 of this
+      repository, by Steve Hubbard with AI agents, licence Apache-2.0; ported third party
+      files keep their own notices. Details are in PORTING.md.
+  - id: "https://github.com/sthubbar/goldbach-lean/tree/main/entries/goldstonsuriajaya2021"
+    relationship: "shares ported or lab files"
+    note: >-
+      The 16 ported StrongPNT files are byte for byte the copies in this entry, through the
+      Dudek 2014 entry. Source: entry goldstonsuriajaya2021 of this repository, by Steve
+      Hubbard with AI agents, licence Apache-2.0; ported third party files keep their own
+      notices. Details are in PORTING.md.
+  - id: "https://github.com/sthubbar/goldbach-lean/tree/main/entries/goldbachintervalsrh445"
+    relationship: "shares ported or lab files"
+    note: >-
+      The 16 ported StrongPNT files are byte for byte the copies in this entry, through the
+      Dudek 2014 entry. Source: entry goldbachintervalsrh445 of this repository, by Steve
+      Hubbard with AI agents, licence Apache-2.0; ported third party files keep their own
+      notices. Details are in PORTING.md.
 
 status:
   scope: >-

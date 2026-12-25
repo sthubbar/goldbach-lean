@@ -79,6 +79,24 @@ sources:
     license: "Apache-2.0"
     author_endorsement: "not-contacted"
 
+related_formalizations:
+  - id: "https://beta.prove2.me"
+    relationship: "adapts"
+    note: >-
+      LeanLab/BakerHarmanPintz1997/PortedVanDerCorput.lean is ported from the Prove2Me
+      submission ExponentialSums.vdC_second_derivative, id
+      1038fb61-45dc-46e6-9a1c-862d2aa8430c, Copyright 2026 Jason Hickey, authors Jason
+      Hickey with Claude, licence Apache-2.0. Its part on interval and iterated differencing
+      is by Shuze Chen, from openai/math commit 1581d4c, licence Apache-2.0. The file
+      carries its notice.
+  - id: "https://github.com/sthubbar/goldbach-lean/tree/main/entries/gallagher1975"
+    relationship: "shares ported or lab files"
+    note: >-
+      LeanLab/Common/CircleOrth.lean is also in this entry, with only header comment
+      differences. Source: entry gallagher1975 of this repository, by Steve Hubbard with AI
+      agents, licence Apache-2.0; ported third party files keep their own notices. Details
+      are in PORTING.md.
+
 status:
   scope: >-
     Formalized with one hypothesis, Lemma 3 of the paper, which is Pan and Pan 1988 Theorem 3, as

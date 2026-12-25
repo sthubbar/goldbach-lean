@@ -14,7 +14,10 @@ project:
     meeting Wu's hypotheses, any finite A of integers 0 < a < N coprime to N, and with Wu's
     O(N^{1-kappa1}) made explicit as 4N/(N^{kappa1}-1) for A = {N - p}. Version 2 adds Lemma 3.1
     of R. Li, On Chen's theorem, Goldbach's conjecture and almost prime twins II, which is the same
-    inequality at kappa1 = 1/11.49, kappa2 = 1/6.18 with the same gap, repaired. Lean code written by an
+    inequality at kappa1 = 1/11.49, kappa2 = 1/6.18 with the same gap, repaired. This is an adaptation, not
+    a verbatim formalization. Besides the Y11 range, it changes three sieve sets: Y9 sifts by P(N p1 p2)
+    instead of P(N p1), and Y10 and Y11 sift by P(N p1) instead of P(N), since with the printed sets
+    Y10 and Y11 are identically 0. Lean code written by an
     AI agent; the statement was checked against the paper by AI reviewers and is offered for
     human audit.
   authors:
@@ -143,11 +146,12 @@ fidelity:
 review:
   status: "self-assessed"
   reviewers:
-    - "none"
+    - "AI subagent 1, independent statement auditor, Anthropic"
+    - "AI subagent 2, independent statement auditor, Anthropic"
   notes: >-
     Statement audited against the journal and arXiv versions by two separate AI subagents, both
-    agreeing on every term; Lean kernel and Comparator checks pass. Not reviewed by a human
-    expert or by the author.
+    agreeing on every term; Lean kernel and Comparator checks pass. The reviewers are these two AI
+    subagents only. No human expert has reviewed the mathematics, and the author has not reviewed it.
 
 alignment:
   namespace: "GoldbachLean"

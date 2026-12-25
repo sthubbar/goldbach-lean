@@ -6,10 +6,10 @@ public import Mathlib
 # Vinogradov's three primes theorem and almost all binary Goldbach, after Heath-Brown 1985
 
 D. R. Heath-Brown, *The ternary Goldbach problem*, Rev. Mat. Iberoam. 1 (1985) 45–59,
-DOI 10.4171/RMI/2. Heath-Brown derives, from the Siegel–Walfisz theorem (his 1.1), the mean
-square estimate Theorem 1 for binary Goldbach and three corollaries: almost all even numbers are
-sums of two primes (Corollary 1), Vinogradov's three primes theorem (Corollary 2), and infinitely
-many three-term arithmetic progressions of primes (Corollary 3).
+DOI 10.4171/RMI/2. Heath-Brown derives, from the Siegel–Walfisz theorem (his 1.1), Theorem 1,
+a bound on a sum of absolute errors for binary Goldbach, and three corollaries: almost all even
+numbers are sums of two primes (Corollary 1), Vinogradov's three primes theorem (Corollary 2),
+and infinitely many three-term arithmetic progressions of primes (Corollary 3).
 
 The target theorems, each proved in the solution with no hypothesis, are:
 * `siegelWalfisz`: the Siegel–Walfisz theorem in the form Heath-Brown quotes, for ψ(x; k, l);

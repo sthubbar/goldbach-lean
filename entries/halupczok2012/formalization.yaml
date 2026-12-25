@@ -134,6 +134,18 @@ related_formalizations:
       lab under PNTPort, as listed in PORTING.md. A search on 2026-10-25 of Mathlib v4.35.0-rc3 and of the
       web found no earlier Lean formalization of any result of Halupczok 2012, of Bombieri's
       theorem in short intervals, or of a short interval Goldbach mean square.
+  - id: "https://github.com/sthubbar/goldbach-lean/tree/main/entries/alsetrishao2024"
+    relationship: "source of copied files"
+    note: >-
+      Files under LeanLab were copied from this entry. Source: entry alsetrishao2024 of this
+      repository, by Steve Hubbard with AI agents, licence Apache-2.0; ported third party
+      files keep their own notices. Details are in PORTING.md.
+  - id: "https://github.com/sthubbar/goldbach-lean/tree/main/entries/bhowmikgrimmelt2026"
+    relationship: "source of copied files"
+    note: >-
+      Files under LeanLab were copied from this entry. Source: entry bhowmikgrimmelt2026 of
+      this repository, by Steve Hubbard with AI agents, licence Apache-2.0; ported third
+      party files keep their own notices. Details are in PORTING.md.
 
 status:
   scope: >-

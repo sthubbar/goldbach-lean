@@ -100,6 +100,61 @@ sources:
       bound and does not prove it.
     license: "unknown"
     author_endorsement: "not-contacted"
+  - title: "Multiplicative number theory I. Classical theory"
+    authors:
+      - "H. L. Montgomery"
+      - "R. C. Vaughan"
+    id: "isbn:9780521849036"
+    type: "book"
+    location: "Chapter 12, Section 12.1, display 12.1 on page 397 and Theorem 12.5 on page 400"
+    relationship: "cites"
+    note: >-
+      The source for the input ExplicitA, part of the named hypothesis ZetaZeroFamily. Display
+      12.1 is the explicit formula for psi as a limit of symmetric sums over the zeros with
+      ordinate at most T in absolute value, and Theorem 12.5 gives it with an error term. The
+      assumed form is the difference of that formula at y and at y times the sum of 1 and delta,
+      for almost every y at least 2: the main terms leave delta times y, the constant cancels, and the two
+      logarithms of the trivial zeros form the term called B. The entry assumes this and does not
+      prove it.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "The mean square of the error term in the prime number theorem"
+    authors:
+      - "R. P. Brent"
+      - "D. J. Platt"
+      - "T. S. Trudgian"
+    id: "doi:10.1016/j.jnt.2021.09.016"
+    type: "article"
+    location: "J. Number Theory 238, 2022, pages 740 to 762, Lemma 1"
+    relationship: "cites"
+    note: >-
+      The source for the input BPTN, part of the named hypothesis ZetaZeroFamily. Lemma 1 states
+      that for T at least 2 pi e the number of zeros with ordinate between 0 and T equals T over
+      2 pi times the logarithm of T over 2 pi, minus T over 2 pi, plus 7/8, plus an error of
+      absolute value at most 0.137 log T + 0.443 log log T + 1.588 + 0.2/T. The assumed form
+      doubles the count to cover both signs of the ordinates, applies to any finite set of
+      indices, takes differences for ranges from T to t, and is assumed only for T at least 10^13.
+      These constants are those of the published version; an arXiv version prints other ones.
+      The entry assumes this and does not prove it.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Multiplicative number theory"
+    authors:
+      - "H. Davenport"
+    id: "doi:10.1007/978-1-4757-5927-3"
+    type: "book"
+    location: "Second edition, 1980, Chapter 12, The infinite products"
+    relationship: "cites"
+    note: >-
+      The source of the Hadamard product of xi behind the input HadamardKa at a equal to 3/2,
+      part of the named hypothesis ZetaZeroFamily. Davenport does not state the assumed bound.
+      The entry derives it on paper, not in Lean, as set out in the review notes: the product
+      gives the partial fraction expansion of the logarithmic derivative, whose real part at
+      2 + it under RH is a sum over the zeros of the kernel with a equal to 3/2, up to a factor
+      of 2. Bounds for the zeta and digamma terms then give at most log of the absolute value
+      of t when that value is at least 14.
+    license: "unknown"
+    author_endorsement: "not-contacted"
 
 related_formalizations:
   - title: "Goldbach numbers in intervals of length 4.45 log² x under the Riemann hypothesis"
@@ -115,6 +170,12 @@ related_formalizations:
       RH, without Lean: 9696 by Cully-Hugill and Dudek, arXiv 2206.00433, and 123 by Chirre
       and Hagen, arXiv 2512.23534. A search of the Palomar registry, recent.json of 2026-12-11,
       and of the web found no other Lean formalization of Goldbach numbers in short intervals.
+  - id: "https://github.com/sthubbar/goldbach-lean/tree/main/entries/alsetrishao2024"
+    relationship: "source of copied files"
+    note: >-
+      Selberg sieve files under LeanLab are shared with this entry. They come from
+      PrimeNumberTheoremAnd, written by Arend Mellendijk, licence Apache-2.0. Details are in
+      PORTING.md.
   - id: "https://github.com/AlexKontorovich/PrimeNumberTheoremAnd"
     relationship: "adapts"
     note: >-

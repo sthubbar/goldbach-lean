@@ -140,6 +140,41 @@ related_formalizations:
       by import.
     license: "Apache-2.0"
     author_endorsement: "not-contacted"
+  - id: "https://github.com/sthubbar/goldbach-lean/tree/main/entries/bombierivinogradov1965"
+    relationship: "source of copied files"
+    note: >-
+      62 files under LeanLab were copied from this entry. Source: entry
+      bombierivinogradov1965 of this repository, by Steve Hubbard with AI agents, licence
+      Apache-2.0; ported third party files keep their own notices. Details are in
+      PORTING.md.
+  - id: "https://github.com/sthubbar/goldbach-lean/tree/main/entries/renyi1948"
+    relationship: "source of copied files"
+    note: >-
+      Files under LeanLab were copied from this entry. This is PNTPort/BVMax/CoprimeHarm.
+      Source: entry renyi1948 of this repository, by Steve Hubbard with AI agents, licence
+      Apache-2.0; ported third party files keep their own notices. Details are in
+      PORTING.md.
+  - id: "https://github.com/sthubbar/goldbach-lean/tree/main/entries/granville2007"
+    relationship: "source of copied files"
+    note: >-
+      Files under LeanLab were copied from this entry. These are GoldbachAverage/Statements
+      and Sums. Source: entry granville2007 of this repository, by Steve Hubbard with AI
+      agents, licence Apache-2.0; ported third party files keep their own notices. Details
+      are in PORTING.md.
+  - id: "https://github.com/sthubbar/goldbach-lean/tree/main/entries/schnirelmann1933"
+    relationship: "source of copied files"
+    note: >-
+      Files under LeanLab were copied from this entry. This is ChebyshevExplicit/Psi30.
+      Source: entry schnirelmann1933 of this repository, by Steve Hubbard with AI agents,
+      licence Apache-2.0; ported third party files keep their own notices. Details are in
+      PORTING.md.
+  - id: "https://github.com/sthubbar/goldbach-lean/tree/main/entries/brun1919"
+    relationship: "source of copied files"
+    note: >-
+      Files under LeanLab were copied from this entry. These are four Selberg sieve files
+      under PNTSieve. Source: entry brun1919 of this repository, by Steve Hubbard with AI
+      agents, licence Apache-2.0; ported third party files keep their own notices. Details
+      are in PORTING.md.
 
 status:
   scope: >-

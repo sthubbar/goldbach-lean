@@ -88,6 +88,13 @@ related_formalizations:
     note: >-
       Source of the ported StrongPNT files. No other Lean formalization of this theorem was found
       in a web search and in the Palomar registry recent listing, 2026-12-22.
+  - id: "https://github.com/sthubbar/goldbach-lean/tree/main/entries/heathbrown1985"
+    relationship: "shares ported or lab files"
+    note: >-
+      The ported StrongPNT files are identical to the copies in this entry, with the same
+      changes. Source: entry heathbrown1985 of this repository, by Steve Hubbard with AI
+      agents, licence Apache-2.0; ported third party files keep their own notices. Details
+      are in PORTING.md.
 
 status:
   scope: >-

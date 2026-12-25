@@ -67,6 +67,13 @@ related_formalizations:
       Arend Mellendijk, are ported from this Apache-2.0 project, with their declarations moved
       into LeanLab namespaces and small fixes for Mathlib v4.35.0, listed in PORTING.md; each
       file keeps its copyright line and carries a notice of the port.
+  - id: "https://github.com/sthubbar/goldbach-lean/tree/main/entries/heathbrown1985"
+    relationship: "shares ported or lab files"
+    note: >-
+      LeanLab/Common/Goldbach.lean is identical to the copy in this entry. Source: entry
+      heathbrown1985 of this repository, by Steve Hubbard with AI agents, licence
+      Apache-2.0; ported third party files keep their own notices. Details are in
+      PORTING.md.
 
 status:
   scope: >-

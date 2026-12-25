@@ -79,6 +79,28 @@ related_formalizations:
   - id: "https://github.com/sthubbar/goldbach-lean/tree/main/entries/kumchevliu2007"
     relationship: "earlier withdrawn entry of this repository on the same paper, a different statement"
     note: "That entry concerned the conjecture printed on page 1 of the paper; it shares no compared theorem with this one."
+  - id: "https://github.com/sthubbar/goldbach-lean/tree/main/entries/tolev2009"
+    relationship: "source of copied files"
+    note: >-
+      78 files under LeanLab were copied from this entry. It is one of the two sources of
+      the 85 modules copied from earlier entries. Source: entry tolev2009 of this
+      repository, by Steve Hubbard with AI agents, licence Apache-2.0; ported third party
+      files keep their own notices. Details are in PORTING.md.
+  - id: "https://github.com/sthubbar/goldbach-lean/tree/main/entries/renyi1948"
+    relationship: "source of copied files"
+    note: >-
+      7 files under LeanLab were copied from this entry. These are the three files of
+      AlmostPrimes and the four of PNTSieve. Source: entry renyi1948 of this repository, by
+      Steve Hubbard with AI agents, licence Apache-2.0; ported third party files keep their
+      own notices. Details are in PORTING.md.
+  - id: "https://github.com/sthubbar/goldbach-lean/tree/main/entries/heathbrown1985"
+    relationship: "origin of the Vaughan identity and Siegel-Walfisz machinery"
+    note: >-
+      Origin of the analytic machinery: the Vaughan identity and the Siegel and Walfisz
+      theorem used by the residual estimate come from the lab's Heath-Brown 1985
+      formalization. Source: entry heathbrown1985 of this repository, by Steve Hubbard with
+      AI agents, licence Apache-2.0; ported third party files keep their own notices.
+      Details are in PORTING.md.
 
 status:
   scope: >-

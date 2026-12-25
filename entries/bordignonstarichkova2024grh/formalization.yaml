@@ -70,7 +70,34 @@ sources:
     license: "unknown"
     author_endorsement: "participated"
 
-related_formalizations: []
+related_formalizations:
+  - id: "https://github.com/sthubbar/goldbach-lean/tree/main/entries/dudek2017"
+    relationship: "source of copied files"
+    note: >-
+      Files under LeanLab were copied from this entry. This is ChebyshevExplicit/Psi30.
+      Source: entry dudek2017 of this repository, by Steve Hubbard with AI agents, licence
+      Apache-2.0; ported third party files keep their own notices. Details are in
+      PORTING.md.
+  - id: "https://github.com/sthubbar/goldbach-lean/tree/main/entries/goldstonyang2016"
+    relationship: "source of copied files"
+    note: >-
+      Files under LeanLab were copied from this entry. This is ChenExplicit/Statements.
+      Source: entry goldstonyang2016 of this repository, by Steve Hubbard with AI agents,
+      licence Apache-2.0; ported third party files keep their own notices. Details are in
+      PORTING.md.
+  - id: "https://github.com/sthubbar/goldbach-lean/tree/main/entries/renyi1948"
+    relationship: "source of copied files"
+    note: >-
+      Files under LeanLab were copied from this entry. This is ChenExplicit/Bridge. Source:
+      entry renyi1948 of this repository, by Steve Hubbard with AI agents, licence
+      Apache-2.0; ported third party files keep their own notices. Details are in
+      PORTING.md.
+  - id: "https://github.com/sthubbar/goldbach-lean/tree/main/entries/heathbrown1985"
+    relationship: "source of copied files"
+    note: >-
+      The file DERZ1997/Statements is the copy in this entry. Source: entry heathbrown1985
+      of this repository, by Steve Hubbard with AI agents, licence Apache-2.0; ported third
+      party files keep their own notices. Details are in PORTING.md.
 
 status:
   scope: >-

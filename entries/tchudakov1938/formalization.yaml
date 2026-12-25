@@ -94,6 +94,12 @@ related_formalizations:
     relationship: "registered entry of this repository on the same bound in Estermann's notation"
   - id: "https://github.com/AlexKontorovich/PrimeNumberTheoremAnd"
     relationship: "source of the ported StrongPNT and Perron files"
+  - id: "https://github.com/sthubbar/goldbach-lean/tree/main/entries/helfgottmajor"
+    relationship: "source of copied files"
+    note: >-
+      67 files under LeanLab were copied from this entry. Source: entry helfgottmajor of
+      this repository, by Steve Hubbard with AI agents, licence Apache-2.0; ported third
+      party files keep their own notices. Details are in PORTING.md.
 
 status:
   scope: >-

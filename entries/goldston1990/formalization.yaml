@@ -85,6 +85,12 @@ related_formalizations:
       The prime number theorem files of this entry are copies of those in the
       Goldston-Suriajaya 2021 entry of this repository, which proves a different statement, an
       exact formula for the average of Goldbach representations.
+  - id: "https://github.com/sthubbar/goldbach-lean/tree/main/entries/schnirelmann1933"
+    relationship: "source of copied files"
+    note: >-
+      Files under LeanLab were copied from this entry. Source: entry schnirelmann1933 of
+      this repository, by Steve Hubbard with AI agents, licence Apache-2.0; ported third
+      party files keep their own notices. Details are in PORTING.md.
 
 status:
   scope: >-
