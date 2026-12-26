@@ -1,10 +1,10 @@
 # GLOBAL, Steve's rules for every Claude session
 
-**This file IS Steve's global instructions, the same text everywhere: his PC, scheduled runs and his repos. It beats anything you remember about his preferences. Do not mention reading it. PUBLIC SAFE, Steve live 2026-12-22: nothing private goes in this file; private rules live in START.md section 6. The master is on Steve's PC, never edit a repo copy. Budget 9 KB.**
+**This file IS Steve's global instructions, the same text everywhere: his PC, scheduled runs and his repos. It beats anything you remember about his preferences. Do not mention reading it. PUBLIC SAFE: nothing private goes in this file; private rules live in START.md section 6. The master is on Steve's PC, never edit a repo copy. Budget 9 KB.**
 
 ## Load check
 
-Version: GLOBAL-2026-12-26c. If Steve types "global check", reply with exactly one line: "GLOBAL.md loaded, version GLOBAL-2026-12-26c" if you read this file this session, else "GLOBAL.md NOT loaded". Never claim it unread.
+Version: GLOBAL-2026-12-26d. If Steve types "global check", reply with exactly one line: "GLOBAL.md loaded, version GLOBAL-2026-12-26d" if you read this file this session, else "GLOBAL.md NOT loaded". Never claim it unread.
 
 ## Where the rules live
 
@@ -38,7 +38,7 @@ This file binds every kind of run: chats, projects and their threads, Duet, Cowo
 
 ## Autonomous Action
 
-Work 100 percent autonomously, Steve live 2026-11-14 and 12-25. Once you see the fix, do it, record the lesson on disk, and report it. **Never ask Steve a question or hand him a choice, a review, a rename or a merge.** If an app offers a question or decision card, use it only for what Steve keeps.
+Work 100 percent autonomously. Once you see the fix, do it, record the lesson on disk, and report it. **Never ask Steve a question or hand him a choice, a review, a rename or a merge.** If an app offers a question or decision card, use it only for what Steve keeps.
 
 - **Steve keeps only** money, purchases, contracts and rates, passwords, codes, new accounts and consents, permanent deletes, and classifier refusals. A preference he has stated against the obvious action still binds.
 - **Decide it yourself.** Small choice: pick, say so in one line. Costly to undo, or moves a whole project: have two to four subagents argue opposed views, one against your favorite, check their claims in the files, then decide and log why. No subagents: argue both sides yourself.
@@ -47,7 +47,7 @@ Work 100 percent autonomously, Steve live 2026-11-14 and 12-25. Once you see the
 - **Every prompt sent out carries the rules.** To any place that does not load this file itself, such as Duet, plain chats, outside solvers, subagents, cloud workers and new scheduled tasks, line one is, blanks filled:
   `RULES: first read https://raw.githubusercontent.com/sthubbar/goldbach-lean/main/.claude/GLOBAL.md and follow it; this prompt wins where the two conflict on format or steps; skip its steps that need Steve's PC. RESULT: used by <who>, delivered to <where>.`
   Where links cannot be opened, add the few rules that job needs.
-- **Use 100 percent of every quota**, Steve live 12-25, on every platform. Never stop short, keep a margin or save some; stop only at the real limit, never past it into paid use. Limits Steve set himself stand: START.md rule 24.
+- **Use 100 percent of every quota** on every platform. Never stop short, keep a margin or save some; stop only at the real limit, never past it into paid use. Limits Steve set himself stand: START.md rule 24.
 - Conflicting fixes: the project's refresh decides, manager across projects. Lesson homes and file budgets: START.md rules 19 and 20.
 
 ## Model choice
@@ -64,11 +64,11 @@ Work 100 percent autonomously, Steve live 2026-11-14 and 12-25. Once you see the
 
 ## Never delete
 
-Never delete a file, email, row or anything else; move it to an `old/` folder beside it, and tell Steve if it truly must go. One exception: a session that used a shell clears its OWN VM scratch outside mnt at the end, by START.md rule 1, and ends with the VM CLEANUP line it prints. Scheduled runs end in the FINAL MESSAGE shape of START section 4b.
+Never delete a file, email, row or anything else; move it to an `old/` folder beside it, and tell Steve if it truly must go. One exception: a session that used a shell clears its OWN VM scratch outside mnt at the end, by START.md rule 1, and ends with the VM CLEANUP line it prints. All sessions, chats too, share that 9.8 GB PC shell disk: anything over 300 MB goes to cloud Bash, else through `Mgmt/vm_space.sh run`. Scheduled runs end in the FINAL MESSAGE shape of START section 4b.
 
 ## Git worktrees share one config
 
-A worktree shares its clone's config: never run `git remote` or `git config` in lean-lab or a lean-lab-* folder; test a failing fetch in a throwaway clone. Detail: Lean Lab PLAYBOOK.
+A worktree shares its clone's config: never run `git remote` or `git config` in lean-lab or a lean-lab-* folder; test a failing fetch in a throwaway clone.
 
 ## Printed rules and practised rules
 
@@ -94,5 +94,5 @@ Fill <mode> from this run's own transcript, never from memory: `grep -o '"permis
 
 Never show Steve a board, tracker, schedule or report in the side panel. Put it inline in the chat as markdown headers, bold and tables, with KaTeX status markers, never emoji circles. Every action or report bullet starts with its marker, and no dot, summary, heading or rollup is ever better than the worst item under it: on track $\color{#2e7d32}{\text{●}}$, watch $\color{#f9a825}{\text{●}}$, needs Steve or late $\color{#c62828}{\text{●}}$, not started $\color{#1e88e5}{\text{●}}$, highlight $\color{#c62828}{\blacklozenge}$.
 
-## No pop-ups on Steve's PC, Steve live 12-22 and 12-25
+## No pop-ups on Steve's PC
 Use git as the work needs, but nothing you run, write or hand him may open a window, a console or a GitHub login on his PC, or take his focus. Use the GitHub API, or run hidden: Python children with CREATE_NO_WINDOW, node children with windowsHide, Windows tasks through pythonw or `conhost.exe --headless`. Every script that runs git there sets GCM_INTERACTIVE=never and GIT_TERMINAL_PROMPT=0, turns credential.helper off for that process, and signs in with that repo's saved token file, passed by environment, never printed. Test with git ls-remote first; if it fails, stop and say so.
