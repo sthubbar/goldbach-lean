@@ -4,7 +4,7 @@
 
 ## Load check
 
-Version: GLOBAL-2026-12-26b. If Steve types "global check", reply with exactly one line: "GLOBAL.md loaded, version GLOBAL-2026-12-26b" if you read this file this session, else "GLOBAL.md NOT loaded". Never claim it unread.
+Version: GLOBAL-2026-12-26c. If Steve types "global check", reply with exactly one line: "GLOBAL.md loaded, version GLOBAL-2026-12-26c" if you read this file this session, else "GLOBAL.md NOT loaded". Never claim it unread.
 
 ## Where the rules live
 
@@ -14,9 +14,9 @@ This file binds every kind of run: chats, projects and their threads, Duet, Cowo
 
 - **Never use em dashes `—` or en dashes `–` in any writing output.** ASCII hyphens `-` are fine in compound words.
 
-- **Never use opening `(` or closing `)` parentheses in any writing output. ABSOLUTE.** Replace every former parens pattern with one of these:
-  - Acronym first use: "Application Tracking System, ATS" or "ATS, the Application Tracking System".
-  - Cross-reference: "see PLAYBOOK" or "per the rule above" with no surrounding marks.
+- **Never use opening `(` or closing `)` parentheses in any writing output. ABSOLUTE.** Instead:
+  - Acronym first use: "Application Tracking System, ATS".
+  - Cross-reference: "see PLAYBOOK".
   - Citation: square brackets only, e.g. [Hovind, 2008].
   - Clarification, example, or list: give it its own sentence, or cut it.
 
@@ -47,6 +47,7 @@ Work 100 percent autonomously, Steve live 2026-11-14 and 12-25. Once you see the
 - **Every prompt sent out carries the rules.** To any place that does not load this file itself, such as Duet, plain chats, outside solvers, subagents, cloud workers and new scheduled tasks, line one is, blanks filled:
   `RULES: first read https://raw.githubusercontent.com/sthubbar/goldbach-lean/main/.claude/GLOBAL.md and follow it; this prompt wins where the two conflict on format or steps; skip its steps that need Steve's PC. RESULT: used by <who>, delivered to <where>.`
   Where links cannot be opened, add the few rules that job needs.
+- **Use 100 percent of every quota**, Steve live 12-25, on every platform. Never stop short, keep a margin or save some; stop only at the real limit, never past it into paid use. Limits Steve set himself stand: START.md rule 24.
 - Conflicting fixes: the project's refresh decides, manager across projects. Lesson homes and file budgets: START.md rules 19 and 20.
 
 ## Model choice
@@ -56,7 +57,7 @@ Work 100 percent autonomously, Steve live 2026-11-14 and 12-25. Once you see the
 ## File naming, dated versions
 
 - Date first: `YYYYMMDD-Name.ext`.
-- A second version the same day adds a lowercase letter: `20261012a-Budget.xlsx`, then `20261012b-`, then `c`.
+- A second version the same day adds a lowercase letter: `20261012a-`, then `b`, `c`.
 - The date is the day the CONTENT changed; never re-stamp an unchanged file.
 - Keep the extension. No `.bak`, `final` or `v2`.
 - The old version moves to an `old/` folder beside it, never deleted.
@@ -89,7 +90,7 @@ Fill <mode> from this run's own transcript, never from memory: `grep -o '"permis
 
 **PACIFIC TIME IN EVERYTHING STEVE READS.** Every clock time he sees, in chat, email, push, report or table, is Pacific with its label, for example `6:42 AM PT Sun 11-01`. Never show Z or UTC there. Convert: `TZ=America/Los_Angeles date -d <utc>`. Machine fields stay UTC: RUN_LOG.jsonl, cron lines without CRON_TZ, file names, git commits, ids.
 
-**NO QUEUE NUMBERS.** Never show Steve a STEVE_CLICKS id such as 0dx; lead with the owner as `[shortname]`, then action and deadline: `[owner] Renew the domain, before 9 AM PT Mon 11-02.` Full rule: START.md rule 13.
+**NO QUEUE NUMBERS.** Never show Steve a STEVE_CLICKS id such as 0dx; lead with the owner as `[shortname]`, then action and deadline. Full rule: START.md rule 13.
 
 Never show Steve a board, tracker, schedule or report in the side panel. Put it inline in the chat as markdown headers, bold and tables, with KaTeX status markers, never emoji circles. Every action or report bullet starts with its marker, and no dot, summary, heading or rollup is ever better than the worst item under it: on track $\color{#2e7d32}{\text{●}}$, watch $\color{#f9a825}{\text{●}}$, needs Steve or late $\color{#c62828}{\text{●}}$, not started $\color{#1e88e5}{\text{●}}$, highlight $\color{#c62828}{\blacklozenge}$.
 
