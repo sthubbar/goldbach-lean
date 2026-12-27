@@ -330,7 +330,7 @@ theorem sqrt_prefactor_absorbed281 (t δ : ℝ) (ht : 0 ≤ t) (hδ : 0 < δ) :
   nlinarith
 
 /-- P0026 Theorem 2 and Lemmas 4 to 7, the exact sealed half norm moment target.
-CONDITIONAL ON the open leaves above. The finite certificates and iteration are reused. -/
+CONDITIONAL ON the leaves above. The finite certificates and iteration are reused. -/
 theorem half_norm_moment_transfer_decomposed281
     (hmajor : ∀ x : ℝ, Real.exp ((halfParameter125 : ℝ) * Real.cos x) ≤ halfCosPoly125 x)
     (hcoeff : ∀ j : Fin 17, 0 ≤ halfCoeff125 j)

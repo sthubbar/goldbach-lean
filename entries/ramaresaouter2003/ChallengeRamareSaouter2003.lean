@@ -66,10 +66,12 @@ end LeanLab.RamareSaouter2003.L3Zeta
 namespace LeanLab.RamareSaouter2003.Smooth
 open Real
 
-/-- The Section 7 certificate, in the paper's words: a sequence of primes p_0, ..., p_N with
-p_0 above the top U, p_N at or below the bottom L, decreasing, each step
+/-- The Section 7 certificate, as a condition on consecutive primes: a sequence of primes p_0, ..., p_N with
+p_0 at or above the top U, p_N at or below the bottom L, decreasing, each step
 p_{k+1} > p_k (1 - 1/Δ). Sections 7 and 8 report about 400 million such primes, certified by
-Pocklington, Brillhart-Lehmer-Selfridge and Jaeschke tests. A hypothesis of Theorem 3. -/
+Pocklington, Brillhart-Lehmer-Selfridge and Jaeschke tests. The paper, pp. 25 and 26, asks
+informally that for every integer X with x0 < X <= 10^20 some p_k lies in ]X(1 - 1/Δ), X]; the
+ratio condition here is the form that covers every real x. A hypothesis of Theorem 3. -/
 def ChainCert (L U Δ : ℝ) : Prop :=
   ∃ (N : ℕ) (p : ℕ → ℕ), (∀ k ≤ N, (p k).Prime) ∧ U ≤ (p 0 : ℝ) ∧ (p N : ℝ) ≤ L ∧
     ∀ k < N, (p k : ℝ) * (1 - 1 / Δ) < p (k + 1) ∧ p (k + 1) < p k

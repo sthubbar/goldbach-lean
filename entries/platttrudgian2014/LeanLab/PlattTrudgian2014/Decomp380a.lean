@@ -11,7 +11,7 @@ public import LeanLab.PlattTrudgian2014.TransferIteration125
 /-!
 AI wrote this Lean code. Binary Goldbach is open.
 P0026 pages 175 to 177, the written proof of Lemma 4 specialized to t G.
-The four open leaves contain no norm exponential comparison conclusion.
+The four leaves, all proved here, contain no norm exponential comparison conclusion.
 -/
 
 @[expose] public section

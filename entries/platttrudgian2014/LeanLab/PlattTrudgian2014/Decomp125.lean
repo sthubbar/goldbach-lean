@@ -9,7 +9,7 @@ public import LeanLab.PlattTrudgian2014.Pressure125
 AI wrote this Lean code. Binary Goldbach is open.
 P0026 is Pintz and Ruzsa 2003, cited by Platt and Trudgian 2014.
 This file decomposes Corollary 1 on page 185 through the existing PRHalfInput.
-The analytic norm moment transfer is open. The finite pressure data are certified.
+The analytic norm moment transfer is proved in HalfBridge421. The finite pressure data are certified.
 -/
 
 @[expose] public section

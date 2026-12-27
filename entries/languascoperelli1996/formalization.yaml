@@ -50,7 +50,9 @@ sources:
     location: "Monatsh. Math. 116, 1993, pages 275 to 282"
     relationship: "other"
     note: >-
-      The method that Theorem 2 adapts. Not read directly; known through the paper.
+      The method that Theorem 2 adapts. The Lean files cite its displays on pages 277 to 281 and its
+      corrigendum, Monatsh. Math. 119, 1995, pages 215 to 216. The packaging agent did not check
+      those citations against the article.
     license: "unknown"
     author_endorsement: "not-contacted"
   - title: "PrimeNumberTheoremAnd"

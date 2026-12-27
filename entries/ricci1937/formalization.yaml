@@ -37,10 +37,22 @@ sources:
     relationship: "formalizes"
     note: >-
       The statement was read on the page image of the Numdam copy, page 75. The proof follows Brun's
-      sieve in the form of Ricci's pages 88 to 90 for the first four pairs. For the pair (2, 366)
-      the rule for b printed on page 89 gives 549 with the parameters printed on page 90, not 366,
-      and with the index that page 88 requires, a = 2 is not reached at those parameters; the lab's
-      proof uses its own parameters for this pair.
+      sieve in the form of Ricci's pages 88 and 89 for the first four pairs, with sieve steps taken
+      from his second memoir, listed below. For the pair (2, 366) the rule for b printed on page 89
+      gives 549 with the parameters printed on page 90, not 366, and with the index that page 88
+      requires, a = 2 is not reached at those parameters; the lab's proof uses its own parameters
+      for this pair.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Su la congettura di Goldbach e la costante di Schnirelmann (seconda memoria)"
+    authors:
+      - "Giovanni Ricci"
+    id: "https://www.numdam.org/item/ASNSP_1937_2_6_2_91_0/"
+    type: "article"
+    location: "Annali della Scuola Normale Superiore di Pisa, serie 2, 6, 1937, from page 91"
+    relationship: "other"
+    note: >-
+      Sieve steps in DecompJ365 follow its pages; no theorem of it is claimed.
     license: "unknown"
     author_endorsement: "not-contacted"
   - title: "PrimeNumberTheoremAnd"
@@ -62,9 +74,9 @@ related_formalizations:
   - id: "PALOMAR-2026-12-18-000104"
     relationship: "earlier entry of this repository on two summands with at most three prime factors"
     note: >-
-      The entry togashiuchiyama1964 has at most three prime factors in each summand, a stronger
-      range, but rests on a cited lemma. This entry has no cited hypothesis and also counts the
-      pairs n, n + 2m.
+      The entry togashiuchiyama1964 has at most three prime factors in each summand, fewer than the
+      first four pairs here allow but not comparable with (2, 366), and rests on a cited lemma. This
+      entry has no cited hypothesis and also counts the pairs n, n + 2m.
   - id: "https://github.com/AlexKontorovich/PrimeNumberTheoremAnd"
     relationship: "source of the ported Selberg sieve files"
     note: >-
@@ -75,8 +87,8 @@ status:
   scope: >-
     Formalized, with no cited hypothesis: Theorem (D) for the five printed pairs, both the count
     W(N) and the count Z(x), ricciD. Theorems (A), (B) and (C) of the paper are not part of this
-    entry. Later results of Renyi and Chen are stronger for the fifth pair; none is used. Binary
-    Goldbach and the twin prime conjecture remain open.
+    entry. Chen's theorem of 1973, a prime plus a number with at most two prime factors, is stronger
+    for the fifth pair; it is not used. Binary Goldbach and the twin prime conjecture remain open.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []

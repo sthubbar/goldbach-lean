@@ -39,6 +39,9 @@ definitions that public statements use, and the changes listed below.
 
 * `LanguascoPerelli1996/Helpers597a_k7q2` imports `PerelliPintz1992/InducedZeros` directly.
 * `PerelliPintz1992/InducedZeros`: three theorems that nothing here uses are removed.
+* Comments only: docstrings in `Decomp597a` and `Helpers597a_k7q2` that called proved results cited or
+  conditional were reworded. Other docstrings keep the lab marks LEAF, SPLIT, CITED and CONDITIONAL
+  ON; no declaration in this copy has a placeholder proof.
 
 Files are kept whole with their imports, so some hold more than the compared theorem needs.
 

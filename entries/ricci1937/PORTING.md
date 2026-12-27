@@ -37,8 +37,9 @@ definitions that public statements use, and the changes listed below.
 
 ## Changes to new files
 
-`Ricci1937/TheoremsCD`: the statements of Theorem (C), which the lab keeps unproved, are removed. No
-kept proof used them.
+`Ricci1937/TheoremsCD`: the two unproved theorems `ricciC1` and `ricciC2`, Theorem (C), are removed.
+Their statements remain as the definitions `TheoremC1` and `TheoremC2`; nothing here proves or uses
+them.
 
 ## Who wrote the code
 

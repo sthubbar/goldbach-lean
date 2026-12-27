@@ -2942,9 +2942,9 @@ private theorem common_window_formula_k7q2 (hGRH : GRH) :
     nlinarith only [mul_le_mul_of_nonneg_left hstep hD.le, hprod,
       mul_nonneg hP.le (add_nonneg hterm (sq_nonneg (1 + x))), hterm]
 
-/-- Page 485 equation 25. On a dyadic interval the squared good-character
-windows are bounded by the zero variance and the truncation error.
-CONDITIONAL ON the density estimate in equation 21. -/
+/-- Under GRH, the prefix sum up to r of Lambda times chi, less the main term for the principal
+character, is at most a constant times sqrt M times the square of 1 + log M, for q and r up to M
+and M large. -/
 
 private theorem prefix_point_bound_k7q2 (hGRH : GRH) :
     ∃ Cp Mp : ℝ, 0 < Cp ∧ ∀ (q : ℕ) [NeZero q] (χ : DirichletCharacter ℂ q)

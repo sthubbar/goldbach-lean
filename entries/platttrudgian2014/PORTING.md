@@ -7,8 +7,7 @@ d637225fda54118da623a05e837c37664d557926. Imports are reduced to the files kept.
 
 ## Files shared with earlier entries
 
-These files equal, up to import lines, the copies in the entry named, whose PORTING.md lists their changes
-against the lab and their authors:
+None. All 28 files are new in this repository.
 
 
 ## Files new in this repository
@@ -52,6 +51,9 @@ The bounds that the lab cites without proof in `PlattTrudgian2014/Lambda` and on
 
 ## Who wrote the code
 
-AI agents wrote all lab Lean code. By the lab's commit history: Claude, Anthropic, wrote the
-definitions, the `Lambda` files and `LambdaPrintedFalse`; Codex, OpenAI, task 421, wrote the files whose
-names end in 421. No file is ported from another project.
+AI agents wrote all lab Lean code. By the lab's commit history and file
+headers, Claude, Anthropic, wrote the definitions in `Lambda` and `LambdaPrintedFalse`, and Codex,
+OpenAI, wrote `Decomp281a`, task 281. The lab's AI agents wrote the other files; the task numbers in
+the names, 125, 380 and 421, are the lab's, and `PRSavings`, `LambdaBlocks`, `LambdaBounds`,
+`LambdaDirections`, `LambdaMoment`, `LambdaThreshold` and `LambdaWeak` are from its task 66. The
+history does not name the agent for those tasks. No file is ported from another project.

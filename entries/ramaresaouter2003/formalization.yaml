@@ -176,7 +176,9 @@ fidelity:
     published result used in its later quoted form, weaker by the term 0.2/T. ChainCert is the
     statement that a decreasing chain of primes with ratio above 1 - 1/28314000 leads from 10^20 to
     10726905041, the output of the paper's Sections 7 and 8, about 400 million primes; it is
-    assumed, not recomputed.
+    assumed, not recomputed. The paper describes the chain informally, by the condition that every
+    integer X in the range has a chain prime in ]X (1 - 1/28314000), X]; the ratio condition on
+    consecutive primes used here is the form needed for every real x.
 
 review:
   status: "self-assessed"

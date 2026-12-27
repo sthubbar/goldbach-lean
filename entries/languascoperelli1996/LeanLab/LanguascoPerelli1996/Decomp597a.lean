@@ -7,7 +7,7 @@ public import LeanLab.LanguascoPerelli1996.SPLIT_Decomp597a_828
 P0071 pages 353 and 354, Theorem 2, and page 359, corrected log fourth power.
 KPP1993 pages 279 through 281, displays 12 through 18.
 KPP1995 corrigendum pages 215 and 216, corrected display 18.
-All analytic admissions are named cited leaves.
+Every lemma marked LEAF is proved; nothing is admitted.
 AI wrote the Lean code. Goldbach is open.
 -/
 
@@ -32,7 +32,7 @@ theorem display13 (X Q H : ℝ) :
   Arithmetic597.display13 _ _ _ _ _ _ (fun m _ => coefficient_split X Q m)
 
 /-- LEAF KPP1993 page 280 display 14, Ramanujan tail reduction to the two divisor envelopes.
-The absolute convergence and squarefree Ramanujan identity remain cited. -/
+The absolute convergence and squarefree Ramanujan identity are proved in the imported files. -/
 theorem ramanujan_divisor_envelope :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ P : ℝ, Real.exp 1 ≤ P → ∀ m : ℕ, 0 < m →
       ‖tail P m‖ ≤ C * (largeDivisor P m + smallDivisor P m) := by
@@ -227,7 +227,7 @@ theorem small_divisor_moment :
       gcongr
     _ = _ := by ring
 
-/-- KPP1993 pages 279 and 280 Lemma 2, conditional only on its three named arithmetic leaves. -/
+/-- KPP1993 pages 279 and 280 Lemma 2, from three arithmetic lemmas proved above. -/
 theorem lemma2 :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ X H P : ℝ, 4 ≤ X → 2 ≤ H → H ≤ X →
       Real.exp 1 ≤ P → P ^ 2 ≤ H →
@@ -626,7 +626,8 @@ theorem minor_remainder_envelope {Q : ℝ → ℝ} (h5 : Bound5 Q) {δ : ℝ} (h
     _ ≤ _ := div_le_div_of_nonneg_left (by positivity)
       (mul_pos hPpos hQpos) (by nlinarith)
 
-/-- P0071 pages 353 and 354 displays 7 through 10, conditional on the named arithmetic and display 18 leaves. -/
+/-- P0071 pages 353 and 354 displays 7 through 10, from the arithmetic lemmas and display 18 proved above,
+under GRH and bound 5. -/
 theorem energy_bound (hGRH : GRH) {ε0 : ℝ} (hε0 : 0 < ε0) (Q : ℝ → ℝ)
     (hQ : ∃ X1 : ℝ, ∀ X : ℝ, X1 ≤ X → X ^ ε0 ≤ Q X ∧ Q X ≤ X ^ (1 / 2 : ℝ) / 2)
     (h5 : Bound5 Q) {δ : ℝ} (hδ : 0 < δ) :
@@ -695,9 +696,9 @@ theorem energy_bound (hGRH : GRH) {ε0 : ℝ} (hε0 : 0 < ε0) (Q : ℝ → ℝ)
         2 * (5 * D * X ^ (2 + δ) * Real.log X ^ 23) := by gcongr
     _ = _ := by dsimp [K]; ring
 
-/-- P0071 Theorem 2, with the original sealed statement, assembled from named cited leaves.
-This is CONDITIONAL ON the arithmetic leaves, corrected GRH major arcs, corrected display 18,
-and the standard prime power removal argument. It is not an unconditional proof of Theorem 2. -/
+/-- P0071 Theorem 2, page 350, with the original statement. Its only assumptions are the Generalized
+Riemann Hypothesis and the mean square bound 5, both inside Theorem2. Every lemma used, including
+those marked LEAF, is proved in this library. -/
 theorem theorem2_decomposed : Theorem2 := by
   intro hGRH ε0 hε0 Q hQ h5 ε hε
   let δ := ε / 2

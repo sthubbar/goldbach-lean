@@ -25,7 +25,8 @@ Readings.
 * `almostGT_mono`: `AlmostGT a y x → a ≤ a' → y' ≤ y → AlmostGT a' y' x`, PROVED.
 * `wCount_mono`: `W_{a,b}(N) ≤ W_{a',b'}(N)` for `a ≤ a'`, `b ≤ b'`, PROVED.
 * `theoremD_W_mono`: the `W` half of Theorem (D) passes from `(a, b)` to `(a', b')`, PROVED.
-* `TheoremC1`, `TheoremC2`, `TheoremD` and the five pairs `ricciD`: STATED, cited.
+* `TheoremC1`, `TheoremC2`: definitions only, not proved here. `TheoremD`: definition; the five pairs
+`ricciD` are proved in `DecompJ365`.
 -/
 
 @[expose] public section

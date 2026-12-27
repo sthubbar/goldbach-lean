@@ -39,8 +39,8 @@ def Theorem2At1e20 : Prop :=
   ∀ x : ℝ, (10 : ℝ) ^ 20 ≤ x →
     ∃ p : ℕ, p.Prime ∧ x * (1 - 1 / 81353847) < p ∧ (p : ℝ) ≤ x
 
-/-- The Section 7 certificate, in the paper's words: a sequence of primes p_0, ..., p_N with
-p_0 above the top U, p_N at or below the bottom L, decreasing, each step
+/-- The Section 7 certificate, as a condition on consecutive primes: a sequence of primes p_0, ..., p_N with
+p_0 at or above the top U, p_N at or below the bottom L, decreasing, each step
 p_{k+1} > p_k (1 - 1/Δ). Sections 7 and 8 report about 400 million such primes, certified by
 Pocklington, Brillhart-Lehmer-Selfridge and Jaeschke tests. Cited computation. -/
 def ChainCert (L U Δ : ℝ) : Prop :=

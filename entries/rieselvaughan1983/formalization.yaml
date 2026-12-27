@@ -38,11 +38,13 @@ sources:
     relationship: "formalizes"
     note: >-
       The Theorem and Lemma 5 with its table were compared with the page images. The proof follows
-      Sections 6 to 9. Lemma 5 is assumed, in the special cases used and in a weaker form: with at
-      most in place of less than and, for a = 1, without the term -100 x^(1/2). Lemmas 13 and 14 are
-      proved with weaker constants, from the standard large sieve at Farey fractions in place of the
-      weighted one, and Section 9 is redone with them. Lemma 6 is proved from the later bounds of
-      Dusart and the bounds of Rosser and Schoenfeld in place of a table of primes.
+      Sections 6 to 9. Lemma 5 is assumed, in the special cases used: for a = 1 in a weaker form,
+      with at most in place of less than and without the term -100 x^(1/2); for a = -1 with the
+      printed strict bound. Lemmas 13 and 14 are proved with weaker constants, from the standard
+      large sieve at Farey fractions in place of the weighted one, and Section 9 is redone with
+      them. Lemma 6 is proved from Corollary 2 to Theorem 7 of Rosser and Schoenfeld 1975, as in the
+      paper, and from the later bound of Dusart in place of their Theorem 2 and their table of
+      bounds for psi(x).
     license: "unknown"
     author_endorsement: "not-contacted"
   - title: "Approximate formulas for some functions of prime numbers"
@@ -139,8 +141,9 @@ fidelity:
     (396, 8.44) are in the table on page 54. T(u) is the double sum of display (2.27); Table230Big
     bounds it at u = 99989 by 80096031, the value printed on page 48; near its end the paper prints
     80096030.30... RS33 is stated for natural n at least 67. RS1975Cor2Thm7 is stated with at least,
-    weaker than the source. The paper covers part of its range by known tables of primes; here
-    Dusart's bound is used instead.
+    weaker than the source. For large x the paper proves Lemma 6 from Theorem 2 and the table on
+    page 267 of Rosser and Schoenfeld 1975, with Theorem 6 of their 1962 paper; here Dusart's bound
+    is used instead.
 
 review:
   status: "self-assessed"

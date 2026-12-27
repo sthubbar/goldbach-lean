@@ -6,11 +6,8 @@ public import Mathlib
 Platt, Trudgian 2014, P0024, arXiv 1404.5669v2: the definition of λ by display (5) and the two
 λ bounds, unit U-0328, run 20261017T1402Z-26900.
 Display (4): G_L(x) = Σ_{j=0}^{L-1} e(2^j x), L = ⌊log N / log 2⌋.
-Display (5), as extracted: "For c > 0 we seek to find the smallest positive value of λ such
-that Δ = max(x ∈ [0, 1] : |G_L(x)| > λL) < N^{-c/log 2}." The operator reads "max" in the text
-we could extract. Read literally it can never hold for λ < 1, `printed_max_fails` below,
-because x = 1 lies in the set. We state the measure reading, as in Pintz-Ruzsa, and for all
-large N; both readings are a QUESTION in STATEMENTS.md, not a FINDING.
+Display (5), page 3: Δ = meas(x ∈ [0, 1] : |G_L(x)| > λL) < N^{-c/log 2}. An early text extraction
+misread meas as max; printed_max_fails below records that reading and is not about the paper.
 The paper states: "λ ≤ 0.8594000 unconditionally and λ ≤ 0.7163436 on GRH". On GRH only the
 exponent changes, c = 1/2 instead of 109/154; the λ computation itself uses no GRH, so both
 bounds are stated unconditionally with their c.
@@ -45,8 +42,7 @@ def LambdaOKPrinted (c lam : ℝ) : Prop :=
   ∃ N0 : ℕ, ∀ N : ℕ, N0 ≤ N → (volume (bigSet N lam)).toReal < (N : ℝ) ^ (-(c / Real.log 2))
 
 /-- Display (5), REPAIRED reading `meas < N^{-c}`, Heath-Brown and Puchta's `E(λ) > c` form,
-for all large N. The cited bounds below use this reading; the page check of which form
-Heath-Brown and Puchta and Platt and Trudgian intend is open, QUESTION in STATEMENTS.md. -/
+for all large N. pt_lambda_GRH_proved421 uses this form. -/
 def LambdaOK (c lam : ℝ) : Prop :=
   ∃ N0 : ℕ, ∀ N : ℕ, N0 ≤ N → (volume (bigSet N lam)).toReal < (N : ℝ) ^ (-c)
 
@@ -92,7 +88,7 @@ theorem one_le_Lof {N : ℕ} (hN : 2 ≤ N) : 1 ≤ Lof N := by
   rw [le_div_iff₀ hl, one_mul]
   exact Real.log_le_log (by norm_num) (by exact_mod_cast hN)
 
-/-- The printed operator "max", read as a supremum, makes (5) fail for every λ < 1, c ≥ 0
+/-- The misread operator "max", read as a supremum, makes (5) fail for every λ < 1, c ≥ 0
 and N ≥ 2, since x = 1 has |G_L(1)| = L > λL. Support for the QUESTION, not a FINDING. -/
 theorem printed_max_fails {N : ℕ} (hN : 2 ≤ N) {lam c : ℝ} (hlam : lam < 1) (hc : 0 ≤ c) :
     ¬ (sSup (bigSet N lam) < (N : ℝ) ^ (-(c / Real.log 2))) := by

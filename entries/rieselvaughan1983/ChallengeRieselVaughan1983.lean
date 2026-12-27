@@ -21,8 +21,9 @@ beyond Lean's standard three:
 * `Table230Big`: one value from the paper's own computation, display (2.30), `T(99989) ≤ 80096031`;
 * `RS33`: Rosser and Schoenfeld, Illinois J. Math. 6, 1962, display (3.3);
 * `RS1975Cor2Thm7`: Rosser and Schoenfeld, Math. Comp. 29, 1975, Corollary 2 to Theorem 7;
-* `DusartThm52k2`: Dusart, arXiv 1002.0442, 2010, Theorem 5.2 with `k = 2`, which replaces the
-  computation of `π(x)` behind part (ii) of the paper's Lemma 6.
+* `DusartThm52k2`: Dusart, arXiv 1002.0442, 2010, Theorem 5.2 with `k = 2`, which replaces, in both
+  parts of the paper's Lemma 6, the bounds (4.3) to (4.5) for `θ` and `ψ` that the paper takes from
+  Rosser and Schoenfeld.
 
 The rest of the proof, Sections 6 to 9 of the paper with Lemmas 13 and 14 in weaker forms, and the other values in displays (2.30) and
 (2.31) are proved. Stronger results are known: Ramaré 1995 has six primes, Tao five for odd numbers, Helfgott

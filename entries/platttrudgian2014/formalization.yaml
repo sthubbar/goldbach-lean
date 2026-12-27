@@ -37,7 +37,7 @@ sources:
     relationship: "adapts"
     note: >-
       Read in arXiv version 2. The paper obtains the value by a computation with the method of Pintz
-      and Ruzsa at h = 2138 and polynomials of degree 40. The proof here follows the same method
+      and Ruzsa at h = 2^138 with polynomials of degree 40. The proof here follows the same method
       with its own finite certificate, checked by the kernel. The exponent in display (5) is
       corrected, see fidelity.
     license: "unknown"
@@ -107,12 +107,15 @@ automation:
       models: ["Codex, OpenAI"]
       framework: "Codex"
       tool_setup: >-
-        Lab task 421, November 2026: the moment inequalities, the finite certificate and the bound
-        itself. The lab record does not name the exact model.
+        Lab task 281, November 2026, by the lab's commit record: the decomposition of the half norm
+        moment transfer in Decomp281a. The lab record does not name the exact model.
   spend_usd: "subscription-based"
   notes: >-
-    Steve Hubbard directed the project and decided what to publish; AI agents wrote all lab Lean
-    code and the statements. No human expert has reviewed the mathematics.
+    The commit record names the task but not the agent for the rest: lab tasks 66, 125, 380 and 421,
+    October to December 2026, with the first bounds in task 66, the finite certificate in task 125,
+    the moment inequalities and transfer recurrence in tasks 380 and 421, and the bound itself in
+    task 421. Steve Hubbard directed the project and decided what to publish; AI agents wrote all
+    lab Lean code and the statements. No human expert has reviewed the mathematics.
 
 fidelity:
   divergences: >-

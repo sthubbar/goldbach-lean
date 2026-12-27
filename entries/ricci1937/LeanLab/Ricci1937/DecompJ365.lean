@@ -8621,7 +8621,7 @@ theorem decompJ365_Z_2_366 : TheoremDZ 2 366 := by
 theorem decompJ365_W_2_366 : TheoremDW 2 366 := by
   exact decomp677_W_2_366
 
-/-- The final assembly matching exactly the cited `ricciD`. -/
+/-- The final assembly matching exactly the statement `ricciD`. -/
 theorem ricciD_decompJ365 : TheoremD 6 6 ∧ TheoremD 5 7 ∧ TheoremD 4 9 ∧ TheoremD 3 15 ∧ TheoremD 2 366 := by
   exact ⟨⟨decompJ365_Z_6_6, decompJ365_W_6_6⟩,
          ⟨decompJ365_Z_5_7, decompJ365_W_5_7⟩,
@@ -8631,7 +8631,7 @@ theorem ricciD_decompJ365 : TheoremD 6 6 ∧ TheoremD 5 7 ∧ TheoremD 4 9 ∧ T
 
 end
 
-/-- Ricci's five pairs, cited: `(6, 6)` after Estermann, `(5, 7)`, `(4, 9)`, `(3, 15)`, `(2, 366)`. -/
+/-- Ricci's five pairs, proved: `(6, 6)` after Estermann, `(5, 7)`, `(4, 9)`, `(3, 15)`, `(2, 366)`. -/
 theorem ricciD : TheoremD 6 6 ∧ TheoremD 5 7 ∧ TheoremD 4 9 ∧ TheoremD 3 15 ∧ TheoremD 2 366 := by
   exact ricciD_decompJ365
 

@@ -74,5 +74,4 @@ statements, `Theorem3Smooth`, `Theorem2Row1`, `Theorem4Parts`, `Theorem4Assembly
 
 Files under `PNTPort/StrongPNT` come from PrimeNumberTheoremAnd commit
 c39a751132c88b6e8080b74c74023fd95b3d8be0, Apache-2.0, by the project's contributors. The changes are
-those listed in the PORTING.md of the entries that share these files; `StrongPNT/Bridge` is
-lab-written.
+those listed in the PORTING.md of the entries that share these files.
