@@ -1,0 +1,30 @@
+{
+  "challenge_module": "ChallengeRamareSaouter2003",
+  "solution_module": "SolutionRamareSaouter2003",
+  "theorem_names": [
+    "LeanLab.RamareSaouter2003.Entry.theorem4",
+    "LeanLab.RamareSaouter2003.Entry.theorem2_row1",
+    "LeanLab.RamareSaouter2003.Entry.theorem3"
+  ],
+  "definition_names": [
+    "LeanLab.RamareSaouter2003.Thm4Parts.MVBrunTitchmarsh",
+    "LeanLab.RamareSaouter2003.Thm4Parts.SchoenfeldPT",
+    "LeanLab.RamareSaouter2003.L3Zeta.RHUpTo",
+    "LeanLab.RamareSaouter2003.Smooth.ChainCert",
+    "LeanLab.RamareSaouter2003.Smooth.fm",
+    "LeanLab.RamareSaouter2003.Smooth.v",
+    "LeanLab.RamareSaouter2003.Smooth.sm",
+    "LeanLab.RamareSaouter2003.Smooth.w",
+    "LeanLab.RamareSaouter2003.Smooth.muStar",
+    "LeanLab.RamareSaouter2003.Smooth.alpha3inv",
+    "LeanLab.RamareSaouter2003.Smooth.uRS",
+    "LeanLab.RamareSaouter2003.Smooth.Theorem4Fm",
+    "LeanLab.RamareSaouter2003.Entry.zeroCount",
+    "LeanLab.RamareSaouter2003.Entry.RosserCount"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
