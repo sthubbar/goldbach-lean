@@ -279,6 +279,9 @@ review:
     compared theorem reaches is restated under its own name with the same open lines and local
     instances. Lean kernel and Comparator checks pass, and the axioms of the compared theorem are
     propext, Classical.choice and Quot.sound. Not reviewed by a human expert or by the authors.
+    On 2026-12-26 a separate AI reader, not a human, that did not package the entry compared the
+    compared statements with the source again and found no difference beyond those listed under
+    fidelity.
 
 alignment:
   namespace: "LeanLab"

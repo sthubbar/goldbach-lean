@@ -185,6 +185,9 @@ review:
     paper, and found the Lean statements match them, with the one sided weight as described
     under fidelity. The axioms of the compared theorem are propext, Classical.choice and
     Quot.sound. No human expert and not the author has reviewed the entry.
+    On 2026-12-26 a separate AI reader, not a human, that did not package the entry compared the
+    compared statements with the source again and found no difference beyond those listed under
+    fidelity.
 
 alignment:
   namespace: "LeanLab"

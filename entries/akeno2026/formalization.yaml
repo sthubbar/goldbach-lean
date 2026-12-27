@@ -132,6 +132,9 @@ fidelity:
     compared theorem uses no axiom beyond propext, Classical.choice and Quot.sound. The lab's
     root, akeno_thm2_1_assembled, proves the weaker older form with D^2/q; the compared
     theorem is the same proof term before that weakening, with the printed D/q.
+    The statement follows version 1 of the preprint. Version 2, December 2026, asks that w be
+    supported in [eta, 1] for a fixed eta in (0, 1), so the Lean statement, with support in [0,
+    1], is stronger than the version 2 theorem.
 
 review:
   status: "self-assessed"
@@ -143,6 +146,9 @@ review:
     page 4 of arXiv 2606.29559v1 and found the Lean statement matches them, with the
     readings listed under fidelity. A closure walk found no unproved declaration reachable
     from the compared theorem. No human expert and not the author has reviewed the entry.
+    On 2026-12-26 a separate AI reader, not a human, that did not package the entry compared the
+    compared statements with the source again and found no fault; the harmless differences it
+    named are now listed under fidelity.
 
 alignment:
   namespace: "LeanLab"

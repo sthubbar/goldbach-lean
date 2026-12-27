@@ -193,6 +193,9 @@ fidelity:
     in the extended nonnegative reals, so a divergent sum is infinite and cannot become 0.
     Lean names keep the upstream namespace GoldbachRH and the lab's LeanLab namespaces. The 5
     new Lean files were written by AI. Binary Goldbach is open.
+    SchoenfeldPsi is taken for u >= 73.2, where Schoenfeld's display 6.2 prints 73.2 < x; the
+    endpoint follows because psi is constant on [73, 74). The zero sum of WeilEn is a real tsum,
+    which would read 0 if it diverged; it converges.
 
 review:
   status: "self-assessed"
@@ -207,6 +210,9 @@ review:
     numerically with the first 20000 zeros and that L2, L4 and SincLogMoments are the paper's
     own claims. No human expert, and none of Vynohradov, Bhojanapalli and He Li, has reviewed
     the entry.
+    On 2026-12-26 a separate AI reader, not a human, that did not package the entry compared the
+    compared statements with the source again and found no fault; the harmless differences it
+    named are now listed under fidelity.
 
 alignment:
   namespace: "LeanLab"

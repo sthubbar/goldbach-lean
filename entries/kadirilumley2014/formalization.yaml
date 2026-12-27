@@ -303,6 +303,10 @@ fidelity:
     Table 2 row at X = x0 divided by e^u times 1 + delta. So no display 2.64 input can omit the
     zero contribution, and none needs a separate summability hypothesis. Ternary Goldbach is known
     unconditionally by Helfgott's work; binary Goldbach is open. The Lean code was written by AI.
+    The Dusart hypothesis is taken for t >= 122568683, where Dusart prints x > 122568683; an
+    uncertified float computation finds the bound true at the endpoint. RosserTheorem19 counts
+    zeros with ordinate at most T, where display 2.32 counts ordinates below T; the closed count
+    follows from the open one by a limit.
 
 review:
   status: "self-assessed"
@@ -316,6 +320,9 @@ review:
     theorem are propext, Classical.choice and Quot.sound. The packaging agent did not check the
     transcription of Table 2, display 2.64 or Dusart's table against the papers; the lab's own
     checks are recorded in its notes. Not reviewed by a human expert or by the authors.
+    On 2026-12-26 a separate AI reader, not a human, that did not package the entry compared the
+    compared statements with the source again and found no fault; the harmless differences it
+    named are now listed under fidelity.
 
 alignment:
   namespace: "LeanLab"

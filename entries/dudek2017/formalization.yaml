@@ -121,6 +121,8 @@ fidelity:
     12 and every integer x >= 10^9 the primes p <= x with p = a mod 12 number more than
     0.21 x / log x, and BMORCor16 states Corollary 1.6 of Bennett, Martin, O'Bryant and
     Rechnitzer 2018 at integer x; both are hypotheses of those theorems, never axioms.
+    BMORCor16 takes the residue a as a natural number, where the paper allows any integer
+    coprime to q; every residue class is still covered.
 
 review:
   status: "self-assessed"
@@ -153,6 +155,9 @@ review:
     with 2 and 3 excluded, checked that AP12LowerFrom 0.13 (10^9) is true and not vacuous
     against Corollary 1.6 of Bennett, Martin, O'Bryant and Rechnitzer at q = 12, and found the
     statements faithful. No human expert and no author of the sources has reviewed the entry.
+    On 2026-12-26 a separate AI reader, not a human, that did not package the entry compared the
+    compared statements with the source again and found no fault; the harmless differences it
+    named are now listed under fidelity.
 
 alignment:
   namespace: "LeanLab"
