@@ -1,0 +1,20 @@
+{
+  "challenge_module": "ChallengePlattTrudgian2014",
+  "solution_module": "SolutionPlattTrudgian2014",
+  "theorem_names": [
+    "LeanLab.PlattTrudgian2014.pt_lambda_GRH_proved421",
+    "LeanLab.PlattTrudgian2014.not_lambdaOKPrinted"
+  ],
+  "definition_names": [
+    "LeanLab.PlattTrudgian2014.Lof",
+    "LeanLab.PlattTrudgian2014.G",
+    "LeanLab.PlattTrudgian2014.bigSet",
+    "LeanLab.PlattTrudgian2014.LambdaOKPrinted",
+    "LeanLab.PlattTrudgian2014.LambdaOK"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

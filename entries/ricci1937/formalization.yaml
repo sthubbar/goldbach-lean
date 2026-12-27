@@ -1,0 +1,155 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Ricci's theorem on pairs of almost primes in the Goldbach and twin prime problems"
+  description: >-
+    A Lean 4 proof, with no cited hypothesis, of Theorem (D) of G. Ricci, Su la congettura di
+    Goldbach e la costante di Schnirelmann, prima memoria, Ann. Scuola Norm. Sup. Pisa 6, 1937, page
+    75. For each of the pairs (a, b) = (6, 6), (5, 7), (4, 9), (3, 15), (2, 366): the number W(N) of
+    partitions N = A + B of an even N, with A a product of at most a primes each above N^(1/(a+1))
+    and B a product of at most b primes each above N^(1/(b+1)), is at least a positive constant
+    times N / log^2 N for all large even N; and for every nonzero integer m the number Z(x) of n up
+    to x such that n and n + 2m have the same two properties, with thresholds n^(1/(a+1)) and
+    n^(1/(b+1)), lies between two positive constant multiples of x / log^2 x for all large x. The
+    fifth pair is a repair: the argument printed on page 90 does not give b = 366, and the proof
+    here reaches it by another choice of sieve parameters. No axioms are added beyond Lean's
+    standard three. The case a = b = 1 would be a form of the Goldbach and twin prime conjectures;
+    both are open and are not claimed. AI agents wrote the Lean code, except the ported Selberg
+    sieve files credited to their author; the statements are offered for human audit.
+  authors:
+    - "Steve Hubbard"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Steve Hubbard"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11P32", "11N36", "11N25"]
+
+sources:
+  - title: "Su la congettura di Goldbach e la costante di Schnirelmann (prima memoria)"
+    authors:
+      - "Giovanni Ricci"
+    id: "https://www.numdam.org/item/ASNSP_1937_2_6_1_71_0/"
+    type: "article"
+    location: "Annali della Scuola Normale Superiore di Pisa, serie 2, 6, 1937, pages 71 to 90, Theorem (D), page 75"
+    relationship: "formalizes"
+    note: >-
+      The statement was read on the page image of the Numdam copy, page 75. The proof follows Brun's
+      sieve in the form of Ricci's pages 88 to 90 for the first four pairs. For the pair (2, 366)
+      the rule for b printed on page 89 gives 549 with the parameters printed on page 90, not 366,
+      and with the index that page 88 requires, a = 2 is not reached at those parameters; the lab's
+      proof uses its own parameters for this pair.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "PrimeNumberTheoremAnd"
+    authors:
+      - "Arend Mellendijk"
+      - "the PrimeNumberTheoremAnd project contributors"
+    id: "https://github.com/AlexKontorovich/PrimeNumberTheoremAnd"
+    type: "formalization"
+    location: "commit c39a751132c88b6e8080b74c74023fd95b3d8be0"
+    relationship: "other"
+    note: >-
+      Four files under LeanLab/PNTSieve, AuxResults, Basic, Selberg and SelbergBounds, the Selberg
+      sieve, were written by Arend Mellendijk and are ported from this Apache-2.0 project with small
+      fixes; each carries a notice. The other PNTSieve files are lab-written.
+    license: "Apache-2.0"
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "PALOMAR-2026-12-18-000104"
+    relationship: "earlier entry of this repository on two summands with at most three prime factors"
+    note: >-
+      The entry togashiuchiyama1964 has at most three prime factors in each summand, a stronger
+      range, but rests on a cited lemma. This entry has no cited hypothesis and also counts the
+      pairs n, n + 2m.
+  - id: "https://github.com/AlexKontorovich/PrimeNumberTheoremAnd"
+    relationship: "source of the ported Selberg sieve files"
+    note: >-
+      See the sources section and PORTING.md. Licence Apache-2.0. No earlier formalization of
+      Ricci's Theorem (D) is known to the lab; the full Palomar registry was not searched.
+
+status:
+  scope: >-
+    Formalized, with no cited hypothesis: Theorem (D) for the five printed pairs, both the count
+    W(N) and the count Z(x), ricciD. Theorems (A), (B) and (C) of the paper are not part of this
+    entry. Later results of Renyi and Chen are stronger for the fifth pair; none is used. Binary
+    Goldbach and the twin prime conjecture remain open.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.5 (claude-opus-5-5), Anthropic", "Claude Opus 5.6 (claude-opus-5-6), Anthropic"]
+      framework: "Claude Cowork and Claude Code"
+      tool_setup: >-
+        Claude agents stated the theorem, found the gap in case 5, and wrote parts of the sieve
+        library. Opus 5.6 packaged the entry on Lean 4 v4.35.0-rc3 and Mathlib v4.35.0-rc3. The lab
+        files name Claude without a version; Opus 5.5 is the version recorded for the lab in that
+        period.
+      cost:
+        wall_time: "agent runs over 2026-10-16 to 2026-12-27, many hours in total"
+        spend_usd: "subscription-based"
+        hardware: "API-only, cloud sandbox and a desktop workstation"
+      prompting_notes: >-
+        The agents ran under a standing research brief to formalize published Goldbach-related
+        papers and the analytic inputs they cite, recording every cited input until proved.
+    - method: "agent"
+      models: ["Codex, OpenAI"]
+      framework: "Codex"
+      tool_setup: >-
+        Lab tasks 179, 305, 338, 365 and 677, October to December 2026: the sieve steps and the
+        assembly in DecompJ365. The lab record does not name the exact model.
+    - method: "agent"
+      models: ["Jules, Google"]
+      framework: "Jules"
+      tool_setup: >-
+        Split the theorem into ten steps, 2026-10-29.
+    - method: "agent"
+      models: ["DeepSeek V4.1 Flash, DeepSeek"]
+      framework: "Open Math OS, the lab's prover runner"
+      tool_setup: >-
+        Closed the last three steps, for the pair (2, 366), 2026-12-13, as the lab's commit record
+        says.
+  spend_usd: "subscription-based"
+  notes: >-
+    Steve Hubbard directed the project and decided what to publish; AI agents wrote all lab Lean
+    code and the statements. No human expert has reviewed the mathematics.
+
+fidelity:
+  divergences: >-
+    Almost primes: AlmostGT a y x says x is at least 1, has at most a prime factors counted with
+    multiplicity, and each exceeds y; x = 1 qualifies, as in Ricci's wording at most a factors.
+    Thresholds: N^(1/(a+1)) and N^(1/(b+1)) in W, x^(1/(a+1)) and x^(1/(b+1)) in Z, as printed; in Z
+    both use x, not x + 2m, as printed. W counts ordered choices of A in [1, N - 1], so A and B are
+    positive. Z runs over natural x up to a natural bound; the paper lets the bound be real, which
+    changes nothing since the count is constant between integers and the comparison function changes
+    by a factor tending to 1. The condition that x + 2m be positive is written out, for negative m.
+    The paper's O statements are read as inequalities for all large N or x, with constants that may
+    depend on a, b and m, and the bound for W is over even N, as printed. The fifth pair is proved
+    by an argument that is not the printed one.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Claude Opus 5.6 (claude-opus-5-6), Anthropic, the packaging agent; not a human reviewer"
+  notes: >-
+    Status is self-assessed. Claude Opus 5.6, the packaging agent, compared the Lean statement with
+    the page image of page 75, built the entry, ran the Lean kernel and the Comparator, and printed
+    the axioms, propext, Classical.choice and Quot.sound only. The gap in case 5 was found by one
+    Claude session and confirmed by another in October 2026. AI agents did every check. No human
+    expert has reviewed the entry.
+
+alignment:
+  namespace: "LeanLab"
+  statements:
+    - source: "Ricci 1937, Theorem (D), page 75, all five pairs"
+      lean: "LeanLab.Ricci1937.ricciD"
+      module: "ChallengeRicci1937"
+      status: "proved"
+
+acknowledgements: "Mathlib and the Lean FRO; Arend Mellendijk and the PrimeNumberTheoremAnd contributors for the Selberg sieve files."

@@ -1,0 +1,148 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Large values of the exponential sum over powers of two in Linnik's approximation to Goldbach's conjecture"
+  description: >-
+    A Lean 4 proof, with no hypothesis, of the bound lambda = 0.7163436 at c = 1/2 of D. Platt and
+    T. Trudgian, Linnik's approximation to Goldbach's conjecture, and other problems, arXiv
+    1404.5669, Section 3. Let L be the integer part of log N / log 2 and let G(x) be the sum of
+    e(2^j x) over 0 <= j < L. For all large N the set of x in [0, 1] with |G(x)| above 0.7163436 L
+    has measure below N^(-1/2). This is the estimate for the exceptional set that the paper combines
+    with the Generalized Riemann Hypothesis to write large even integers as a sum of two primes and
+    few powers of 2; the estimate itself needs no unproved hypothesis, and the application is not
+    part of this entry. The paper prints the measure bound of display (5) with the exponent -c/log
+    2; the entry proves that this form fails for c = 109/154 and lambda = 0.8594, the paper's
+    unconditional value, and states the bound with the exponent -c, the form Heath-Brown and Puchta
+    use. No axioms are added beyond Lean's standard three. Binary Goldbach is open and is not
+    claimed. AI agents wrote the Lean code; the statements are offered for human audit.
+  authors:
+    - "Steve Hubbard"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Steve Hubbard"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11L07", "11P32"]
+
+sources:
+  - title: "Linnik's approximation to Goldbach's conjecture, and other problems"
+    authors:
+      - "D. J. Platt"
+      - "T. S. Trudgian"
+    id: "arXiv:1404.5669"
+    type: "article"
+    location: "arXiv version 2, displays (4) and (5) and Section 3; J. Number Theory 153, 2015, pages 54 to 62"
+    relationship: "adapts"
+    note: >-
+      Read in arXiv version 2. The paper obtains the value by a computation with the method of Pintz
+      and Ruzsa at h = 2138 and polynomials of degree 40. The proof here follows the same method
+      with its own finite certificate, checked by the kernel. The exponent in display (5) is
+      corrected, see fidelity.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "On Linnik's approximation to Goldbach's problem, I"
+    authors:
+      - "J. Pintz"
+      - "I. Z. Ruzsa"
+    id: "doi:10.4064/aa109-2-6"
+    type: "article"
+    location: "Acta Arith. 109, 2003, pages 169 to 194"
+    relationship: "other"
+    note: >-
+      Source of the method, Sections 3 to 7.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Integers represented as a sum of primes and powers of two"
+    authors:
+      - "D. R. Heath-Brown"
+      - "J.-C. Puchta"
+    id: "arXiv:math/0201299"
+    type: "article"
+    location: "Lemma 1 and the definition of E(lambda)"
+    relationship: "other"
+    note: >-
+      Source of the form of the measure bound used here, with exponent -c.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "PALOMAR-2026-11-15-000003"
+    relationship: "entry of this repository on primes and powers of two"
+    note: >-
+      The entry gallagher1975 proves theorems of Gallagher on sums of primes and powers of 2. No
+      statement is shared. No earlier formalization of this bound is known to the lab; the full
+      Palomar registry was not searched.
+
+status:
+  scope: >-
+    Formalized, with no hypothesis: the measure bound for c = 1/2 and lambda = 0.7163436,
+    pt_lambda_GRH_proved421, and the failure of the printed form of display (5),
+    not_lambdaOKPrinted. Not proved here: the unconditional value 0.8594 for c = 109/154, the
+    constants C3, Table 1 and the results on K. GRH in the Lean name says where the paper uses the
+    bound; the theorem does not assume it. Binary Goldbach is open.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.5 (claude-opus-5-5), Anthropic", "Claude Opus 5.6 (claude-opus-5-6), Anthropic"]
+      framework: "Claude Cowork and Claude Code"
+      tool_setup: >-
+        Claude agents stated the bound, found that the printed exponent fails, and proved that. Opus
+        5.6 packaged the entry on Lean 4 v4.35.0-rc3 and Mathlib v4.35.0-rc3 on 2026-12-27. The lab
+        files name Claude without a version; Opus 5.5 is the version recorded for the lab in that
+        period.
+      cost:
+        wall_time: "agent runs over 2026-10-16 to 2026-12-27, many hours in total"
+        spend_usd: "subscription-based"
+        hardware: "API-only, cloud sandbox and a desktop workstation"
+      prompting_notes: >-
+        The agents ran under a standing research brief to formalize published Goldbach-related
+        papers and the analytic inputs they cite, recording every cited input until proved.
+    - method: "agent"
+      models: ["Codex, OpenAI"]
+      framework: "Codex"
+      tool_setup: >-
+        Lab task 421, November 2026: the moment inequalities, the finite certificate and the bound
+        itself. The lab record does not name the exact model.
+  spend_usd: "subscription-based"
+  notes: >-
+    Steve Hubbard directed the project and decided what to publish; AI agents wrote all lab Lean
+    code and the statements. No human expert has reviewed the mathematics.
+
+fidelity:
+  divergences: >-
+    L is the integer part of log N / log 2 and G is the sum of display (4), as printed. The measure
+    is Lebesgue measure on [0, 1]. Display (5) prints the bound N^(-c/log 2). With that exponent the
+    claim at c = 109/154 and lambda = 0.8594 is false, since near x = 0 the sum is close to L on a
+    set of larger measure; the second theorem proves this. The first theorem uses N^(-c), which is
+    what Heath-Brown and Puchta's condition E(lambda) > c gives. For all large N means from some N0
+    on, which is not given explicitly. The inequality for the measure is strict, as printed.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Claude Opus 5.6 (claude-opus-5-6), Anthropic, the packaging agent; not a human reviewer"
+  notes: >-
+    Status is self-assessed. Claude Opus 5.6, the packaging agent, compared the statements with the
+    text of arXiv version 2, built the entry, ran the Lean kernel and the Comparator, and printed
+    the axioms, propext, Classical.choice and Quot.sound only. AI agents did every check. No human
+    expert and no author of the sources has reviewed the entry.
+
+alignment:
+  namespace: "LeanLab"
+  statements:
+    - source: "Platt and Trudgian 2014, Section 3, lambda at most 0.7163436 for c = 1/2, exponent corrected"
+      lean: "LeanLab.PlattTrudgian2014.pt_lambda_GRH_proved421"
+      module: "ChallengePlattTrudgian2014"
+      status: "proved"
+    - source: "Derived result of this entry: display (5) with the printed exponent fails at c = 109/154, lambda = 0.8594"
+      lean: "LeanLab.PlattTrudgian2014.not_lambdaOKPrinted"
+      module: "ChallengePlattTrudgian2014"
+      status: "proved"
+
+acknowledgements: "Mathlib and the Lean FRO; D. J. Platt and T. S. Trudgian, J. Pintz and I. Z. Ruzsa, D. R. Heath-Brown and J.-C. Puchta for the papers."

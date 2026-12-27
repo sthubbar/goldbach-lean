@@ -1,0 +1,20 @@
+{
+  "challenge_module": "ChallengeRicci1937",
+  "solution_module": "SolutionRicci1937",
+  "theorem_names": [
+    "LeanLab.Ricci1937.ricciD"
+  ],
+  "definition_names": [
+    "LeanLab.Ricci1937.AlmostGT",
+    "LeanLab.Ricci1937.wCount",
+    "LeanLab.Ricci1937.zCount",
+    "LeanLab.Ricci1937.TheoremDW",
+    "LeanLab.Ricci1937.TheoremDZ",
+    "LeanLab.Ricci1937.TheoremD"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
