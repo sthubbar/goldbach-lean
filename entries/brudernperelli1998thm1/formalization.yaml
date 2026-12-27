@@ -289,6 +289,9 @@ review:
     fidelity block and no others. It checked that the Challenge restates F, Solvable, the
     counting function and Theorem1 exactly as the solution defines them, with the same open lines
     and local instances. Not reviewed by a human expert or by the authors.
+    On 2026-12-26 a separate AI reader, not a human, that did not package the entry compared the
+    compared statements with the source again and found no difference beyond those listed under
+    fidelity.
 
 alignment:
   namespace: "LeanLab"

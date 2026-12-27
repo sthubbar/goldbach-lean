@@ -137,6 +137,9 @@ review:
     A second, separate AI agent, Claude Opus 5.5 by Anthropic, not a human, audited the
     Challenge definitions, the quantifier order and vacuity against the statement as quoted;
     it could not open the paywalled paper itself.
+    On 2026-12-26 a separate AI reader, not a human, that did not package the entry compared the
+    compared statements with the source again and found no difference beyond those listed under
+    fidelity.
 
 alignment:
   namespace: "LeanLab"

@@ -130,8 +130,11 @@ review:
   notes: >-
     Self-assessed. The packaging agent built the entry, printed the axioms of every compared
     theorem, ran the Comparator, and compared the statements with page 2 of arXiv 1606.00869v2.
-    No separate statement audit, no human expert and no author of the paper has reviewed the
-    entry.
+    At packaging no separate statement audit was made. No human expert and no author of the paper
+    has reviewed the entry.
+    On 2026-12-26 a separate AI reader, not a human, that did not package the entry compared the
+    compared statements with the source again and found no difference beyond those listed under
+    fidelity.
 
 alignment:
   namespace: "LeanLab.LZCesaroShort"

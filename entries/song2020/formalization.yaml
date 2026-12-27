@@ -164,6 +164,9 @@ fidelity:
     power 1 - gamma; the windows of f, g and R use |p - n/3| < y as the paper's definitions do,
     while Theorem 1 uses <= y. Implied constants are explicit existentials chosen before n and y,
     and large enough is a threshold N0 chosen after gamma and before n and y.
+    The hypothesis LogTransferDQ ranges over every n from N0 on, not only odd n; the theorem
+    uses it for odd n only, and the wider range makes the hypothesis slightly stronger than
+    needed.
 
 review:
   status: "self-assessed"
@@ -174,6 +177,9 @@ review:
     asymptotic formula and the transfer step, and checked that every definition the compared
     theorems reach is restated under its own name with the same open lines and local instances.
     Lean kernel and Comparator checks pass. Not reviewed by a human expert or by the author.
+    On 2026-12-26 a separate AI reader, not a human, that did not package the entry compared the
+    compared statements with the source again and found no fault; the harmless differences it
+    named are now listed under fidelity.
 
 alignment:
   namespace: "LeanLab"

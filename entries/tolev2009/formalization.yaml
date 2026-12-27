@@ -156,6 +156,9 @@ review:
     position of the maximum over l1 and l2 outside the k3 sum, real lambda bounded by 1, B
     depending on A only, odd N and the main term with the three totients. Lean kernel and
     Comparator checks pass. Not reviewed by a human expert or by the author.
+    On 2026-12-26 a separate AI reader, not a human, that did not package the entry compared the
+    compared statements with the source again and found no difference beyond those listed under
+    fidelity.
 
 alignment:
   namespace: "LeanLab"
