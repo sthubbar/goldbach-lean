@@ -1,9 +1,10 @@
 # Provenance of the LeanLab files
 
-`LeanLab/` is the part of Steve Hubbard's Lean Lab that this entry needs: 55 files, those holding a
-declaration the compared theorems use, taken from the lab tree of 2026-12-27, commit
-d637225fda54118da623a05e837c37664d557926. Imports are reduced to the files kept. Riesel and Vaughan
-1983, the theorem on eighteen primes. Binary Goldbach is open; nothing here claims it.
+`LeanLab/` is the part of Steve Hubbard's Lean Lab that this entry needs: 55 files, the import
+closure of the proof file, taken from the lab tree of 2026-12-27, commit
+d637225fda54118da623a05e837c37664d557926. Files shared with earlier entries keep their imports.
+Riesel and Vaughan 1983, the theorem on eighteen primes. Binary Goldbach is open; nothing here
+claims it.
 
 ## Files shared with earlier entries
 

@@ -24,7 +24,7 @@ beyond Lean's standard three:
 * `DusartThm52k2`: Dusart, arXiv 1002.0442, 2010, Theorem 5.2 with `k = 2`, which replaces the
   computation of `π(x)` behind part (ii) of the paper's Lemma 6.
 
-The rest of the proof, Sections 6 to 9 of the paper, and the other values in displays (2.30) and
+The rest of the proof, Sections 6 to 9 of the paper with Lemmas 13 and 14 in weaker forms, and the other values in displays (2.30) and
 (2.31) are proved. Stronger results are known: Ramaré 1995 has six primes, Tao five for odd numbers, Helfgott
 three for odd numbers. Binary Goldbach is open and is not claimed.
 -/

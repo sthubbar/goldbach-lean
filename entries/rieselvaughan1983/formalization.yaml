@@ -39,9 +39,10 @@ sources:
     note: >-
       The Theorem and Lemma 5 with its table were compared with the page images. The proof follows
       Sections 6 to 9. Lemma 5 is assumed, in the special cases used and in a weaker form: with at
-      most in place of less than and, for a = 1, without the term -100 x^(1/2). Lemma 6 is proved
-      from the later bounds of Dusart and the bounds of Rosser and Schoenfeld in place of a table of
-      primes.
+      most in place of less than and, for a = 1, without the term -100 x^(1/2). Lemmas 13 and 14 are
+      proved with weaker constants, from the standard large sieve at Farey fractions in place of the
+      weighted one, and Section 9 is redone with them. Lemma 6 is proved from the later bounds of
+      Dusart and the bounds of Rosser and Schoenfeld in place of a table of primes.
     license: "unknown"
     author_endorsement: "not-contacted"
   - title: "Approximate formulas for some functions of prime numbers"
@@ -98,8 +99,9 @@ status:
     whose published proof rests on Lemmas 1 to 4 and the weighted large sieve, and one value of the
     computation in display (2.30). The lab has a kernel certificate for that value, which is left
     out because it needs more memory than the registry's checker allows. Proved: Lemma 6, from
-    Dusart and from Rosser and Schoenfeld, Lemmas 7 to 15, the other values of displays (2.30) and
-    (2.31) and Sections 6 to 9. Binary Goldbach is open.
+    Dusart and from Rosser and Schoenfeld, Lemmas 7 to 12 and 15, Lemmas 13 and 14 in weaker forms
+    that suffice, the other values of displays (2.30) and (2.31) and Sections 6 to 9. Binary
+    Goldbach is open.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
