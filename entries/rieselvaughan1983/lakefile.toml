@@ -1,0 +1,19 @@
+name = "GoldbachLeanRieselVaughan1983"
+version = "0.1.0"
+defaultTargets = ["ChallengeRieselVaughan1983", "SolutionRieselVaughan1983"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.35.0-rc3"
+
+[[lean_lib]]
+name = "LeanLab"
+
+[[lean_lib]]
+name = "ChallengeRieselVaughan1983"
+roots = ["ChallengeRieselVaughan1983"]
+
+[[lean_lib]]
+name = "SolutionRieselVaughan1983"
+roots = ["SolutionRieselVaughan1983"]

@@ -1,0 +1,29 @@
+{
+  "challenge_module": "ChallengeRieselVaughan1983",
+  "solution_module": "SolutionRieselVaughan1983",
+  "theorem_names": [
+    "LeanLab.RieselVaughan1983.Section9Lemma6.theorem_LS3",
+    "LeanLab.RieselVaughan1983.Section9Lemma6.corollary19_LS3"
+  ],
+  "definition_names": [
+    "LeanLab.RieselVaughan1983.oddPrimes",
+    "LeanLab.RieselVaughan1983.Tu",
+    "LeanLab.RieselVaughan1983.Table230Small.Table230Big",
+    "LeanLab.SchnirelmannConstant.AtMostPrimes",
+    "LeanLab.ChenExplicit.twinC",
+    "LeanLab.Common.ThetaWindow.DusartThm52k2",
+    "LeanLab.RieselVaughan1983.Lemma6Theta.RS1975Cor2Thm7",
+    "LeanLab.RieselVaughan1983.Theorem",
+    "LeanLab.RieselVaughan1983.Corollary19",
+    "LeanLab.RieselVaughan1983.wt",
+    "LeanLab.RieselVaughan1983.RS33",
+    "LeanLab.RieselVaughan1983.Ctw",
+    "LeanLab.RieselVaughan1983.Lemma5Used",
+    "LeanLab.RieselVaughan1983.Lemma5Neg"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
