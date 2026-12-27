@@ -1,0 +1,174 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Exceptions to the Goldbach problem in short intervals from mean squares over major arcs"
+  description: >-
+    A Lean 4 proof of Theorem 2 of A. Languasco and A. Perelli, A pair correlation hypothesis and
+    the exceptional set in Goldbach's problem, Mathematika 43, 1996, page 350. Assume the
+    Generalized Riemann Hypothesis, as the paper does. Let Q = Q(X) lie between a small power of X
+    and X^(1/2)/2, and suppose that for every q up to Q and every a coprime to q the mean square of
+    the error R of the prime exponential sum at a/q, over the arc of half width 1/(qQ), is at most a
+    constant times X^(1+eps)/(qQ), for every eps > 0. Then the number of even integers in [X, X +
+    4Q^2] that are not a sum of two primes is at most a constant times X^eps, for every eps > 0.
+    Both assumptions are part of the printed theorem. No further result is cited, and no axioms are
+    added beyond Lean's standard three. Binary Goldbach is open and is not claimed. AI agents wrote
+    the Lean code, except the ported PrimeNumberTheoremAnd and formal-math code credited to its
+    authors; the statement is offered for human audit.
+  authors:
+    - "Steve Hubbard"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Steve Hubbard"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11P32", "11P55", "11M26"]
+
+sources:
+  - title: "A pair correlation hypothesis and the exceptional set in Goldbach's problem"
+    authors:
+      - "Alessandro Languasco"
+      - "Alberto Perelli"
+    id: "doi:10.1112/S0025579300011827"
+    type: "article"
+    location: "Mathematika 43, 1996, pages 349 to 361, Theorem 2, page 350"
+    relationship: "formalizes"
+    note: >-
+      The statement was compared with the page image of page 350, published version. The proof
+      follows Section 2, which adapts the circle method of Kaczorowski, Perelli and Pintz, with the
+      correction of that method given in Section 5 of the paper.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "A note on the exceptional set for Goldbach's problem in short intervals"
+    authors:
+      - "Jerzy Kaczorowski"
+      - "Alberto Perelli"
+      - "János Pintz"
+    id: "doi:10.1007/BF01301533"
+    type: "article"
+    location: "Monatsh. Math. 116, 1993, pages 275 to 282"
+    relationship: "other"
+    note: >-
+      The method that Theorem 2 adapts. Not read directly; known through the paper.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "PrimeNumberTheoremAnd"
+    authors:
+      - "the PrimeNumberTheoremAnd project contributors"
+      - "Arend Mellendijk"
+    id: "https://github.com/AlexKontorovich/PrimeNumberTheoremAnd"
+    type: "formalization"
+    location: "commit c39a751132c88b6e8080b74c74023fd95b3d8be0"
+    relationship: "other"
+    note: >-
+      Files under LeanLab/PNTPort/StrongPNT, by the project contributors, and the Selberg sieve
+      files AuxResults, Basic, Selberg, SelbergBounds and BrunTitchmarsh under LeanLab/PNTSieve, by
+      Arend Mellendijk, are ported from this Apache-2.0 project with small fixes for Mathlib
+      v4.35.0-rc3; each file carries a notice. The other files in those folders are lab-written, two
+      of them adapting ported lemmas, as they say.
+    license: "Apache-2.0"
+    author_endorsement: "not-contacted"
+  - title: "formal-math"
+    authors:
+      - "Anthropic, PBC"
+    id: "https://github.com/anthropics/formal-math"
+    type: "formalization"
+    location: "commit e1a4e6508154ea59f030480661590a9fe3018011, zeta23/Zeta23/RvM/ReZeroCount.lean and zeta23/Zeta23/GammaFacts"
+    relationship: "other"
+    note: >-
+      LeanLab/Ported/Zeta23/RvM/ReZeroCount.lean is a narrow port of one lemma, the finiteness of
+      the zeros of an analytic function in a closed ball, and two sections of
+      LeanLab/Routes/Decomp1551b.lean port or adapt code on the digamma series and the harmonic
+      logarithm limit. Copyright 2026 Anthropic, PBC. Each carries its notice.
+    license: "Apache-2.0"
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "PALOMAR-2026-10-22-000025"
+    relationship: "entry of this repository on Goldbach numbers under the Riemann hypothesis"
+    note: >-
+      The entry languascozaccagnini2012 concerns the average number of representations. No statement
+      is shared.
+  - id: "PALOMAR-2026-12-23-000063"
+    relationship: "entry of this repository on Goldbach numbers in short intervals under the Riemann hypothesis"
+    note: >-
+      The entry languascozaccagnini2016 is an average with Cesaro weight over a short interval, not
+      a count of exceptions.
+  - id: "https://github.com/AlexKontorovich/PrimeNumberTheoremAnd"
+    relationship: "source of the ported files"
+    note: >-
+      See the sources section and PORTING.md. Licence Apache-2.0.
+
+status:
+  scope: >-
+    Formalized: Theorem 2, theorem2_decomposed, whose two assumptions, the Generalized Riemann
+    Hypothesis and the mean square bound (5), are those of the printed theorem. Not part of this
+    entry: Theorems 1, 3 and 4 and the corollaries, which concern the pair correlation function. The
+    word decomposed is the lab's name for a proof assembled from separate steps, all proved. Binary
+    Goldbach is open.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.5 (claude-opus-5-5), Anthropic", "Claude Opus 5.6 (claude-opus-5-6), Anthropic"]
+      framework: "Claude Cowork and Claude Code"
+      tool_setup: >-
+        Claude agents stated the theorem and wrote much of the shared analytic library. Opus 5.6
+        packaged the entry on Lean 4 v4.35.0-rc3 and Mathlib v4.35.0-rc3 on 2026-12-27. The lab
+        files name Claude without a version; Opus 5.5 is the version recorded for the lab in that
+        period.
+      cost:
+        wall_time: "agent runs over 2026-10-16 to 2026-12-27, many hours in total"
+        spend_usd: "subscription-based"
+        hardware: "API-only, cloud sandbox and a desktop workstation"
+      prompting_notes: >-
+        The agents ran under a standing research brief to formalize published Goldbach-related
+        papers and the analytic inputs they cite, recording every cited input until proved.
+    - method: "agent"
+      models: ["Codex, OpenAI"]
+      framework: "Codex"
+      tool_setup: >-
+        Lab tasks 597 and 828, November and December 2026: the assembly of Theorem 2, the cutoff
+        arithmetic, the major arc estimate under the Generalized Riemann Hypothesis and the divisor
+        moments. The lab record does not name the exact model. Other lab prover agents wrote parts
+        of the shared library; the PORTING.md files of the entries that share those files say which.
+  spend_usd: "subscription-based"
+  notes: >-
+    Steve Hubbard directed the project and decided what to publish; AI agents wrote all lab Lean
+    code and the statements, except the ported PrimeNumberTheoremAnd code, written by its authors.
+    No human expert has reviewed the mathematics.
+
+fidelity:
+  divergences: >-
+    GRH: for every modulus and every Dirichlet character, each zero of the L-function with 0 < Re s
+    < 1 has real part 1/2. Exceptions: EH X H counts the even integers in [X, X + H] that are not a
+    sum of two primes, as printed. S and T run over X/4 up to 2X. Quantifiers: the paper writes the
+    single letter eps for an arbitrarily small number; here the range of Q uses a fixed eps0, the
+    mean square bound (5) is assumed for every eps, and the conclusion holds for every eps. The
+    bounds on Q and (5) are asked only for large X, which is weaker than the printed assumption and
+    so makes the theorem no weaker. The constant in the conclusion may depend on Q, eps and eps0. In
+    (5) the residue a runs over natural numbers coprime to q.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Claude Opus 5.6 (claude-opus-5-6), Anthropic, the packaging agent; not a human reviewer"
+  notes: >-
+    Status is self-assessed. Claude Opus 5.6, the packaging agent, compared the statement with the
+    page image of page 350, built the entry, ran the Lean kernel and the Comparator, and printed the
+    axioms, propext, Classical.choice and Quot.sound only. AI agents did every check. No human
+    expert and no author of the sources has reviewed the entry.
+
+alignment:
+  namespace: "LeanLab"
+  statements:
+    - source: "Languasco and Perelli 1996, Theorem 2, page 350"
+      lean: "LeanLab.LanguascoPerelli1996.Decomp597a.theorem2_decomposed"
+      module: "ChallengeLanguascoPerelli1996"
+      status: "proved"
+
+acknowledgements: "Mathlib and the Lean FRO; the PrimeNumberTheoremAnd contributors and Arend Mellendijk; Anthropic's formal-math project; A. Languasco and A. Perelli for the paper."

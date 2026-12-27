@@ -1,0 +1,26 @@
+{
+  "challenge_module": "ChallengeLanguascoPerelli1996",
+  "solution_module": "SolutionLanguascoPerelli1996",
+  "theorem_names": [
+    "LeanLab.LanguascoPerelli1996.Decomp597a.theorem2_decomposed"
+  ],
+  "definition_names": [
+    "LeanLab.IsGoldbachSum",
+    "LeanLab.DERZ1997.GRH",
+    "LeanLab.LanguascoPerelli1996.e",
+    "LeanLab.LanguascoPerelli1996.GRH",
+    "LeanLab.LanguascoPerelli1996.EH",
+    "LeanLab.LanguascoPerelli1996.S",
+    "LeanLab.LanguascoPerelli1996.Tsum",
+    "LeanLab.LanguascoPerelli1996.muPhi",
+    "LeanLab.LanguascoPerelli1996.R",
+    "LeanLab.LanguascoPerelli1996.Ival",
+    "LeanLab.LanguascoPerelli1996.Bound5",
+    "LeanLab.LanguascoPerelli1996.Theorem2"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
