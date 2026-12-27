@@ -1,0 +1,19 @@
+{
+  "challenge_module": "ChallengeAlsetri2025",
+  "solution_module": "SolutionAlsetri2025",
+  "theorem_names": [
+    "LeanLab.DensityGoldbach.Decomp408d.alsetri_1_1_decomposed",
+    "LeanLab.DensityGoldbach.Alsetri11Vacuity.hyp_satisfiable"
+  ],
+  "definition_names": [
+    "LeanLab.DensityGoldbach.P",
+    "LeanLab.DensityGoldbach.lowerDensityRes",
+    "LeanLab.DensityGoldbach.IsSum3",
+    "LeanLab.DensityGoldbach.Alsetri11"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

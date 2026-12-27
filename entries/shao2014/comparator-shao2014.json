@@ -1,0 +1,27 @@
+{
+  "challenge_module": "ChallengeShao2014",
+  "solution_module": "SolutionShao2014",
+  "theorem_names": [
+    "LeanLab.DensityGoldbach.Decomp408c.shao_1_1_decomposed",
+    "LeanLab.DensityGoldbach.Decomp408e.liPan_decomposed",
+    "LeanLab.DensityGoldbach.Decomp408b.shao_1_3_decomposed",
+    "LeanLab.DensityGoldbach.shao_sharp",
+    "LeanLab.DensityGoldbach.U1506.lowerDensityRes_P"
+  ],
+  "definition_names": [
+    "LeanLab.DensityGoldbach.P",
+    "LeanLab.DensityGoldbach.relRatio",
+    "LeanLab.DensityGoldbach.lowerDensity",
+    "LeanLab.DensityGoldbach.lowerDensityRes",
+    "LeanLab.DensityGoldbach.IsSum3",
+    "LeanLab.DensityGoldbach.LargeOddIn",
+    "LeanLab.DensityGoldbach.Shao11",
+    "LeanLab.DensityGoldbach.LiPan",
+    "LeanLab.DensityGoldbach.Shao13"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

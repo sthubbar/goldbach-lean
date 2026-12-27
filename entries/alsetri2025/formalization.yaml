@@ -1,0 +1,249 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Density ternary Goldbach for primes in a fixed residue class"
+  description: >-
+    A Lean 4 proof, with no cited hypothesis, of Theorem 1.1 of A. Alsetri, Density ternary
+    Goldbach for primes in a fixed residue class, arXiv 2505.09648v3: if A is a set of primes
+    congruent to 1 modulo 3 whose relative lower density among those primes is above 1/2, then
+    every sufficiently large odd integer divisible by 3 is a sum of three primes from A. A derived
+    result of this entry, not a result of the paper, shows that the hypotheses hold for the set of
+    all primes congruent to 1 modulo 3, so the theorem is not vacuous. The paper's remark that the
+    threshold 1/2 is best possible is not claimed here. Binary Goldbach is open and is not
+    claimed. AI agents wrote the Lean code, except the ported PrimeNumberTheoremAnd code credited
+    to its authors; the statements were checked against the paper by an AI agent and are offered
+    for human audit.
+  authors:
+    - "Steve Hubbard"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Steve Hubbard"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11P32", "11B30", "11N13"]
+
+sources:
+  - title: "Density ternary Goldbach for primes in a fixed residue class"
+    authors:
+      - "Ali Alsetri"
+    id: "arXiv:2505.09648"
+    type: "preprint"
+    location: "arXiv 2505.09648v3, 27 September 2025, Theorem 1.1 on page 2"
+    relationship: "formalizes"
+    note: >-
+      Formalizes Theorem 1.1, read in arXiv 2505.09648v3 on 2026-12-26 on the page image. The proof
+      follows the paper: the local result, Theorem 1.2, from Lemmas 2.1 and 2.2 and Propositions
+      3.1 and 3.2; the transference principle, Proposition 4.1; and the W-trick of Section 5. The
+      results the paper cites for these steps are proved in the library and are not hypotheses.
+      The author has not been contacted about this formalization.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "A density version of the Vinogradov three primes theorem"
+    authors:
+      - "Xuancheng Shao"
+    id: "arXiv:1206.6139"
+    type: "article"
+    location: "Duke Math. J. 163, no. 3, 2014, pages 489 to 512; read in arXiv 1206.6139v2, Section 4"
+    relationship: "other"
+    note: >-
+      Source of the transference principle, which Alsetri restates as Proposition 4.1, and of the
+      lifting of a residue profile to primes. The lab proof of these steps follows Shao's Section
+      4. No result of this paper is a compared theorem here.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "A density version of Vinogradov's three primes theorem"
+    authors:
+      - "Hongze Li"
+      - "Hao Pan"
+    id: "arXiv:math/0701240"
+    type: "article"
+    location: "Forum Math. 22, no. 4, 2010, pages 699 to 714; read in arXiv math/0701240v3, Lemma 3.3"
+    relationship: "other"
+    note: >-
+      Source of the count of sums of three dense subsets of a cyclic group of prime order, used in
+      the transference principle. No result of this paper is a compared theorem here.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Roth's theorem in the primes"
+    authors:
+      - "Ben Green"
+    id: "arXiv:math/0302311"
+    type: "article"
+    location: "Ann. of Math. 161, no. 3, 2005, pages 1609 to 1636, Lemmas 6.2 and 6.6"
+    relationship: "other"
+    note: >-
+      The paper cites these two lemmas for the W-tricked majorant of the primes. Both are proved in
+      the library in the form the argument needs, the second at the exponent 5/2.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "PrimeNumberTheoremAnd"
+    authors:
+      - "the PrimeNumberTheoremAnd project contributors"
+      - "Arend Mellendijk"
+    id: "https://github.com/AlexKontorovich/PrimeNumberTheoremAnd"
+    type: "formalization"
+    location: "commit c39a751132c88b6e8080b74c74023fd95b3d8be0"
+    relationship: "other"
+    note: >-
+      Sixteen files under LeanLab/PNTPort/StrongPNT, Mellin and residue calculus, bounds for
+      zeta, the zero-free region and the strong prime number theorem, written by the
+      PrimeNumberTheoremAnd contributors, and five files under LeanLab/PNTSieve, the Selberg sieve
+      and the Brun-Titchmarsh inequality, written by Arend Mellendijk, are ported from this
+      Apache-2.0 project with small fixes for Mathlib v4.35.0-rc3, listed in PORTING.md; each
+      file carries a notice. Auxiliary.lean keeps the copyright line of Michael Stoll and
+      Tactic/AdditiveCombination.lean that of Abby J. Goldberg, authors Abby J. Goldberg, Mario
+      Carneiro and Heather Macbeth. LeanLab/PNTPort/PsiChi/SmoothedDirichlet.lean is adapted from
+      the ported MediumPNT file. Bridge.lean, BrunTitchmarshAP.lean and MertensUpper.lean in those
+      folders are lab-written. They are the same files as in the Alsetri and Shao 2024 entry of
+      this repository.
+    license: "Apache-2.0"
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "PALOMAR-2026-10-27-000008"
+    relationship: "earlier entry of this repository sharing most of the Lean library, the binary density theorem"
+    note: >-
+      The Alsetri and Shao 2024 entry of this repository, entries/alsetrishao2024, proves the
+      density version of the binary Goldbach problem for almost all even integers. 124 of the 156
+      library files used here are copied from it, among them the Siegel-Walfisz theorem, the circle
+      method and the ported files. Its theorems are about two summands and do not contain the
+      theorem of this entry.
+  - id: "https://github.com/sthubbar/goldbach-lean/tree/main/entries/hardylittlewood1923"
+    relationship: "earlier entry of this repository sharing the circle method library"
+    note: >-
+      Most of the shared analytic files first appeared in this entry. Source: entry
+      hardylittlewood1923 of this repository, by Steve Hubbard with AI agents, licence Apache-2.0;
+      ported third party files keep their own notices. Details are in PORTING.md.
+  - id: "https://github.com/AlexKontorovich/PrimeNumberTheoremAnd"
+    relationship: "source of the ported StrongPNT and PNTSieve files"
+    note: >-
+      Ported at commit c39a751132c88b6e8080b74c74023fd95b3d8be0, Apache-2.0, as PORTING.md lists.
+  - id: "https://github.com/elliotglazer/ternary-goldbach"
+    relationship: "independent work on ternary Goldbach for the set of all primes"
+    note: >-
+      Public Lean work on sums of three primes from the set of all primes, not a density version.
+      Only file names were seen, on 2026-12-26; the state of its proofs was not checked. No code
+      was used.
+  - id: "https://github.com/LeanPool/lean-pool"
+    relationship: "independent work on ternary Goldbach for the set of all primes"
+    note: >-
+      Contains files on ternary Goldbach for the set of all primes, not a density version. Only file
+      names were seen, on 2026-12-26; the state of the proofs was not checked. No code was used.
+      Searches of the same day on GitHub and the web, and of the newest 200 entries of the Palomar
+      registry, found no earlier formalization of a density version of the three primes theorem.
+
+status:
+  scope: >-
+    Formalized, with no hypothesis beyond the theorem's own: Theorem 1.1 of the paper,
+    alsetri_1_1_decomposed. Derived result of this entry, not a result of the paper:
+    hyp_satisfiable, the hypotheses of Theorem 1.1 hold for the set of all primes congruent to 1
+    modulo 3, a non-vacuity check. Proved in the library but not compared: the local result,
+    Theorem 1.2, as alsetri12_proved, and the transference principle, Proposition 4.1, as
+    alsetri_prop_4_1_decomposed. Not formalized: that the threshold 1/2 is best possible, which
+    the abstract states. Binary Goldbach remains open.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.5 (claude-opus-5-5), Anthropic"]
+      framework: "Claude Cowork"
+      tool_setup: >-
+        Autonomous agents of the Lean Lab read the paper, wrote the statements from it, and proved
+        the local result, Theorem 1.2, the estimates for the majorant and the analytic number theory
+        below them, running lake build. The lab files name Claude without a version; the version Opus
+        5.5 is the one recorded for the lab in that period. The entry builds on Lean 4
+        v4.35.0-rc3 and Mathlib v4.35.0-rc3. No native_decide.
+      cost:
+        wall_time: "agent runs over 2026-10-16 to 2026-12-26, and packaging on 2026-12-27"
+        spend_usd: "subscription-based"
+        hardware: "API-only, cloud sandbox and a desktop workstation"
+      prompting_notes: >-
+        The agents ran under a standing research brief to formalize published Goldbach-related
+        papers and the analytic inputs they cite, recording every cited input until proved.
+    - method: "agent"
+      models: ["Codex, OpenAI"]
+      framework: "Codex"
+      tool_setup: >-
+        In lab task 408, on 2026-11-06, a Codex prover agent wrote the files whose names contain
+        408: the decomposition of the transference principle and of Theorem 1.1 into lemmas, the
+        final assembly alsetri_1_1_decomposed, and the proofs of the smoothing and stability steps.
+    - method: "agent"
+      models: ["DeepSeek V4.1 Flash, DeepSeek", "Kimi K3.1 Pro, Moonshot AI"]
+      framework: "Open Math OS prover pipeline of the Lean Lab"
+      tool_setup: >-
+        As named in lab commit messages, these models proved single lemmas left open by the
+        decomposition. DeepSeek V4.1 Flash proved class_one_profile in Decomp408d, local_profile and
+        weighted_lifting_mixed in Decomp408b, and large_spectrum_mid_nine_quarters in the file on
+        the restriction estimate. Kimi K3.1 Pro proved popular_triples in Counting408.
+    - method: "agent"
+      models: ["Claude Opus 5.6 (claude-opus-5-6), Anthropic"]
+      framework: "Claude Code and Claude Cowork"
+      tool_setup: >-
+        Connected the last open lemma, restriction_five_halves, to its proof on 2026-12-26, wrote
+        Alsetri11Vacuity.lean, and packaged the entry on 2026-12-27: conversion to the Lean module
+        system, removal of unused unproved statements, the build and the Comparator run.
+  spend_usd: "subscription-based"
+  notes: >-
+    Steve Hubbard directed the project and decided what to publish. Claude, Codex, DeepSeek V4.1
+    Flash and Kimi K3.1 Pro wrote the lab Lean code, see PORTING.md; the ported
+    PrimeNumberTheoremAnd code was written by its authors. No human expert has reviewed the
+    mathematics.
+
+fidelity:
+  divergences: >-
+    The statement is the paper's Theorem 1.1 with no change of meaning; these are the readings
+    made. Density: the paper's delta(A) is the liminf over N of the count of A in [1, N] over the
+    count of primes congruent to 1 modulo 3 in [1, N]. It is written lowerDensityRes A 1 3, where
+    lowerDensityRes A b W counts the primes of A, and all primes, in the class n % W = b % W; since
+    A consists of primes congruent to 1 modulo 3 this is the printed ratio. Default values: every
+    ratio lies in [0, 1], so the real liminf is not Lean's default value; where the denominator is
+    0 Lean's division gives 0, which happens only for N below 7, the first prime of the class.
+    Threshold: the condition 1/2 < delta(A) is strict, as printed. Quantifiers: how large n must
+    be is a number N0 chosen after A, so it may depend on A, as in the paper. Conclusion: every odd
+    n >= N0 with n % 3 = 0 is a + b + c with a, b, c in A; this is every sufficiently large such n,
+    not every one, and the summands may be equal, as in the paper's A + A + A. The condition that
+    A lies in the class 1 modulo 3 is stated as two hypotheses, A is a set of primes and a % 3 = 1
+    for every a in A. Not empty: the compared theorem hyp_satisfiable, a derived result of this
+    entry and not a result of the paper, proves that the set of all primes congruent to 1 modulo 3
+    meets every hypothesis. A slip in the paper that does not affect the theorem: in the proof of
+    Lemma 2.2, Case 4, on page 8 of v3 the constant 49.5 should read 58.5, since 9 + 99/2 = 58.5, and
+    the last bound of that display should then read 3m^2 + 9 in place of 3m^2. The bound 3m^2 + 9 is
+    all the lemma needs, and it is what the Lean proof establishes. The restriction estimate is used at the
+    exponent 5/2, inside the range 2 < q < 3 of Proposition 4.1.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "AI statement auditor: a separate instance of Claude Opus 5.6 (claude-opus-5-6), Anthropic; not a human reviewer"
+  notes: >-
+    Status is self-assessed: every check below was done by AI agents, so it is not an independent
+    review and not a human expert review. First, on 2026-12-26 an AI agent that took no part in
+    writing the statements or the proofs compared the lab statement of Theorem 1.1 and its
+    definitions with page 2 of arXiv 2505.09648v3, read on the page image, and found that they
+    match, covering the density, the default values, the strict threshold, the order of
+    quantifiers, the conclusion and whether the hypotheses can be met. Second, the packaging agent
+    built the entry, ran the Lean kernel and the Comparator, which printed Your solution is okay,
+    and printed the axioms of both compared theorems, propext, Classical.choice and Quot.sound
+    only. The theorem hyp_satisfiable was written at packaging, after the statement audit. Third, on
+    2026-12-27 a further Claude Opus 5.6 session, which wrote none of the entry, checked
+    hyp_satisfiable, the definitions and docstrings of the Challenge file and the slip in Lemma 2.2
+    noted above. It found no mismatch in the statements and edited this file. No human expert and no author of the source has reviewed the entry.
+
+alignment:
+  namespace: "LeanLab"
+  statements:
+    - source: "Alsetri, Theorem 1.1"
+      lean: "LeanLab.DensityGoldbach.Decomp408d.alsetri_1_1_decomposed"
+      module: "ChallengeAlsetri2025"
+      status: "proved"
+    - source: "Derived result of this entry: the hypotheses of Theorem 1.1 hold for the set of all primes congruent to 1 modulo 3, a non-vacuity check"
+      lean: "LeanLab.DensityGoldbach.Alsetri11Vacuity.hyp_satisfiable"
+      module: "ChallengeAlsetri2025"
+      status: "proved"
+
+acknowledgements: "Mathlib and the Lean FRO; the PrimeNumberTheoremAnd contributors and Arend Mellendijk; A. Alsetri for the paper; X. Shao, H. Li and H. Pan, and B. Green for the methods it rests on."
