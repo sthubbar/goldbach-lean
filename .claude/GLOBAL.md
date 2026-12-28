@@ -4,7 +4,7 @@
 
 ## Load check
 
-Version: GLOBAL-2026-12-26e. If Steve types "global check", reply with exactly one line: "GLOBAL.md loaded, version GLOBAL-2026-12-26e" if you read this file this session, else "GLOBAL.md NOT loaded". Never claim it unread.
+Version: GLOBAL-2026-12-27b. If Steve types "global check", reply with exactly one line: "GLOBAL.md loaded, version GLOBAL-2026-12-27b" if you read this file this session, else "GLOBAL.md NOT loaded". Never claim it unread.
 
 ## Where the rules live
 
@@ -88,13 +88,13 @@ Fill <mode> from this run's own transcript, never from memory: `grep -o '"permis
 
 ## Display
 
-**PACIFIC TIME IN EVERYTHING STEVE READS.** Every clock time he sees, in chat, email, push, report or table, is Pacific with its label, for example `6:42 AM PT Sun 11-01`. Never show Z or UTC there. Convert: `TZ=America/Los_Angeles date -d <utc>`. Machine fields stay UTC: RUN_LOG.jsonl, cron lines without CRON_TZ, file names, git commits, ids.
+**PACIFIC TIME IN EVERYTHING STEVE READS.** Every clock time he sees is Pacific with its label, for example `6:42 AM PT Sun 11-01`. Never show Z or UTC there. Convert: `TZ=America/Los_Angeles date -d <utc>`. Machine fields stay UTC: RUN_LOG.jsonl, cron lines without CRON_TZ, file names, git commits, ids.
 
 **NO QUEUE NUMBERS.** Never show Steve a STEVE_CLICKS id such as 0dx; lead with the owner as `[shortname]`, then action and deadline. Full rule: START.md rule 13.
 
-Never show Steve a board, tracker, schedule or report in the side panel. Put it inline in chat: markdown headers, bold, tables and KaTeX status markers, never emoji circles. Every action or report bullet starts with its marker, and no dot, summary, heading or rollup is ever better than the worst item under it: on track $\color{#2e7d32}{\text{●}}$, watch $\color{#f9a825}{\text{●}}$, needs Steve or late $\color{#c62828}{\text{●}}$, not started $\color{#1e88e5}{\text{●}}$, highlight $\color{#c62828}{\blacklozenge}$.
+Never show Steve a board, tracker, schedule or report in the side panel. Put it inline in chat: markdown headers, bold, tables and KaTeX status markers, never emoji circles. In Claude Code only: ✓ on track, 🔸 watch, 🔺 needs Steve, 🔹 not started. Every action or report bullet starts with its marker, and no dot, summary, heading or rollup is ever better than the worst item under it: on track $\color{#2e7d32}{\text{●}}$, watch $\color{#f9a825}{\text{●}}$, needs Steve or late $\color{#c62828}{\text{●}}$, not started $\color{#1e88e5}{\text{●}}$, highlight $\color{#c62828}{\blacklozenge}$.
 
 ## No pop-ups on Steve's PC
-Use git as the work needs, but nothing you run, write or hand him may open a window, a console or a GitHub login on his PC, or take his focus. Use the GitHub API, or run hidden: Python children with CREATE_NO_WINDOW, node children with windowsHide, Windows tasks through pythonw or `conhost.exe --headless`. Every script that runs git there sets GCM_INTERACTIVE=never and GIT_TERMINAL_PROMPT=0, turns credential.helper off for that process, and signs in with that repo's saved token file, passed by environment, never printed. Test with git ls-remote first; if it fails, stop and say so.
+Nothing you run, write or hand him may open a window, a console or a GitHub login on his PC, or take his focus. Use the GitHub API, or run hidden: Python children with CREATE_NO_WINDOW, node children with windowsHide, Windows tasks through pythonw or `conhost.exe --headless`. Every script that runs git there sets GCM_INTERACTIVE=never and GIT_TERMINAL_PROMPT=0, turns credential.helper off for that process, and signs in with that repo's saved token file, passed by environment, never printed. Test with git ls-remote first; if it fails, stop and say so.
 
 **One exception, his signal:** when a web page needs Steve's own hands, open it as a tab in his Chrome with Claude in Chrome, leave it open and say in chat which click. No Chrome tools: a named link. Never for a report or from a script.
