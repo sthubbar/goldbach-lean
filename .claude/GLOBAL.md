@@ -4,7 +4,7 @@
 
 ## Load check
 
-Version: GLOBAL-2026-12-27b. If Steve types "global check", reply with exactly one line: "GLOBAL.md loaded, version GLOBAL-2026-12-27b" if you read this file this session, else "GLOBAL.md NOT loaded". Never claim it unread.
+Version: GLOBAL-2026-12-28a. If Steve types "global check", reply with exactly one line: "GLOBAL.md loaded, version GLOBAL-2026-12-28a" if you read this file this session, else "GLOBAL.md NOT loaded". Never claim it unread.
 
 ## Where the rules live
 
@@ -78,7 +78,7 @@ When advice rests on an outside rule, give four things: what is written, what ha
 
 When a permission check refuses an action, don't retry it or route around it. Tell Steve at once in chat, and again atop your final message, with this exact line filled in:
 
-$\color{#c62828}{\text{●}}$ **Try again**, or do it by hand: [<task shortname, or session>] could not <action>. Mode: <Skip, Auto or Manual>.
+🔺 **Try again**, or do it by hand: [<task shortname, or session>] could not <action>. Mode: <Skip, Auto or Manual>.
 
 Fill <mode> from this run's own transcript, never from memory: `grep -o '"permissionMode":"[^"]*"' "$(ls -t /sessions/*/mnt/.claude/projects/*/*.jsonl | head -1)" | tail -1`. Write bypassPermissions as Skip, auto as Auto, default as Manual.
 
@@ -92,7 +92,7 @@ Fill <mode> from this run's own transcript, never from memory: `grep -o '"permis
 
 **NO QUEUE NUMBERS.** Never show Steve a STEVE_CLICKS id such as 0dx; lead with the owner as `[shortname]`, then action and deadline. Full rule: START.md rule 13.
 
-Never show Steve a board, tracker, schedule or report in the side panel. Put it inline in chat: markdown headers, bold, tables and KaTeX status markers, never emoji circles. In Claude Code only: ✓ on track, 🔸 watch, 🔺 needs Steve, 🔹 not started. Every action or report bullet starts with its marker, and no dot, summary, heading or rollup is ever better than the worst item under it: on track $\color{#2e7d32}{\text{●}}$, watch $\color{#f9a825}{\text{●}}$, needs Steve or late $\color{#c62828}{\text{●}}$, not started $\color{#1e88e5}{\text{●}}$, highlight $\color{#c62828}{\blacklozenge}$.
+Never show Steve a board, tracker, schedule or report in the side panel. Put it inline in chat: markdown headers, bold, tables and status markers. Markers are plain characters: ✓ on track, 🔸 watch, 🔺 needs Steve or late, 🔹 not started, ◆ highlight. Never LaTeX colour code or emoji circles, in reports, files and scripts alike. One exception, a Cowork chat reply: KaTeX dots `$\color{hex}{\text{●}}$` in #2e7d32, #f9a825, #c62828, #1e88e5. Every action or report bullet starts with its marker, and no summary, heading or rollup is ever better than the worst item under it.
 
 ## No pop-ups on Steve's PC
 Nothing you run, write or hand him may open a window, a console or a GitHub login on his PC, or take his focus. Use the GitHub API, or run hidden: Python children with CREATE_NO_WINDOW, node children with windowsHide, Windows tasks through pythonw or `conhost.exe --headless`. Every script that runs git there sets GCM_INTERACTIVE=never and GIT_TERMINAL_PROMPT=0, turns credential.helper off for that process, and signs in with that repo's saved token file, passed by environment, never printed. Test with git ls-remote first; if it fails, stop and say so.
