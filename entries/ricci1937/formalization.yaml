@@ -114,8 +114,9 @@ automation:
       models: ["Codex, OpenAI"]
       framework: "Codex"
       tool_setup: >-
-        Lab tasks 179, 305, 338, 365 and 677, October to December 2026: the sieve steps and the
-        assembly in DecompJ365. The lab record does not name the exact model.
+        Lab task 677, December 2026: the commit record names Codex in the branch of this task, whose
+        steps are in Head677, Parameters677 and DecompJ365. The lab record does not name the exact
+        model.
     - method: "agent"
       models: ["Jules, Google"]
       framework: "Jules"
@@ -125,10 +126,14 @@ automation:
       models: ["DeepSeek V4.1 Flash, DeepSeek"]
       framework: "Open Math OS, the lab's prover runner"
       tool_setup: >-
-        Closed the last three steps, for the pair (2, 366), 2026-12-13, as the lab's commit record
-        says.
+        Closed eight steps of DecompJ365, 2026-11-13, by the lab's commit record. Open Math OS also
+        closed the last three open steps, 2026-12-13, on the branch of task 677; the record does not
+        name the model.
   spend_usd: "subscription-based"
   notes: >-
+    The commit record names lab tasks 179, 239 and 305 for sieve steps now in DecompJ365, but not
+    their agent, and names no agent for BetaBar, BetaTail, CFactorBounds, CTau, SigmaBar, Tau23 and
+    PureSieve.
     Steve Hubbard directed the project and decided what to publish; AI agents wrote all lab Lean
     code and the statements. No human expert has reviewed the mathematics.
 

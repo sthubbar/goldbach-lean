@@ -47,9 +47,17 @@ Files are kept whole with their imports, so some hold more than the compared the
 
 ## Who wrote the code
 
-AI agents wrote all lab Lean code. By the lab's commit history: Claude, Anthropic, stated the theorem
-and wrote much of the shared library; Codex, OpenAI, tasks 597 and 828, wrote `Decomp597a`,
-`Arithmetic597` and `Theorem2Data597` with their helpers.
+AI agents wrote all lab Lean code. By the lab's commit history: Claude, Anthropic, stated the
+theorem and wrote much of the shared library; Codex, OpenAI, task 828, proved the major arc
+estimate, corrected display 18 and the divisor moments in `Decomp597a` and wrote
+`SPLIT_Decomp597a_828`, and tasks 41, 97 and 872 gave `InducedZeros`, `ZeroIncrement97` and
+`CharacterSubdivision`; DeepSeek, run by the lab's prover runner Open Math OS, wrote
+`Helpers597a_k7q2`, which closes one step of task 828.
+
+The lab's AI agents wrote the rest: the first assembly in `Decomp597a`, `Arithmetic597` and
+`Theorem2Data597`, task 597, and `CharacterDerivative784`, `CharacterHeight784`,
+`CharacterSampling784` and `CharacterWindow784`. The numbers are the lab's, and the history does not
+name the agent for them.
 
 ## Ported code
 

@@ -65,10 +65,15 @@ definitions that public statements use, and the changes listed below.
 
 ## Who wrote the code
 
-AI agents wrote all lab Lean code. By the lab's commit history: Claude, Anthropic, wrote the
-statements, `Theorem3Smooth`, `Theorem2Row1`, `Theorem4Parts`, `Theorem4Assembly`, `Theorem4Literal`,
-`MuStarUpper`, `MuStarLower`, the `Lemma` files and `Entry`; Codex, OpenAI, tasks 126, 290, 359 and
-378, wrote the `Decomp` files and `CountConvergence359`.
+AI agents wrote all lab Lean code. By the lab's commit history and file headers: Claude, Anthropic,
+wrote the statements, `Theorem3Smooth`, `Theorem2Row1`, `Theorem2Row59`, `Theorem4Parts`,
+`Theorem4Assembly`, `Theorem4JSplit`, `Theorem4Literal`, `Theorem4LiteralZeta`, `MuStarUpper`,
+`MuStarLower`, the `Lemma` files and `Entry`; Gemini, Google, run through Jules, worked on
+`Decomp1531b`, task 92.
+
+The lab's AI agents wrote the other `Decomp` files, `CountConvergence359`, `VerifyU1333Rosser` and
+`ZeroTerm594`. The numbers in the names are the lab's, and the history does not name the agent for
+them.
 
 ## Ported code
 

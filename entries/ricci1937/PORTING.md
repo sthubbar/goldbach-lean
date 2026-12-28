@@ -44,9 +44,15 @@ them.
 ## Who wrote the code
 
 AI agents wrote all lab Lean code. By the lab's commit history: Claude, Anthropic, stated the
-theorem in `TheoremsCD`; Jules, Google, split it into steps; Codex, OpenAI, tasks 179, 305, 338, 365
-and 677, proved most steps in `DecompJ365`; DeepSeek, run by the lab's prover runner Open Math OS,
-closed the last three on 2026-12-13, among them the support for the pair (2, 366) in `Head677`.
+theorem in `TheoremsCD` and wrote `Section2`; Jules, Google, split the theorem into ten steps in
+`DecompJ365`, 2026-10-29; DeepSeek, run by the lab's prover runner Open Math OS, closed eight of its
+steps, 2026-11-13. `Head677`, `Parameters677` and the last three closed steps, 2026-12-13, come from
+an Open Math OS branch whose name credits Codex, OpenAI, with task 677; the record does not say
+which model closed those three.
+
+The lab's AI agents wrote the rest: the task numbers 179, 239 and 305 in the history of `DecompJ365`
+and in its declaration names are the lab's, and the history does not name the agent for them or for
+`BetaBar`, `BetaTail`, `CFactorBounds`, `CTau`, `SigmaBar`, `Tau23` and `PureSieve`.
 
 ## Ported code
 

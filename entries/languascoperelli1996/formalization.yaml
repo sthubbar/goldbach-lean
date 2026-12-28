@@ -134,12 +134,23 @@ automation:
       models: ["Codex, OpenAI"]
       framework: "Codex"
       tool_setup: >-
-        Lab tasks 597 and 828, November and December 2026: the assembly of Theorem 2, the cutoff
-        arithmetic, the major arc estimate under the Generalized Riemann Hypothesis and the divisor
-        moments. The lab record does not name the exact model. Other lab prover agents wrote parts
-        of the shared library; the PORTING.md files of the entries that share those files say which.
+        Lab task 828, December 2026, by the lab's commit record: the major arc estimate under the
+        Generalized Riemann Hypothesis, corrected display 18, the exceptional set step and the
+        divisor moments. Tasks 41, 97 and 872 gave InducedZeros, ZeroIncrement97 and the Farey
+        window summation in CharacterSubdivision. The lab record does not name the exact model.
+        Other lab prover agents wrote parts of the shared library; the PORTING.md files of the
+        entries that share those files say which.
+    - method: "agent"
+      models: ["DeepSeek V4.1 Flash, DeepSeek"]
+      framework: "Open Math OS, the lab's prover runner"
+      tool_setup: >-
+        Closed one step of the helpers of task 828, in Helpers597a_k7q2, 2026-12-22, by the lab's
+        commit record.
   spend_usd: "subscription-based"
   notes: >-
+    The commit record names lab task 597, November 2026, for the first assembly of Theorem 2 and the
+    cutoff arithmetic, but not its agent, and names no agent for four Perelli1996 files whose names
+    end in 784.
     Steve Hubbard directed the project and decided what to publish; AI agents wrote all lab Lean
     code and the statements, except the ported PrimeNumberTheoremAnd code, written by its authors.
     No human expert has reviewed the mathematics.

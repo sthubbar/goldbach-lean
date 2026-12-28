@@ -151,13 +151,16 @@ automation:
         The agents ran under a standing research brief to formalize published Goldbach-related
         papers and the analytic inputs they cite, recording every cited input until proved.
     - method: "agent"
-      models: ["Codex, OpenAI"]
-      framework: "Codex"
+      models: ["Gemini, Google"]
+      framework: "Jules"
       tool_setup: >-
-        Lab tasks 126, 290, 359 and 378, October and November 2026: the smoothed explicit formula,
-        the near and far zero sums and display (15). The lab record does not name the exact model.
+        Lab task 92, 2026-10-26: worked on Decomp1531b, by the lab's commit record. The lab record
+        does not name the exact model.
   spend_usd: "subscription-based"
   notes: >-
+    The commit record does not name the agent for the smoothed explicit formula, the near and far
+    zero sums and display (15), October and November 2026; it gives the lab's task numbers 126, 359
+    and 378 for some of these files.
     Steve Hubbard directed the project and decided what to publish; AI agents wrote all lab Lean
     code and the statements, except the ported PrimeNumberTheoremAnd code, written by its authors.
     No human expert has reviewed the mathematics.
