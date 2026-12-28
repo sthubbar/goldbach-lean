@@ -95,6 +95,13 @@ related_formalizations:
   - id: "https://github.com/AlexKontorovich/PrimeNumberTheoremAnd"
     relationship: "source of the ported StrongPNT files"
     note: "No prior Lean formalization of Granville's Theorem 1A was found in a web search and in the Palomar registry recent listing, 2026-10-20."
+  - id: "PALOMAR-2026-10-21-000005"
+    relationship: "other"
+    note: >-
+      Shares ported files with this entry. The Heath-Brown 1985 entry of this repository, entries/heathbrown1985, on Vinogradov's
+      three primes theorem, almost all binary Goldbach and the Siegel-Walfisz theorem. The 16
+      files under LeanLab/PNTPort/StrongPNT are identical in the two entries. Its compared
+      theorems do not include the equivalence of this entry.
 
 status:
   scope: >-
@@ -142,12 +149,16 @@ fidelity:
 review:
   status: "self-assessed"
   reviewers:
-    - "none"
+    - "AI statement auditor 1: a separate AI agent; not a human reviewer"
+    - "AI statement auditor 2: a separate AI agent; not a human reviewer"
+    - "AI wording checker: a later AI check against a copy of Granville's paper; not a human reviewer"
   notes: >-
     Statements audited by two separate AI agents against the quotations of Theorem 1A in
     arXiv 1704.06103 and arXiv 1809.06920: definitions correct, wording fixes applied.
-    Granville's own text was not reachable to them. Lean kernel and Comparator
-    checks pass. Not reviewed by a human expert or by the author.
+    Granville's own text was not reachable to them. A later AI wording check, on 2026-12-24,
+    compared the sentences about the paper in the source note with a copy of it. Lean kernel
+    and Comparator checks pass. No human expert has reviewed the mathematics, and Granville
+    has not reviewed the entry.
 
 alignment:
   namespace: "LeanLab"
