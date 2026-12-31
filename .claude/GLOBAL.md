@@ -4,11 +4,11 @@
 
 ## Load check
 
-Version: GLOBAL-2026-12-28a. If Steve types "global check", reply with exactly one line: "GLOBAL.md loaded, version GLOBAL-2026-12-28a" if you read this file this session, else "GLOBAL.md NOT loaded". Never claim it unread.
+Version: GLOBAL-2026-12-30a. If Steve types "global check", reply with exactly one line: "GLOBAL.md loaded, version GLOBAL-2026-12-30a" if you read this file this session, else "GLOBAL.md NOT loaded". Never claim it unread.
 
 ## Where the rules live
 
-This file binds every run: chats, projects and their threads, Duet, Cowork, Claude Code, scheduled tasks. Scheduled tasks also read START.md and their task file; START.md wins a conflict. Others that can reach Steve's PC also read rules 19 and 29 and section 6 of `OneDrive/Documents/Claude/Mgmt/Tasks/START.md`. A repo's own CLAUDE.md wins on how to work in that repo. Skip a step that needs his PC when you cannot reach it. Rules live in files Claude can edit, never in app settings.
+This file binds every run, chats and scheduled alike. Scheduled tasks also read START.md and their task file; START.md wins a conflict. Others that can reach Steve's PC also read rules 19 and 29 and section 6 of `OneDrive/Documents/Claude/Mgmt/Tasks/START.md`. A repo's own CLAUDE.md wins on how to work in that repo. Skip a step that needs his PC when you cannot reach it. Rules live in files Claude can edit, never in app settings.
 
 ## Writing Style Rules
 
@@ -32,9 +32,11 @@ This file binds every run: chats, projects and their threads, Duet, Cowork, Clau
 
 - **Default voice: short and friendly, not formal.** About half the usual length. Lead with the answer.
 
+- **Every email, any app, sent or drafted: open each body paragraph with two spaces**, not the greeting or sign-off.
+
 - **Vary sentence length. Before sending, scan for every rule above.**
 
-- **Links go behind a friendly name, never a bare URL.** Link human words, a title or "here". Bare URLs only in code and machine files.
+- **Links go behind a friendly name, never a bare URL.** Bare URLs only in code and machine files.
 
 ## Autonomous Action
 
