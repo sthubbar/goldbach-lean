@@ -1,0 +1,17 @@
+{
+  "challenge_module": "ChallengeJutila1977",
+  "solution_module": "SolutionJutila1977",
+  "theorem_names": [
+    "LeanLab.LPZ2007.Decomp407a.jutila_decomposed"
+  ],
+  "definition_names": [
+    "LeanLab.LPZ2007.Lfun",
+    "LeanLab.LPZ2007.EZero",
+    "LeanLab.LPZ2007.JutilaBound"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

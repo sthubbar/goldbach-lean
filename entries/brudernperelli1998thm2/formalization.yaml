@@ -50,10 +50,17 @@ sources:
     id: "Trudy Mat. Inst. Steklov 112 (1971), 241-255"
     type: "article"
     location: "Trudy Mat. Inst. Steklov 112 (1971), pages 241 to 255: Theorem 1 on page 244, Lemma 2 on pages 243 to 244, and the proof of Theorem 1 with the small case n < n0 on page 248. English translation, Estimates for trigonometric sums by Vinogradov's method, and some applications, Proc. Steklov Inst. Math. 112 (1971), pages 251 to 265, published 1973, which Brüdern and Perelli cite as [K]"
-    relationship: "background"
+    relationship: "formalizes"
     note: >-
-      Cited input of the paper, proved in the solution: its Theorem 1, with a change of notation, is Lemma 10 of Brüdern
-      and Perelli. The Lean proves that Lemma 10 from Karacuba's Lemma 2 for degrees n >= 12, his
+      Formalizes Theorem 1 on page 244, a cited input of the paper that is proved in the solution
+      and is not a hypothesis. The Lean theorem is karacubaThm1Named_proved in
+      LeanLab/ExceptionalSet/Lemma9Proved1129.lean. It takes N to be a natural number, the orders
+      s_j to be distinct, and the derivative of order n + 1 to be continuous on an open set around
+      the interval. Brüdern and Perelli quote Theorem 1, with a change of notation, as their
+      Lemma 10, and the proof of Theorem 2 uses it in that form; the Lean derives Lemma 10 from
+      Theorem 1 and proves separately the one case that Theorem 1 does not cover, where the only
+      order is 1. The comparator checks Theorem 2 alone, not Theorem 1 of Karacuba. The Lean proves
+      Theorem 1 from Karacuba's Lemma 2 for degrees n >= 12, his
       Lemma 1 as a mean value theorem, and his assembly of Theorem 1; Karacuba's Lemma 2 for
       degrees below 12 is not proved and not needed, because the route pads those degrees to 12.
       The page numbers above were read from the Russian original; the inner page numbers of the
@@ -135,7 +142,8 @@ related_formalizations:
 status:
   scope: >-
     Formalized: Theorem 2 of the paper, theorem2_proved, with no hypothesis, together with the
-    paper's Lemma 10 and Lemmas 11 to 16 of section 8 that its proof uses. Not formalized: the
+    paper's Lemma 10 and Lemmas 11 to 16 of section 8 that its proof uses, and Theorem 1 of
+    Karacuba 1971, from which Lemma 10 is derived. Not formalized: the
     paper's Theorem 1 and the lemmas of sections 3 to 7, Karacuba's Lemma 2 for degrees below 12,
     explicit values of kappa and B, and binary Goldbach, which remains open. The proof depends
     only on Lean's standard axioms listed below, with no other axiom and no unproved input.
@@ -221,8 +229,8 @@ fidelity:
     Lean states the closed range, and Lemma 16, which uses Lemma 15, with N >= 10. Display 50 of
     Lemma 12 on page 373 prints 2 to the power 2t + j, and that printed form is false (at s = 4,
     t = 0, j = 1, xi = 4); the proof on pages 373 and 374 and its use give s to the power
-    2t + j, which the Lean uses. Lemma 10 is stated in the lab as Karacuba's Theorem 1 with the
-    paper's change of notation, k being Karacuba's n + 1.
+    2t + j, which the Lean uses. Lemma 10 is stated in the paper's notation, k being Karacuba's
+    n + 1, and it is derived from Karacuba's Theorem 1.
 
 review:
   status: "self-assessed"

@@ -8,10 +8,10 @@ project:
     and A. I. Suriajaya, On an average Goldbach representation formula of Fujii, Nagoya Math. J.
     250, 2023, 511 to 532, arXiv 2110.14250v2. With psi_2(n) the sum over m + m' = n of
     Lambda(m) Lambda(m'), for every integer N >= 2 the sum over n <= N of psi_2(n) equals
-    N^2/2 - 2 times the sum over nontrivial zeros rho of N^{rho+1} divided by rho times rho+1,
-    minus 2 log 2pi - 1/2 times N, plus 2 zeta'/zeta at -1, minus the sum over k >= 1 of
-    N^{1-2k} divided by k times 2k-1, plus E(N), an exact identity with E(N) the integral of
-    equation 12. The zero sum counts zeros with multiplicity. Derived results of this entry, not
+    N^2/2 - 2 sum_rho N^{rho+1}/(rho(rho+1)) - (2 log(2 pi) - 1/2) N + 2 (zeta'/zeta)(-1)
+    - sum_{k >= 1} N^{1-2k}/(k(2k-1)) + E(N), an exact identity where rho runs over the
+    nontrivial zeros of zeta and E(N) is the integral of equation 12.
+    The zero sum counts zeros with multiplicity. Derived results of this entry, not
     statements of the paper, show that E(N) does not depend on the radius r, that every term is
     real, that the zero sum converges absolutely, and the case N = 2. Binary Goldbach is open
     and is not claimed; this is an average over n. An AI agent wrote the Lean code; the

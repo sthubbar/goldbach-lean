@@ -1,0 +1,245 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "A zero density estimate of Jutila for Dirichlet L-functions near the line of real part one"
+  description: >-
+    A Lean 4 proof, with no hypothesis, of the zero density bound of M. Jutila, On Linnik's
+    constant, Math. Scand. 41, 1977, in the form quoted by A. Languasco, J. Pintz and A.
+    Zaccagnini, Bull. London Math. Soc. 39, 2007, page 774: there is an absolute constant C0 such
+    that for H, T >= 1, X large in terms of H and T, and T <= P <= sqrt X, the L-functions of all
+    primitive Dirichlet characters to moduli up to P have together at most C0 e^{4H} zeros with
+    real part at least 1 - H / log X and imaginary part at most T in absolute value. The bound has
+    no logarithmic factor. It is weaker than the sources: a zero of an L-function is counted once
+    and not with its multiplicity, and how large X must be depends on H and T. Jutila's Theorem 1, display 1.8, is a
+    uniform bound for all real parts from 4/5 to 1, and that theorem is not proved here. The proof
+    follows Jutila: a zero detector with pseudocharacters, the inequality of Halász integrated over
+    a parameter, and the bound of S. Graham 1978 for the weights of Barban and Vehov. It does not
+    use the generalized Riemann hypothesis, which would make this set of zeros empty for large X;
+    public Lean proofs of that hypothesis, which would imply this theorem, are listed under related
+    formalizations. Binary Goldbach is open and is not claimed. AI agents wrote the Lean code,
+    mainly Codex by OpenAI and Claude by Anthropic, as listed in PORTING.md, and it is offered for
+    human audit.
+  authors:
+    - "Steve Hubbard"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Steve Hubbard"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11M26", "11M06", "11N36"]
+
+sources:
+  - title: "On Linnik's constant"
+    authors:
+      - "M. Jutila"
+    id: "doi:10.7146/math.scand.a-11701"
+    type: "article"
+    location: "Mathematica Scandinavica 41, 1977, pages 45 to 62: Theorem 1, display 1.8, page 46, and its proof, pages 47 to 54"
+    relationship: "adapts"
+    note: >-
+      The Lean proof follows the proof of display 1.8. The compared theorem is the consequence
+      with epsilon = 1/2, alpha = 1 - H / log X and Q = P, for distinct zeros and large X, and not
+      display 1.8 itself. The author has not been contacted.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "On the sum of two primes and k powers of two"
+    authors:
+      - "A. Languasco"
+      - "J. Pintz"
+      - "A. Zaccagnini"
+    id: "doi:10.1112/blms/bdm062"
+    type: "article"
+    location: "Bulletin of the London Mathematical Society 39, 2007, pages 771 to 780: page 774, display 8 and the sentence after it"
+    relationship: "adapts"
+    note: >-
+      The statement of the compared theorem is this paper's quotation of Jutila's result, for zeros
+      counted without multiplicity. The authors have not been contacted.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "An asymptotic estimate related to Selberg's sieve"
+    authors:
+      - "S. Graham"
+    id: "doi:10.1016/0022-314X(78)90010-0"
+    type: "article"
+    location: "Journal of Number Theory 10, 1978, pages 83 to 94, page 84, display 5"
+    relationship: "background"
+    note: "The upper bound for the sum of squares of the Barban and Vehov weights, proved here."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "PrimeNumberTheoremAnd"
+    authors:
+      - "the PrimeNumberTheoremAnd project contributors"
+    id: "https://github.com/AlexKontorovich/PrimeNumberTheoremAnd"
+    type: "formalization"
+    location: "commit c39a751132c88b6e8080b74c74023fd95b3d8be0, files under LeanLab/PNTPort/StrongPNT/"
+    relationship: "other"
+    note: >-
+      Sixteen files under LeanLab/PNTPort/StrongPNT, on residue and Mellin calculus, bounds for the
+      zeta function and the prime number theorem, are ported from this Apache-2.0 project with
+      small fixes for Mathlib v4.35.0-rc3; each file carries a notice.
+    license: "Apache-2.0"
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "https://github.com/lsernau/grh-lean"
+    relationship: "implies the compared theorem by another route"
+    note: >-
+      A Lean 4 proof of the Riemann hypothesis and the generalized Riemann hypothesis for Dirichlet
+      L-functions, a shorter version of a proof by Levent Alpöge with Claude; its README says that
+      it has passed machine checks only. Its statement that no Dirichlet L-function has a zero with
+      real part above 1/2 makes the set of zeros counted here empty for large X, so it implies the
+      compared theorem. This entry does not use it, and did not build it. It follows the classical
+      proof and gives a density theorem that assumes nothing about the zeros.
+  - id: "https://github.com/leanprover-community/riemann-hypothesis"
+    relationship: "implies the compared theorem by another route"
+    note: "The community version of the same proof of the two hypotheses. Not used or built here."
+  - id: "https://github.com/jyh/salt"
+    relationship: "a different zero density theorem by the same method"
+    note: >-
+      By Jason Hickey, with Claude, Apache-2.0. Salt/SW/DensityStrip.lean, read at commit
+      9a321259f60868c103f217abbc2e0a898a9e98e2, follows Jutila 1977 and proves a bound with no
+      logarithmic factor for one primitive character: a constant times (qT)^{14(1 - sigma)} for
+      119/120 <= sigma <= 1, and the exponent 150(1 - sigma) from 4/5, with multiplicity and
+      uniformly in T. It has no sum over moduli and characters. This entry bounds the zeros of
+      all primitive characters to moduli up to P together, with the constant e^{4H}. Neither
+      statement gives the other. No code was taken from it.
+  - id: "https://github.com/mrklwk/zeta-zero-density-lean"
+    relationship: "a zero density theorem for the zeta function"
+    note: >-
+      Registered as PALOMAR-2026-10-07-000009. For sigma > 3/4 it bounds the zeros of the Riemann
+      zeta function, with multiplicity, by a constant times T^{2(1 - sigma) + epsilon}, the constant
+      depending on sigma and epsilon. It does not treat Dirichlet L-functions. No code was taken
+      from it.
+  - id: "https://github.com/sthubbar/goldbach-lean/tree/main/entries/languascopintzzaccagnini2007"
+    relationship: "registered entry of this repository that assumes a stronger form"
+    note: >-
+      PALOMAR-2026-11-23-000024, the results of Languasco, Pintz and Zaccagnini 2007, takes Jutila's
+      display 1.8, with zeros counted with multiplicity, as the hypothesis JutilaTheorem18_481. The
+      theorem here counts zeros without multiplicity and does not remove that hypothesis.
+  - id: "https://github.com/sthubbar/goldbach-lean/tree/main/entries/gallagher1975"
+    relationship: "registered entry of this repository on a related zero density estimate"
+    note: >-
+      Uses zero density estimates of Gallagher for primes and powers of two. One file here,
+      Linnik/Decomp1532b2, started from its copy.
+  - id: "https://github.com/sthubbar/goldbach-lean/tree/main/entries/linnik1951"
+    relationship: "source of copied files"
+    note: >-
+      25 files under LeanLab started from the copies in this entry, by Steve Hubbard with AI
+      agents, Apache-2.0; ported third party files keep their own notices. Further files started
+      from the entries brudernperelli1998thm1, helfgottmajor, bhowmikgrimmelt2026 and alsetri2025.
+      Details are in PORTING.md.
+  - id: "https://github.com/AlexKontorovich/PrimeNumberTheoremAnd"
+    relationship: "source of the ported StrongPNT files, at commit c39a751132c88b6e8080b74c74023fd95b3d8be0"
+    note: >-
+      Sixteen files under LeanLab/PNTPort/StrongPNT are ported from this Apache-2.0 project.
+      Auxiliary.lean keeps the copyright line of Michael Stoll and Tactic/AdditiveCombination.lean
+      that of Abby J. Goldberg, authors Abby J. Goldberg, Mario Carneiro and Heather Macbeth.
+
+status:
+  scope: >-
+    Formalized, with no hypothesis: jutila_decomposed, the bound C0 e^{4H} for the number of
+    distinct zeros near the line of real part one of the L-functions of all primitive characters to
+    moduli up to P, for H, T >= 1, X large in terms of H and T, and T <= P <= sqrt X. Not
+    formalized: Jutila's Theorem 1 itself, displays 1.7 and 1.8, the count with multiplicity,
+    uniformity in T, an explicit constant, the other theorems of the paper, Linnik's constant
+    among them, and binary Goldbach, which remains open.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Codex, OpenAI", "GPT-6.2 Sol, OpenAI"]
+      framework: "Codex"
+      tool_setup: >-
+        Codex prover agents of the Lean Lab read Jutila's paper and Graham's, decomposed the proof
+        and wrote most of the files under LeanLab/LPZ2007, LeanLab/BHP1997 and the other files that
+        PORTING.md lists. The lab's run log names GPT-6.2 Sol for the last four tasks, on Graham's
+        bound and the shifted integral; for the earlier tasks no model name was found.
+    - method: "agent"
+      models: ["Claude Opus 5.5, claude-opus-5-5, Anthropic"]
+      framework: "Claude Cowork"
+      tool_setup: >-
+        Lab agents wrote the library files on Dirichlet L-functions, the large sieve and elementary
+        sums that the proof uses, the first statement file, and parts of the convexity bound.
+      cost:
+        wall_time: "agent runs over 2026-10-16 to 2026-12-30, all agents, and packaging on 2027-01-01"
+        spend_usd: "subscription-based"
+        hardware: "API-only, cloud sandbox and a desktop workstation"
+      prompting_notes: >-
+        The agents ran under a standing research brief to formalize published results related to
+        Goldbach's problem and the inputs they cite, recording every cited input until proved.
+    - method: "agent"
+      models: ["DeepSeek V4.1 Flash, DeepSeek"]
+      framework: "Open Math OS, the lab's prover runner"
+      tool_setup: >-
+        Proved the local zero count in Extraction637 and the step on the principal character in
+        SPLIT_Density637_837. The runner also assembled the sieve bound from its three steps, in a
+        commit that names no model.
+    - method: "agent"
+      models: ["Antigravity agents, Google"]
+      framework: "Antigravity"
+      tool_setup: "Split the sieve bound of Graham into three steps, lab task 348."
+    - method: "agent"
+      models: ["Aristotle, Harmonic"]
+      framework: "Aristotle"
+      tool_setup: "Proved the interchange of divisor sums in Ramare1995/AristotleTrial05."
+    - method: "agent"
+      models: ["Claude Opus 5.6, claude-opus-5-6, Anthropic"]
+      framework: "Claude Cowork"
+      tool_setup: >-
+        A packaging agent computed the declarations that the proof uses, kept 87 modules, converted
+        them to the Lean module system for Lean 4 v4.35.0-rc3 and Mathlib v4.35.0-rc3, wrote the
+        Challenge and this file, and ran the build and the Comparator. No native_decide.
+  spend_usd: "subscription-based"
+  notes: >-
+    Steve Hubbard directed the project and decided what to publish. The agents above wrote the lab's
+    Lean code, see PORTING.md; the ported files are credited to their authors there and in the
+    repository NOTICE. No file here contains a placeholder proof outside the Challenge file. No
+    human expert has reviewed the mathematics.
+
+fidelity:
+  divergences: >-
+    The compared theorem is the sentence after display 8 on page 774 of Languasco, Pintz and
+    Zaccagnini 2007, with these differences. First, page 774 speaks of the cardinality of the set of
+    zeros and page 775 says that zeros are taken with multiplicity; the Lean set EZero consists of
+    triples of a modulus, a primitive character and a zero, so each zero of each L-function is
+    counted once, and a common zero of two L-functions is counted for both.
+    Second, the paper takes H and T to be large constants; the theorem holds for all H, T >= 1 and
+    for X at least a bound X0 that depends on H and T and is not explicit. The constant C0 depends
+    on neither H nor T, as in the paper, and is not explicit. Third, the theorem also states that
+    the set of zeros is finite, since the count is the cardinality of a set. Jutila's display 1.8
+    bounds the number of zeros with real part from alpha to 1 and imaginary part at most T in
+    absolute value by a constant depending on epsilon times (Q^2 T)^{(2 + epsilon)(1 - alpha)},
+    for 4/5 <= alpha <= 1 and T >= 1; the page does not say whether multiplicity is counted. With
+    epsilon = 1/2, alpha = 1 - H / log X and Q = P the exponent is at most 15 H / 4, so display 1.8
+    implies the compared theorem, and the converse is not claimed. Modulus 1 is included, where the
+    L-function is the Riemann zeta function. The L-function is Mathlib's analytic continuation,
+    whose assigned value at the pole s = 1 for modulus 1 is not zero, so the pole is not counted.
+    The definition gives modulus 0 the value 0, and EZero excludes that modulus.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "AI packaging agent: an instance of Claude Opus 5.6, claude-opus-5-6, Anthropic; not a human reviewer"
+  notes: >-
+    Status is self-assessed: every check was done by AI agents, so it is not an independent review
+    and not a human expert review. The packaging agent read Theorem 1 on the page image of Jutila
+    1977, page 46, and page 774 of the journal version of Languasco, Pintz and Zaccagnini 2007,
+    compared them with the Lean statement, and found the differences listed in the fidelity block.
+    The Challenge restates Lfun, EZero and JutilaBound as the solution defines them, with the same
+    open lines. A second instance of the same model then checked the statement against the same two
+    pages and corrected wording only. Not reviewed by a human expert or by the authors.
+
+alignment:
+  namespace: "LeanLab"
+  statements:
+    - source: "Languasco, Pintz and Zaccagnini 2007, page 774, the bound of Jutila after display 8, for zeros counted without multiplicity; a consequence of Jutila 1977, Theorem 1, display 1.8"
+      lean: "LeanLab.LPZ2007.Decomp407a.jutila_decomposed"
+      module: "ChallengeJutila1977"
+      status: "proved"
+
+acknowledgements: "Mathlib and the Lean FRO; M. Jutila for the theorem and its proof, S. Graham for the sieve bound, and A. Languasco, J. Pintz and A. Zaccagnini for the form stated here; the PrimeNumberTheoremAnd contributors for the ported code."
