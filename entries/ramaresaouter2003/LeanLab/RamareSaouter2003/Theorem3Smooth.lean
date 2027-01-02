@@ -15,7 +15,8 @@ the Lean kernel. Binary Goldbach is OPEN.
 Contents.
 * `theorem3_of_chain`: Theorem 3, the 1/28 314 000 interval for real x > 10 726 905 041,
   CONDITIONAL ON two named inputs: Theorem 2 for x ≥ 10^20 with the Table 1 value
-  Δ = 81 353 847, and the Section 7 prime chain certificate below 10^20 with Δ = 28 314 000.
+  Δ = 81 353 847, and `ChainCert` below 10^20 with Δ = 28 314 000, an additional assumption
+  motivated by the computation of Sections 7 and 8.
   The chain to real-interval step is proved here.
 * `lemma7`: Lemma 7, PROVED.
 * `prime_of_theorem4_conclusion`: the last step from Theorem 4's conclusion θ(Y) - θ(Y0) > 0
@@ -30,7 +31,7 @@ Contents.
 namespace LeanLab.RamareSaouter2003.Smooth
 open Real
 
-/-! ### Theorem 3 from Theorem 2 at 10^20 and the Section 7 chain -/
+/-! ### Theorem 3 from Theorem 2 at 10^20 and the assumed chain of primes -/
 
 /-- Theorem 2 at x0 = 10^20, Table 1 first row, Δ = 81 353 847. The table row is labelled
 `log x0 = 46`, while Theorem 2 asks x0 ≥ 10^20 and log 10^20 = 46.051...; the lab states the
@@ -39,10 +40,14 @@ def Theorem2At1e20 : Prop :=
   ∀ x : ℝ, (10 : ℝ) ^ 20 ≤ x →
     ∃ p : ℕ, p.Prime ∧ x * (1 - 1 / 81353847) < p ∧ (p : ℝ) ≤ x
 
-/-- The Section 7 certificate, as a condition on consecutive primes: a sequence of primes p_0, ..., p_N with
+/-- A chain of primes, as a condition on consecutive terms: a sequence of primes p_0, ..., p_N with
 p_0 at or above the top U, p_N at or below the bottom L, decreasing, each step
-p_{k+1} > p_k (1 - 1/Δ). Sections 7 and 8 report about 400 million such primes, certified by
-Pocklington, Brillhart-Lehmer-Selfridge and Jaeschke tests. Cited computation. -/
+p_{k+1} > p_k (1 - 1/Δ). This is an additional assumption of Theorem 3, motivated by the
+computation of Sections 7 and 8 of the paper and not established by the paper's text. The paper,
+pp. 25 and 26, describes informally a sequence with p_0 > 10^20 and asks that for every integer X
+with x0 < X <= 10^20 some p_k lies in ]X(1 - 1/Δ), X]. Its printed algorithm starts from X = 10^20
+and continues from X = Y - 1 after a prime Y, which gives only p_{k+1} > (p_k - 1)(1 - 1/Δ) and no
+starting prime at or above 10^20. The ratio condition here covers every real x with L < x < U. -/
 def ChainCert (L U Δ : ℝ) : Prop :=
   ∃ (N : ℕ) (p : ℕ → ℕ), (∀ k ≤ N, (p k).Prime) ∧ U ≤ (p 0 : ℝ) ∧ (p N : ℝ) ≤ L ∧
     ∀ k < N, (p k : ℝ) * (1 - 1 / Δ) < p (k + 1) ∧ p (k + 1) < p k
@@ -76,8 +81,8 @@ theorem interval_of_chain {L U Δ : ℝ} (hΔ : 1 < Δ) (h : ChainCert L U Δ) :
   calc x * (1 - 1 / Δ) < (p j : ℝ) * (1 - 1 / Δ) := mul_lt_mul_of_pos_right hjx hpos
     _ < p (j + 1) := hs
 
-/-- Theorem 3 CONDITIONAL ON Theorem 2 at 10^20 and the Section 7 chain from 10^20 down to
-10 726 905 041 with Δ = 28 314 000. -/
+/-- Theorem 3, conditional on Theorem 2 at 10^20 and the assumed chain of primes `ChainCert` from
+10^20 down to 10 726 905 041 with Δ = 28 314 000. -/
 theorem theorem3_of_chain (h2 : Theorem2At1e20)
     (hc : ChainCert 10726905041 ((10 : ℝ) ^ 20) 28314000) :
     ∀ x : ℝ, 10726905041 < x →

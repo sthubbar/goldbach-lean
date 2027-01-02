@@ -79,7 +79,8 @@ theorem theorem2_row1 (hMV : MVBrunTitchmarsh) (hS : SchoenfeldPT 0.998697 1.001
   linarith
 
 /-- **Theorem 3**: a prime in `]x (1 - 1/28314000), x]` for every real `x > 10726905041`. The
-hypothesis `hc` is the paper's own computation of Section 7. -/
+hypothesis `hc` is an additional assumption motivated by the computation of Sections 7 and 8 of the
+paper; the paper's text does not establish it. -/
 theorem theorem3 (hMV : MVBrunTitchmarsh) (hS : SchoenfeldPT 0.998697 1.001093)
     (hRH : RHUpTo 3300000000) (hN : RosserCount)
     (hc : ChainCert 10726905041 ((10 : ℝ) ^ 20) 28314000) :

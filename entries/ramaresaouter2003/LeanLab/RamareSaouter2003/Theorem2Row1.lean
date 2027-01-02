@@ -419,8 +419,8 @@ theorem theorem2At1e20_of {NT : ℝ → ℝ} (h4 : Theorem4Fm NT 3300000000) (hN
   exact prime_of_theorem4 h4 (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
     (by norm_num) (by norm_num) (by linarith) hY2 (by norm_num) hT1 hmu h2 hY4 (by norm_num) hΔ
 
-/-- Theorem 3 CONDITIONAL ON Theorem 4 for f_48, Lemma 1 for N(T), MuStar48Bounds and the
-Section 7 chain certificate. -/
+/-- Theorem 3, conditional on Theorem 4 for f_48, Lemma 1 for N(T), MuStar48Bounds and the
+assumed chain of primes `ChainCert`. -/
 theorem theorem3_of_theorem4 {NT : ℝ → ℝ} (h4 : Theorem4Fm NT 3300000000)
     (hN : Lemma1Upper NT) (hμ : MuStar48Bounds)
     (hc : ChainCert 10726905041 ((10 : ℝ) ^ 20) 28314000) :

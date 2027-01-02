@@ -60,6 +60,8 @@ definitions that public statements use, and the changes listed below.
 * `RamareSaouter2003/Decomp359d`: one unproved statement and the lemma that used it are removed; the
   compared theorems use the proved version in `Decomp378d`.
 * `RamareSaouter2003/Decomp1531b`: one algebra step of `log_term_le` is written out for v4.35.0-rc3.
+* `RamareSaouter2003/Theorem3Smooth` and `RamareSaouter2003/Theorem2Row1`: comments reworded to say
+  that `ChainCert` is an additional assumption motivated by the paper's computation. No code changed.
 * `RamareSaouter2003/Entry`: written for this entry. It restates the zero count without the lab's
   index type, proves the two counts equal, and states the three compared theorems.
 

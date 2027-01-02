@@ -160,18 +160,28 @@ fidelity:
     arXiv 1305.2897v4, for primitive characters mod q, with the two heights for odd and even
     q; Platt's own paper is not the cited text, and the quotation is the source this entry
     cites. BookZeroCount is display 3.95 of the book, Part I, page 86, for chi primitive and
-    T >= 1; the book's footnote takes the constants as half of Trudgian's two sided bound at
-    eta = 0.20. On the constants: 0.15 log qT + 3.389 is exactly half of the entry at
-    eta = 0.20 of the table of Trudgian's 2012 preprint, arXiv 1206.1844v1, while the
-    published table, Mathematics of Computation 84, 2015, gives 0.149 log qT + 3.414 when
-    halved. The book's bound is stronger than the published one exactly when qT < e^25, about
-    7.2 · 10^10, and the constant 3.42 in place of 3.389 follows from the published table for
-    every qT. The proof does not close with 3.42: replacing 3.389 by 3.42 throughout breaks
-    two tight steps of the book's own printed chain, the coefficient 3.242 of Part IV,
-    page 434, and the factor 1.52 of display 16.21, so the hypothesis keeps the book's 3.389
-    exactly as printed. Bennett, Martin, O'Bryant and Rechnitzer, arXiv 2005.02989, report a
-    gap in Trudgian's proof. BookZeroCount therefore stays a named hypothesis. Binary
-    Goldbach is open.
+    T >= 1. It is a one sided bound for each character, assumed as an explicit hypothesis and
+    not derived here from any two sided bound. Trudgian's theorem bounds the two sided count
+    of zeros with |Im s| <= T. Apart from the endpoint weights at height T, that count is
+    N(T, chi) plus N(T, chi bar), where chi bar is the conjugate character. For real chi the
+    two terms are equal. For chi not real, half of the two sided error bounds only the error
+    of their average and does not by itself bound the error of either term. The book's
+    footnote 5 says that the argument of Section 2 of Trudgian's paper gives half of his bound
+    for N(T, chi) itself, and takes the constants at eta = 0.20; that assertion is not proved
+    or checked here. The following comparison of constants is numerical only. The expression
+    0.15 log qT + 3.389 is exactly half of the entry at eta = 0.20 of the table of Trudgian's
+    2012 preprint, arXiv 1206.1844v1, while the published table, Mathematics of Computation
+    84, 2015, gives 0.149 log qT + 3.414 when halved. The book's expression is smaller than
+    the halved published one exactly when qT < e^25, about 7.2 · 10^10, and
+    0.15 log qT + 3.42 is larger than the halved published one for every qT >= 1. This
+    compares error expressions and does not establish a one sided bound for each character,
+    with 3.389 or with 3.42. The proof as written does not close with 3.42: replacing 3.389
+    by 3.42 throughout breaks two tight steps, the coefficient 3.242 printed in Part IV of the
+    book, page 434, and the lab's own derivation that the error term 0.15 log qT + 3.389 of
+    display 16.21 is at most 1.52 log(qT / 2 pi) for T >= 100. The hypothesis therefore keeps
+    the book's 3.389 exactly as printed. Bennett, Martin, O'Bryant and Rechnitzer, arXiv
+    2005.02989, report a gap in Trudgian's proof. BookZeroCount therefore stays a named
+    hypothesis. Binary Goldbach is open.
 
 review:
   status: "self-assessed"
@@ -180,11 +190,12 @@ review:
   notes: >-
     Status is self-assessed: every check was done by AI agents, so it is not an independent
     review and not a human expert review. An AI audit read Theorem 1.1 on page 3 of arXiv
-    1305.2897v4, the GRH verification quoted in Section 1.2, display 3.95 and the definition
-    of N(T, chi) in Part I of the book, and the tables of Trudgian's 2012 preprint and 2015
-    paper, and found the Lean statements match them, with the one sided weight as described
-    under fidelity. The axioms of the compared theorem are propext, Classical.choice and
-    Quot.sound. No human expert and not the author has reviewed the entry.
+    1305.2897v4, the GRH verification quoted in Section 1.2, and display 3.95 and the
+    definition of N(T, chi) in Part I of the book, and found the Lean statements match them,
+    with the one sided weight as described under fidelity. It also read the tables of
+    Trudgian's 2012 preprint and 2015 paper, for the comparison of constants under fidelity;
+    those tables concern the two sided count, not the one sided count of BookZeroCount. The axioms of the compared theorem are propext, Classical.choice and Quot.sound. No
+    human expert and not the author has reviewed the entry.
     On 2026-12-26 a separate AI reader, not a human, that did not package the entry compared the
     compared statements with the source again and found no difference beyond those listed under
     fidelity.
